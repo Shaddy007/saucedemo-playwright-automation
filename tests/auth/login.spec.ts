@@ -110,3 +110,23 @@ test('AUTH-006 | Verify successful logout @smoke @regression', async ({ page }) 
   await expect(loginPage.passwordInput).toBeVisible();
   await expect(loginPage.loginButton).toBeVisible();
 });
+
+test('AUTH-007 | Verify protected page access without login @negative @regression', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  // Act
+  await page.goto('/inventory.html');
+
+  // Assert
+  await expect(page).toHaveURL('/');
+
+  await expect(loginPage.errorMessage).toBeVisible();
+
+  await expect(loginPage.errorMessage).toHaveText(
+    "Epic sadface: You can only access '/inventory.html' when you are logged in."
+  );
+
+  await expect(loginPage.usernameInput).toBeVisible();
+  await expect(loginPage.passwordInput).toBeVisible();
+  await expect(loginPage.loginButton).toBeVisible();
+});
