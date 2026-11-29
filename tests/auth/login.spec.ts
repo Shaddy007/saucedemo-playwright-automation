@@ -1,6 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
+import { Menu } from '../../components/Menu';
 
 test('AUTH-001 | Login with valid credentials @smoke @regression', async ({ page }) => {
   const loginPage = new LoginPage(page);
@@ -15,7 +16,7 @@ test('AUTH-001 | Login with valid credentials @smoke @regression', async ({ page
   await expect(page).toHaveURL('/inventory.html');
 });
 
-test('AUTH-002 | Verify login with a locked-out user @negative @regression', async ({ page }) => {
+test('AUTH-002 | Login with a locked-out user @negative @regression', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   // Arrange
@@ -89,4 +90,23 @@ test('AUTH-005 | Login with empty password @negative @regression', async ({ page
   );
 
   await expect(page).toHaveURL('/');
+});
+
+test('AUTH-006 | Verify successful logout @smoke @regression', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  const menu = new Menu(page);
+
+  // Arrange
+  await loginPage.goto();
+  await loginPage.login('standard_user', 'secret_sauce');
+  await expect(page).toHaveURL('/inventory.html');
+
+  // Act
+  await menu.logout();
+
+  // Assert
+  await expect(page).toHaveURL('/');
+  await expect(loginPage.usernameInput).toBeVisible();
+  await expect(loginPage.passwordInput).toBeVisible();
+  await expect(loginPage.loginButton).toBeVisible();
 });
