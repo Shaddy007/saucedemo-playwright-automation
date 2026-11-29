@@ -130,3 +130,22 @@ test('AUTH-007 | Verify protected page access without login @negative @regressio
   await expect(loginPage.passwordInput).toBeVisible();
   await expect(loginPage.loginButton).toBeVisible();
 });
+
+test('AUTH-008 | Verify login error message dismissal @regression', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  // Arrange
+  await loginPage.goto();
+  await loginPage.login('standard_user', 'wrong_password');
+  await expect(loginPage.errorMessage).toBeVisible();
+
+  // Act
+  await loginPage.dismissError();
+
+  // Assert
+  await expect(loginPage.errorMessage).toBeHidden();
+  await expect(page).toHaveURL('/');
+  await expect(loginPage.usernameInput).toBeEditable();
+  await expect(loginPage.passwordInput).toBeEditable();
+  await expect(loginPage.loginButton).toBeEnabled();
+});
