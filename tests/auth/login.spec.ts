@@ -1,15 +1,11 @@
 
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-import { Menu } from '../../components/Menu';
+import { test, expect } from '../../fixtures/testFixtures';
 import userData from '../../test-data/users.json';
 
 const { users, passwords } = userData;
 
 // Positive login test
-test('AUTH-001 | Login with valid credentials @smoke @regression', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-
+test('AUTH-001 | Login with valid credentials @smoke @regression', async ({ page, loginPage }) => {
   // Arrange
   await loginPage.goto();
 
@@ -54,9 +50,7 @@ const negativeLoginCases = [
 
 // Data-driven negative login tests
 for (const testCase of negativeLoginCases) {
-  test(`${testCase.id} | ${testCase.title} @negative @regression`, async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+  test(`${testCase.id} | ${testCase.title} @negative @regression`, async ({ page, loginPage }) => {
     // Arrange
     await loginPage.goto();
 
@@ -74,10 +68,7 @@ for (const testCase of negativeLoginCases) {
 }
 
 // Logout test
-test('AUTH-006 | Verify successful logout @smoke @regression', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  const menu = new Menu(page);
-
+test('AUTH-006 | Verify successful logout @smoke @regression', async ({ page, loginPage, menu }) => {
   // Arrange
   await loginPage.goto();
   await loginPage.login(users.standard, passwords.valid);
@@ -94,9 +85,7 @@ test('AUTH-006 | Verify successful logout @smoke @regression', async ({ page }) 
 });
 
 // Unauthorized page access test
-test('AUTH-007 | Verify protected page access without login @negative @regression', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-
+test('AUTH-007 | Verify protected page access without login @negative @regression', async ({ page, loginPage }) => {
   // Act
   await page.goto('/inventory.html');
 
@@ -114,9 +103,7 @@ test('AUTH-007 | Verify protected page access without login @negative @regressio
 });
 
 // Error dismissal test
-test('AUTH-008 | Verify login error message dismissal @regression', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-
+test('AUTH-008 | Verify login error message dismissal @regression', async ({ page, loginPage }) => {
   // Arrange
   await loginPage.goto();
   await loginPage.login(users.standard, passwords.invalid);
