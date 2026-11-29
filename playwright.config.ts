@@ -1,23 +1,31 @@
 
 import { defineConfig, devices } from '@playwright/test';
 
+const authFile = 'playwright/.auth/standard-user.json';
+
+// Tests that require a fresh unauthenticated context
+const unauthenticatedTests = [
+  '**/auth/**/*.spec.ts',
+  '**/defects/**/*.spec.ts',
+];
+
+// Tests excluded from authenticated browser projects
+const authenticatedTestIgnore = [
+  ...unauthenticatedTests,
+  '**/example.spec.ts',
+];
+
 export default defineConfig({
-  // Location of all test files
   testDir: './tests',
 
-  // Run independent tests in parallel
   fullyParallel: true,
 
-  // Prevent accidental test.only in CI
   forbidOnly: !!process.env.CI,
 
-  // Retry failed tests only in CI
   retries: process.env.CI ? 2 : 0,
 
-  // Use one worker in CI for stability
   workers: process.env.CI ? 1 : undefined,
 
-  // HTML test reporting
   reporter: [
     [
       'html',
@@ -28,33 +36,82 @@ export default defineConfig({
     ],
   ],
 
-  // Shared settings for all browser projects
   use: {
-    // SauceDemo application URL
     baseURL: 'https://www.saucedemo.com',
 
-    // SauceDemo uses data-test attributes
     testIdAttribute: 'data-test',
 
-    // Capture debugging information on failures
     trace: 'retain-on-failure',
+
     screenshot: 'only-on-failure',
+
     video: 'retain-on-failure',
   },
 
-  // Cross-browser execution
   projects: [
+    // Authentication setup
+    {
+      name: 'setup',
+      testMatch: '**/setup/auth.setup.ts',
+      use: {
+        ...devices['Desktop Chrome'],
+      },
+    },
+
+    // Unauthenticated browser projects
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      testMatch: unauthenticatedTests,
+      use: {
+        ...devices['Desktop Chrome'],
+      },
     },
+
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      testMatch: unauthenticatedTests,
+      use: {
+        ...devices['Desktop Firefox'],
+      },
     },
+
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      testMatch: unauthenticatedTests,
+      use: {
+        ...devices['Desktop Safari'],
+      },
+    },
+
+    // Authenticated browser projects
+    {
+      name: 'chromium-authenticated',
+      testIgnore: authenticatedTestIgnore,
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: authFile,
+      },
+    },
+
+    {
+      name: 'firefox-authenticated',
+      testIgnore: authenticatedTestIgnore,
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: authFile,
+      },
+    },
+
+    {
+      name: 'webkit-authenticated',
+      testIgnore: authenticatedTestIgnore,
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: authFile,
+      },
     },
   ],
 });
