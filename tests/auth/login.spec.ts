@@ -33,3 +33,22 @@ test('AUTH-002 | Verify login with a locked-out user @negative @regression', asy
 
   await expect(page).toHaveURL('/');
 });
+
+test('AUTH-003 | Login with incorrect password @negative @regression', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  // Arrange
+  await loginPage.goto();
+
+  // Act
+  await loginPage.login('standard_user', 'wrong_password');
+
+  // Assert
+  await expect(loginPage.errorMessage).toBeVisible();
+
+  await expect(loginPage.errorMessage).toHaveText(
+    'Epic sadface: Username and password do not match any user in this service'
+  );
+
+  await expect(page).toHaveURL('/');
+});
