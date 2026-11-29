@@ -52,3 +52,22 @@ test('AUTH-003 | Login with incorrect password @negative @regression', async ({ 
 
   await expect(page).toHaveURL('/');
 });
+
+test('AUTH-004 | Login with empty username @negative @regression', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  // Arrange
+  await loginPage.goto();
+
+  // Act
+  await loginPage.login('', 'secret_sauce');
+
+  // Assert
+  await expect(loginPage.errorMessage).toBeVisible();
+
+  await expect(loginPage.errorMessage).toHaveText(
+    'Epic sadface: Username is required'
+  );
+
+  await expect(page).toHaveURL('/');
+});
