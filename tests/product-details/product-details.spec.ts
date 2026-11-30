@@ -247,3 +247,131 @@ test('PD-004 | Verify navigation back to inventory @regression',
     }
   }
 );
+
+// Verify add and remove functionality from product details
+test('PD-005 | Verify add and remove product from product details @smoke @regression',
+  async ({ page, inventoryPage, productDetailsPage }) => {
+    for (const product of products) {
+      await test.step(`Verify cart functionality for ${product.name}`, async () => {
+        await inventoryPage.goto();
+
+        await expect(page).toHaveURL('/inventory.html');
+
+        await inventoryPage.openProductByName(product.id);
+
+        await expect(page).toHaveURL(
+          `/inventory-item.html?id=${product.id}`
+        );
+
+        await expect(
+          productDetailsPage.backToProductsButton
+        ).toBeVisible();
+
+        await expect(
+          productDetailsPage.productName
+        ).toHaveCount(1);
+
+        await expect(
+          productDetailsPage.productName
+        ).toHaveText(product.name);
+
+        // Verify the initial empty cart state
+        await test.step('Verify initial cart state', async () => {
+          await expect(
+            productDetailsPage.cartLink
+          ).toBeVisible();
+
+          await expect(
+            productDetailsPage.cartBadge
+          ).toHaveCount(0);
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toBeVisible();
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toBeEnabled();
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toHaveText('Add to cart');
+
+          await expect(
+            productDetailsPage.removeButton
+          ).toHaveCount(0);
+        });
+
+        // Add the current product to the cart
+        await test.step('Add product and verify cart state', async () => {
+          await productDetailsPage.addToCart();
+
+          await expect(
+            productDetailsPage.removeButton
+          ).toBeVisible();
+
+          await expect(
+            productDetailsPage.removeButton
+          ).toBeEnabled();
+
+          await expect(
+            productDetailsPage.removeButton
+          ).toHaveText('Remove');
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toHaveCount(0);
+
+          await expect(
+            productDetailsPage.cartBadge
+          ).toHaveCount(1);
+
+          await expect(
+            productDetailsPage.cartBadge
+          ).toBeVisible();
+
+          await expect(
+            productDetailsPage.cartBadge
+          ).toHaveText('1');
+
+          await expect(page).toHaveURL(
+            `/inventory-item.html?id=${product.id}`
+          );
+        });
+
+        // Remove the current product from the cart
+        await test.step('Remove product and verify empty cart state', async () => {
+          await productDetailsPage.removeFromCart();
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toBeVisible();
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toBeEnabled();
+
+          await expect(
+            productDetailsPage.addToCartButton
+          ).toHaveText('Add to cart');
+
+          await expect(
+            productDetailsPage.removeButton
+          ).toHaveCount(0);
+
+          await expect(
+            productDetailsPage.cartBadge
+          ).toHaveCount(0);
+
+          await expect(
+            productDetailsPage.cartLink
+          ).toBeVisible();
+
+          await expect(page).toHaveURL(
+            `/inventory-item.html?id=${product.id}`
+          );
+        });
+      });
+    }
+  }
+);
