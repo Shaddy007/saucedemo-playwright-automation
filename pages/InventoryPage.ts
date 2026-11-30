@@ -1,14 +1,27 @@
 import type { Page, Locator } from '@playwright/test';
 
+// Supported product sorting options
+export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
+
 export class InventoryPage {
   readonly page: Page;
   readonly pageTitle: Locator;
   readonly inventoryItems: Locator;
+  readonly productNames: Locator;
+  readonly sortDropdown: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.pageTitle = page.getByTestId('title');
     this.inventoryItems = page.getByTestId('inventory-item');
+
+    this.productNames = this.inventoryItems.getByTestId(
+      'inventory-item-name'
+    );
+
+    this.sortDropdown = page.getByTestId(
+      'product-sort-container'
+    );
   }
 
   async goto(): Promise<void> {
@@ -37,5 +50,10 @@ export class InventoryPage {
   // Locate images within a specific product card
   getProductImage(productCard: Locator): Locator {
     return productCard.locator('img');
+  }
+
+  // Select a product sorting option
+  async sortProducts(option: SortOption): Promise<void> {
+    await this.sortDropdown.selectOption(option);
   }
 }

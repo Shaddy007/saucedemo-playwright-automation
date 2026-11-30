@@ -104,3 +104,45 @@ test('INV-003 | Verify product images are displayed correctly @regression',
     }
   }
 );
+
+// Verify product sorting by name (A to Z)
+test('INV-004 | Verify product sorting by name (A-Z) @regression',
+  async ({ inventoryPage }) => {
+    // Prepare expected alphabetical orders
+    const expectedAscendingNames = products
+      .map((product) => product.name)
+      .sort((a, b) => a.localeCompare(b, 'en'));
+
+    const expectedDescendingNames = [
+      ...expectedAscendingNames
+    ].reverse();
+
+    await inventoryPage.goto();
+
+    await expect(inventoryPage.inventoryItems).toHaveCount(
+      products.length
+    );
+
+    await test.step('Establish descending product order', async () => {
+      await inventoryPage.sortProducts('za');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('za');
+
+      await expect(inventoryPage.productNames).toHaveText(
+        expectedDescendingNames
+      );
+    });
+
+    await test.step('Sort products by name in ascending order', async () => {
+      await inventoryPage.sortProducts('az');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('az');
+    });
+
+    await test.step('Verify ascending alphabetical order', async () => {
+      await expect(inventoryPage.productNames).toHaveText(
+        expectedAscendingNames
+      );
+    });
+  }
+);
