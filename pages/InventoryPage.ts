@@ -33,4 +33,9 @@ export class InventoryPage {
   getProductPrice(productCard: Locator): Locator {
     return productCard.getByTestId('inventory-item-price');
   }
+
+  // Locate images within a specific product card
+  getProductImage(productCard: Locator): Locator {
+    return productCard.locator('img');
+  }
 }

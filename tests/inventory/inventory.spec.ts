@@ -8,20 +8,16 @@ test('INV-001 | Verify product inventory count @smoke @regression',
   async ({ page, inventoryPage }) => {
     const expectedProductCount = products.length;
 
-    // Navigate to the inventory page
     await inventoryPage.goto();
 
-    // Verify inventory page URL and title
     await expect(page).toHaveURL('/inventory.html');
     await expect(inventoryPage.pageTitle).toBeVisible();
     await expect(inventoryPage.pageTitle).toHaveText('Products');
 
-    // Verify the total number of products
     await expect(inventoryPage.inventoryItems).toHaveCount(
       expectedProductCount
     );
 
-    // Verify every product card is visible
     for (const product of await inventoryPage.inventoryItems.all()) {
       await expect(product).toBeVisible();
     }
@@ -33,28 +29,78 @@ test('INV-002 | Verify product names and prices @regression',
   async ({ inventoryPage }) => {
     await inventoryPage.goto();
 
-    // Verify the inventory contains the expected number of products
     await expect(inventoryPage.inventoryItems).toHaveCount(
       products.length
     );
 
-    // Validate every product against the expected catalog
     for (const product of products) {
       const productCard = inventoryPage.getProductCard(product.name);
 
-      // Verify the product exists exactly once
       await expect(productCard).toHaveCount(1);
       await expect(productCard).toBeVisible();
 
-      // Verify product name
       await expect(
         inventoryPage.getProductName(productCard)
       ).toHaveText(product.name);
 
-      // Verify product price
       await expect(
         inventoryPage.getProductPrice(productCard)
       ).toHaveText(`$${product.price.toFixed(2)}`);
+    }
+  }
+);
+
+// Verify product images
+test('INV-003 | Verify product images are displayed correctly @regression',
+  async ({ inventoryPage }) => {
+    await inventoryPage.goto();
+
+    await expect(inventoryPage.inventoryItems).toHaveCount(
+      products.length
+    );
+
+    for (const product of products) {
+      await test.step(`Verify image for ${product.name}`, async () => {
+        const productCard = inventoryPage.getProductCard(product.name);
+        const productImage = inventoryPage.getProductImage(productCard);
+
+        // Verify the product exists exactly once
+        await expect(productCard).toHaveCount(1);
+
+        // Verify image count and visibility
+        await expect(productImage).toHaveCount(1);
+        await expect(productImage).toBeVisible();
+
+        // Verify expected image source
+        await expect(productImage).toHaveAttribute(
+          'src',
+          product.imageSrc
+        );
+
+        // Verify alternative text
+        await expect(productImage).toHaveAttribute(
+          'alt',
+          product.name
+        );
+
+        // Verify the image has successfully loaded
+        await expect.poll(
+          async () => {
+            return productImage.evaluate((element) => {
+              const image = element as HTMLImageElement;
+
+              return (
+                image.complete &&
+                image.naturalWidth > 0 &&
+                image.naturalHeight > 0
+              );
+            });
+          },
+          {
+            message: `Image should load successfully for ${product.name}`,
+          }
+        ).toBe(true);
+      });
     }
   }
 );
