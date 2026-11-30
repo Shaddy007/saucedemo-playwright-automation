@@ -61,4 +61,11 @@ export class InventoryPage {
   async sortProducts(option: SortOption): Promise<void> {
     await this.sortDropdown.selectOption(option);
   }
+
+  // Open product details through the product title link
+  async openProductByName(productId: number): Promise<void> {
+    await this.page
+      .getByTestId(`item-${productId}-title-link`)
+      .click();
+  }
 }

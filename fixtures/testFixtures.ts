@@ -2,12 +2,14 @@ import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { Menu } from '../components/Menu';
 import { InventoryPage } from '../pages/InventoryPage';
+import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 
 // Define custom fixture types
 type TestFixtures = {
   loginPage: LoginPage;
   menu: Menu;
   inventoryPage: InventoryPage;
+  productDetailsPage: ProductDetailsPage;
 };
 
 // Extend Playwright's built-in test fixtures
@@ -25,6 +27,11 @@ export const test = base.extend<TestFixtures>({
   inventoryPage: async ({ page }, use) => {
     const inventoryPage = new InventoryPage(page);
     await use(inventoryPage);
+  },
+
+  productDetailsPage: async ({ page }, use) => {
+    const productDetailsPage = new ProductDetailsPage(page);
+    await use(productDetailsPage);
   },
 });
 
