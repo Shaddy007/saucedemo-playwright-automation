@@ -1,7 +1,72 @@
 import { test, expect } from '../../fixtures/testFixtures';
+import type { SortOption } from '../../pages/InventoryPage';
 import productData from '../../test-data/products.json';
 
 const { products } = productData;
+
+// Prepare expected alphabetical product orders
+const ascendingNames = products
+  .map((product) => product.name)
+  .sort((a, b) => a.localeCompare(b, 'en'));
+
+const descendingNames = [...ascendingNames].reverse();
+
+// Prepare expected numerical price orders
+const ascendingPrices = products
+  .map((product) => product.price)
+  .sort((a, b) => a - b)
+  .map((price) => `$${price.toFixed(2)}`);
+
+const descendingPrices = [...ascendingPrices].reverse();
+
+// Define expected sequences for each sorting option
+const expectedOrders: Record<SortOption, string[]> = {
+  az: ascendingNames,
+  za: descendingNames,
+  lohi: ascendingPrices,
+  hilo: descendingPrices,
+};
+
+// Define sorting test case structure
+type SortingTestCase = {
+  id: string;
+  title: string;
+  initialOption: SortOption;
+  targetOption: SortOption;
+  sortBy: 'name' | 'price';
+};
+
+// Define sorting test datasets
+const sortingTestCases: SortingTestCase[] = [
+  {
+    id: 'INV-004',
+    title: 'Verify product sorting by name (A-Z)',
+    initialOption: 'za',
+    targetOption: 'az',
+    sortBy: 'name',
+  },
+  {
+    id: 'INV-005',
+    title: 'Verify product sorting by name (Z-A)',
+    initialOption: 'az',
+    targetOption: 'za',
+    sortBy: 'name',
+  },
+  {
+    id: 'INV-006',
+    title: 'Verify product sorting by price (Low to High)',
+    initialOption: 'hilo',
+    targetOption: 'lohi',
+    sortBy: 'price',
+  },
+  {
+    id: 'INV-007',
+    title: 'Verify product sorting by price (High to Low)',
+    initialOption: 'lohi',
+    targetOption: 'hilo',
+    sortBy: 'price',
+  },
+];
 
 // Verify product inventory count
 test('INV-001 | Verify product inventory count @smoke @regression',
@@ -105,223 +170,87 @@ test('INV-003 | Verify product images are displayed correctly @regression',
   }
 );
 
-// Verify product sorting by name (A to Z)
-test('INV-004 | Verify product sorting by name (A-Z) @regression',
-  async ({ inventoryPage }) => {
-    // Prepare expected alphabetical orders
-    const expectedAscendingNames = products
-      .map((product) => product.name)
-      .sort((a, b) => a.localeCompare(b, 'en'));
+// Data-driven product sorting tests
+for (const testCase of sortingTestCases) {
+  test(`${testCase.id} | ${testCase.title} @regression`,
+    async ({ inventoryPage }) => {
+      await inventoryPage.goto();
 
-    const expectedDescendingNames = [
-      ...expectedAscendingNames
-    ].reverse();
-
-    await inventoryPage.goto();
-
-    await expect(inventoryPage.inventoryItems).toHaveCount(
-      products.length
-    );
-
-    await test.step('Establish descending product order', async () => {
-      await inventoryPage.sortProducts('za');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('za');
-
-      await expect(inventoryPage.productNames).toHaveText(
-        expectedDescendingNames
-      );
-    });
-
-    await test.step('Sort products by name in ascending order', async () => {
-      await inventoryPage.sortProducts('az');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('az');
-    });
-
-    await test.step('Verify ascending alphabetical order', async () => {
-      await expect(inventoryPage.productNames).toHaveText(
-        expectedAscendingNames
-      );
-    });
-  }
-);
-
-// Verify product sorting by name (Z to A)
-test('INV-005 | Verify product sorting by name (Z-A) @regression',
-  async ({ inventoryPage }) => {
-    // Prepare expected alphabetical orders
-    const expectedAscendingNames = products
-      .map((product) => product.name)
-      .sort((a, b) => a.localeCompare(b, 'en'));
-
-    const expectedDescendingNames = [
-      ...expectedAscendingNames
-    ].reverse();
-
-    await inventoryPage.goto();
-
-    // Verify the total number of products
-    await expect(inventoryPage.inventoryItems).toHaveCount(
-      products.length
-    );
-
-    await test.step('Establish ascending product order', async () => {
-      await inventoryPage.sortProducts('az');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('az');
-
-      await expect(inventoryPage.productNames).toHaveText(
-        expectedAscendingNames
-      );
-    });
-
-    await test.step('Sort products by name in descending order', async () => {
-      await inventoryPage.sortProducts('za');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('za');
-    });
-
-    await test.step('Verify descending alphabetical order', async () => {
-      await expect(inventoryPage.productNames).toHaveText(
-        expectedDescendingNames
-      );
-    });
-  }
-);
-
-// Verify product sorting by price (Low to High)
-test('INV-006 | Verify product sorting by price (Low to High) @regression',
-  async ({ inventoryPage }) => {
-    // Prepare expected numeric price orders
-    const ascendingPrices = products
-      .map((product) => product.price)
-      .sort((a, b) => a - b);
-
-    const descendingPrices = [
-      ...ascendingPrices
-    ].reverse();
-
-    // Format prices to match the application UI
-    const expectedAscendingPrices = ascendingPrices.map(
-      (price) => `$${price.toFixed(2)}`
-    );
-
-    const expectedDescendingPrices = descendingPrices.map(
-      (price) => `$${price.toFixed(2)}`
-    );
-
-    await inventoryPage.goto();
-
-    await expect(inventoryPage.inventoryItems).toHaveCount(
-      products.length
-    );
-
-    await test.step('Establish descending price order', async () => {
-      await inventoryPage.sortProducts('hilo');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('hilo');
-
-      await expect(inventoryPage.productPrices).toHaveText(
-        expectedDescendingPrices
-      );
-    });
-
-    await test.step('Sort products by price from low to high', async () => {
-      await inventoryPage.sortProducts('lohi');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('lohi');
-    });
-
-    await test.step('Verify ascending numerical price order', async () => {
-      await expect(inventoryPage.productPrices).toHaveText(
-        expectedAscendingPrices
-      );
-    });
-
-    await test.step('Verify product integrity after sorting', async () => {
       await expect(inventoryPage.inventoryItems).toHaveCount(
         products.length
       );
 
-      for (const product of products) {
-        const productCard = inventoryPage.getProductCard(product.name);
+      // Select the appropriate locator for the sorting criteria
+      const productLocator =
+        testCase.sortBy === 'name'
+          ? inventoryPage.productNames
+          : inventoryPage.productPrices;
 
-        await expect(productCard).toHaveCount(1);
-        await expect(productCard).toBeVisible();
+      // Establish and verify the opposite initial sorting order
+      await test.step(
+        `Establish initial sorting order: ${testCase.initialOption}`,
+        async () => {
+          await inventoryPage.sortProducts(
+            testCase.initialOption
+          );
 
-        await expect(
-          inventoryPage.getProductPrice(productCard)
-        ).toHaveText(`$${product.price.toFixed(2)}`);
+          await expect(inventoryPage.sortDropdown).toHaveValue(
+            testCase.initialOption
+          );
+
+          await expect(productLocator).toHaveText(
+            expectedOrders[testCase.initialOption]
+          );
+        }
+      );
+
+      // Select the target sorting option
+      await test.step(
+        `Select target sorting option: ${testCase.targetOption}`,
+        async () => {
+          await inventoryPage.sortProducts(
+            testCase.targetOption
+          );
+
+          await expect(inventoryPage.sortDropdown).toHaveValue(
+            testCase.targetOption
+          );
+        }
+      );
+
+      // Verify the complete sorted sequence
+      await test.step(
+        `Verify expected ${testCase.sortBy} order: ${testCase.targetOption}`,
+        async () => {
+          await expect(productLocator).toHaveText(
+            expectedOrders[testCase.targetOption]
+          );
+        }
+      );
+
+      // Preserve product integrity checks for price sorting
+      if (testCase.sortBy === 'price') {
+        await test.step(
+          'Verify product integrity after sorting',
+          async () => {
+            await expect(
+              inventoryPage.inventoryItems
+            ).toHaveCount(products.length);
+
+            for (const product of products) {
+              const productCard =
+                inventoryPage.getProductCard(product.name);
+
+              await expect(productCard).toHaveCount(1);
+              await expect(productCard).toBeVisible();
+
+              await expect(
+                inventoryPage.getProductPrice(productCard)
+              ).toHaveText(`$${product.price.toFixed(2)}`);
+            }
+          }
+        );
       }
-    });
-  }
-);
-
-// Verify product sorting by price (High to Low)
-test('INV-007 | Verify product sorting by price (High to Low) @regression',
-  async ({ inventoryPage }) => {
-    // Prepare expected numeric price orders
-    const ascendingPrices = products
-      .map((product) => product.price)
-      .sort((a, b) => a - b);
-
-    const descendingPrices = [
-      ...ascendingPrices
-    ].reverse();
-
-    // Format prices to match the application UI
-    const expectedAscendingPrices = ascendingPrices.map(
-      (price) => `$${price.toFixed(2)}`
-    );
-
-    const expectedDescendingPrices = descendingPrices.map(
-      (price) => `$${price.toFixed(2)}`
-    );
-
-    await inventoryPage.goto();
-
-    await expect(inventoryPage.inventoryItems).toHaveCount(
-      products.length
-    );
-
-    await test.step('Establish ascending price order', async () => {
-      await inventoryPage.sortProducts('lohi');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('lohi');
-
-      await expect(inventoryPage.productPrices).toHaveText(
-        expectedAscendingPrices
-      );
-    });
-
-    await test.step('Sort products by price from high to low', async () => {
-      await inventoryPage.sortProducts('hilo');
-
-      await expect(inventoryPage.sortDropdown).toHaveValue('hilo');
-    });
-
-    await test.step('Verify descending numerical price order', async () => {
-      await expect(inventoryPage.productPrices).toHaveText(
-        expectedDescendingPrices
-      );
-    });
-
-    await test.step('Verify product integrity after sorting', async () => {
-      await expect(inventoryPage.inventoryItems).toHaveCount(
-        products.length
-      );
-
-      for (const product of products) {
-        const productCard = inventoryPage.getProductCard(product.name);
-
-        await expect(productCard).toHaveCount(1);
-        await expect(productCard).toBeVisible();
-
-        await expect(
-          inventoryPage.getProductPrice(productCard)
-        ).toHaveText(`$${product.price.toFixed(2)}`);
-      }
-    });
-  }
-);
+    }
+  );
+}
