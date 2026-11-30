@@ -146,3 +146,46 @@ test('INV-004 | Verify product sorting by name (A-Z) @regression',
     });
   }
 );
+
+// Verify product sorting by name (Z to A)
+test('INV-005 | Verify product sorting by name (Z-A) @regression',
+  async ({ inventoryPage }) => {
+    // Prepare expected alphabetical orders
+    const expectedAscendingNames = products
+      .map((product) => product.name)
+      .sort((a, b) => a.localeCompare(b, 'en'));
+
+    const expectedDescendingNames = [
+      ...expectedAscendingNames
+    ].reverse();
+
+    await inventoryPage.goto();
+
+    // Verify the total number of products
+    await expect(inventoryPage.inventoryItems).toHaveCount(
+      products.length
+    );
+
+    await test.step('Establish ascending product order', async () => {
+      await inventoryPage.sortProducts('az');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('az');
+
+      await expect(inventoryPage.productNames).toHaveText(
+        expectedAscendingNames
+      );
+    });
+
+    await test.step('Sort products by name in descending order', async () => {
+      await inventoryPage.sortProducts('za');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('za');
+    });
+
+    await test.step('Verify descending alphabetical order', async () => {
+      await expect(inventoryPage.productNames).toHaveText(
+        expectedDescendingNames
+      );
+    });
+  }
+);
