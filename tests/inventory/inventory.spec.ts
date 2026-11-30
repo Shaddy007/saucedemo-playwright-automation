@@ -257,3 +257,71 @@ test('INV-006 | Verify product sorting by price (Low to High) @regression',
     });
   }
 );
+
+// Verify product sorting by price (High to Low)
+test('INV-007 | Verify product sorting by price (High to Low) @regression',
+  async ({ inventoryPage }) => {
+    // Prepare expected numeric price orders
+    const ascendingPrices = products
+      .map((product) => product.price)
+      .sort((a, b) => a - b);
+
+    const descendingPrices = [
+      ...ascendingPrices
+    ].reverse();
+
+    // Format prices to match the application UI
+    const expectedAscendingPrices = ascendingPrices.map(
+      (price) => `$${price.toFixed(2)}`
+    );
+
+    const expectedDescendingPrices = descendingPrices.map(
+      (price) => `$${price.toFixed(2)}`
+    );
+
+    await inventoryPage.goto();
+
+    await expect(inventoryPage.inventoryItems).toHaveCount(
+      products.length
+    );
+
+    await test.step('Establish ascending price order', async () => {
+      await inventoryPage.sortProducts('lohi');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('lohi');
+
+      await expect(inventoryPage.productPrices).toHaveText(
+        expectedAscendingPrices
+      );
+    });
+
+    await test.step('Sort products by price from high to low', async () => {
+      await inventoryPage.sortProducts('hilo');
+
+      await expect(inventoryPage.sortDropdown).toHaveValue('hilo');
+    });
+
+    await test.step('Verify descending numerical price order', async () => {
+      await expect(inventoryPage.productPrices).toHaveText(
+        expectedDescendingPrices
+      );
+    });
+
+    await test.step('Verify product integrity after sorting', async () => {
+      await expect(inventoryPage.inventoryItems).toHaveCount(
+        products.length
+      );
+
+      for (const product of products) {
+        const productCard = inventoryPage.getProductCard(product.name);
+
+        await expect(productCard).toHaveCount(1);
+        await expect(productCard).toBeVisible();
+
+        await expect(
+          inventoryPage.getProductPrice(productCard)
+        ).toHaveText(`$${product.price.toFixed(2)}`);
+      }
+    });
+  }
+);
