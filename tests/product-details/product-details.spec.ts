@@ -182,3 +182,68 @@ test('PD-003 | Verify product name, description, price and image @regression',
     }
   }
 );
+
+// Verify navigation back to the inventory page
+test('PD-004 | Verify navigation back to inventory @regression',
+  async ({ page, inventoryPage, productDetailsPage }) => {
+    await inventoryPage.goto();
+
+    await expect(page).toHaveURL('/inventory.html');
+
+    for (const product of products) {
+      await test.step(`Verify back navigation from ${product.name}`, async () => {
+        // Open the product details page
+        await inventoryPage.openProductByName(product.id);
+
+        await expect(page).toHaveURL(
+          `/inventory-item.html?id=${product.id}`
+        );
+
+        await expect(
+          productDetailsPage.backToProductsButton
+        ).toBeVisible();
+
+        await expect(
+          productDetailsPage.productName
+        ).toHaveCount(1);
+
+        await expect(
+          productDetailsPage.productName
+        ).toHaveText(product.name);
+
+        // Navigate back using the application's back button
+        await productDetailsPage.backToProducts();
+
+        // Verify the inventory page URL and title
+        await expect(page).toHaveURL('/inventory.html');
+
+        await expect(
+          inventoryPage.pageTitle
+        ).toBeVisible();
+
+        await expect(
+          inventoryPage.pageTitle
+        ).toHaveText('Products');
+
+        // Verify the complete product catalog is restored
+        await expect(
+          inventoryPage.inventoryItems
+        ).toHaveCount(products.length);
+
+        for (const expectedProduct of products) {
+          const productCard = inventoryPage.getProductCard(
+            expectedProduct.name
+          );
+
+          await expect(productCard).toHaveCount(1);
+          await expect(productCard).toBeVisible();
+        }
+
+        // Verify the product details page is no longer displayed
+        await expect(
+          productDetailsPage.backToProductsButton
+        ).toHaveCount(0);
+      });
+    }
+  }
+);
