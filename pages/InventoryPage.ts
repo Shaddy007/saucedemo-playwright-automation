@@ -8,6 +8,7 @@ export class InventoryPage {
   readonly pageTitle: Locator;
   readonly inventoryItems: Locator;
   readonly productNames: Locator;
+  readonly productPrices: Locator;
   readonly sortDropdown: Locator;
 
   constructor(page: Page) {
@@ -17,6 +18,10 @@ export class InventoryPage {
 
     this.productNames = this.inventoryItems.getByTestId(
       'inventory-item-name'
+    );
+
+    this.productPrices = this.inventoryItems.getByTestId(
+      'inventory-item-price'
     );
 
     this.sortDropdown = page.getByTestId(
