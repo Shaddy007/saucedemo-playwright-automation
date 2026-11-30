@@ -68,4 +68,11 @@ export class InventoryPage {
       .getByTestId(`item-${productId}-title-link`)
       .click();
   }
+
+  // Open product details through the product image link
+  async openProductByImage(productId: number): Promise<void> {
+    await this.page
+      .getByTestId(`item-${productId}-img-link`)
+      .click();
+  }
 }
