@@ -1,72 +1,90 @@
-# Test Coverage
+# Test Coverage and Requirement Traceability
 
 ## 1. Project Overview
 
-| Item | Details |
+| Field | Details |
 |---|---|
-| Project | SauceDemo E-commerce Automation Framework |
-| Application | https://www.saucedemo.com |
+| Project Name | SauceDemo E-commerce E2E Test Automation |
+| Application Under Test | https://www.saucedemo.com |
 | Automation Tool | Playwright |
 | Programming Language | TypeScript |
-| Design Pattern | Page Object Model |
-| Test Approach | Functional, UI, Smoke, Regression, Negative, E2E |
-| Browsers | Chromium, Firefox, WebKit |
-| Test Data Management | Centralized JSON datasets |
-| Authentication Management | Playwright storageState |
-| Reporting | Playwright HTML Report |
-| Version Control | Git |
-| Current Milestone | Phase 2 - Inventory & Sorting |
+| Architecture | Page Object Model (POM) |
+| Test Data | JSON-based centralized test data |
+| Authentication Strategy | Playwright Storage State |
+| Browser Coverage | Chromium, Firefox, WebKit |
+| Execution Strategy | Cross-browser and parallel execution |
+| Reporting | Playwright HTML Reporter |
+| Current Phase | Phase 3 - Product Details |
 
-## 2. Module Coverage Summary
+### Objective
 
-| Module | Planned | Automated | Remaining | Status |
-|---|---:|---:|---:|---|
-| Authentication | 8 | 8 | 0 | Completed |
-| Inventory & Sorting | 7 | 7 | 0 | Completed |
-| Product Details | 5 | 0 | 5 | Pending |
-| Shopping Cart | 6 | 0 | 6 | Pending |
-| Checkout Information | 6 | 0 | 6 | Pending |
-| Checkout Overview & Completion | 6 | 0 | 6 | Pending |
-| Menu, Navigation & Defect Detection | 7 | 0 | 7 | Pending |
-| **Total** | **45** | **15** | **30** | **In Progress** |
+The objective of this project is to build a scalable, maintainable,
+and portfolio-ready end-to-end test automation framework covering
+critical e-commerce workflows.
 
-### 2.1 Overall Coverage Metrics
-
-| Metric | Result |
-|---|---:|
-| Total Planned Scenarios | 45 |
-| Automated Scenarios | 15 |
-| Remaining Scenarios | 30 |
-| Completed Modules | 2 of 7 |
-| Overall Planned Scenario Coverage | 33.33% |
-
-Coverage is measured against the project's defined test scenario roadmap.
-It does not represent exhaustive application coverage or source code coverage.
+The framework focuses on functional validation, regression testing,
+cross-browser compatibility, reusable architecture, data-driven
+testing, and defect detection.
 
 ---
 
-## 3. Module 1: Authentication
+## 2. Overall Test Coverage Summary
+
+| Module | Planned | Automated | Remaining | Coverage | Status |
+|---|---:|---:|---:|---:|---|
+| Authentication | 8 | 8 | 0 | 100% | Completed |
+| Inventory and Sorting | 7 | 7 | 0 | 100% | Completed |
+| Product Details | 5 | 5 | 0 | 100% | Completed |
+| Shopping Cart | 6 | 0 | 6 | 0% | Planned |
+| Checkout Information | 6 | 0 | 6 | 0% | Planned |
+| Checkout Overview and Completion | 6 | 0 | 6 | 0% | Planned |
+| Menu, Navigation and Defect Detection | 7 | 0 | 7 | 0% | Planned |
+| **Total** | **45** | **20** | **25** | **44.44%** | **In Progress** |
+
+### Coverage Calculation
+
+- Total planned business scenarios: 45
+- Total automated business scenarios: 20
+- Remaining business scenarios: 25
+- Overall planned scenario automation coverage: 44.44%
+- Completed functional modules: 3 out of 7
+
+Coverage represents automated scenarios against the planned
+project scope. It does not represent source code coverage or
+complete application functionality coverage.
+
+---
+
+## 3. Module 1 - Authentication
 
 ### 3.1 Objective
 
-Validate authentication functionality, credential validation, mandatory
-field validation, logout, unauthorized page access, and error message
-dismissal across supported browser projects.
+Validate successful authentication, invalid login attempts,
+mandatory field validation, logout functionality, unauthorized
+access prevention, and error message dismissal.
 
-### 3.2 Test Scenarios
+### 3.2 Preconditions
 
-| Test ID | Test Scenario | Expected Result | Priority | Test Type | Tags |
-|---|---|---|---|---|---|
-| AUTH-001 | Login with valid credentials | User navigates to the inventory page | High | Positive | @smoke, @regression |
-| AUTH-002 | Login with a locked-out user | Login is rejected with a locked-out user error | High | Negative | @negative, @regression |
-| AUTH-003 | Login with incorrect password | Login is rejected with an invalid credentials error | High | Negative | @negative, @regression |
-| AUTH-004 | Login with empty username | Username required error is displayed | High | Negative, Field Validation | @negative, @regression |
-| AUTH-005 | Login with empty password | Password required error is displayed | High | Negative, Field Validation | @negative, @regression |
-| AUTH-006 | Verify successful logout | User returns to the login page and the login form is visible | High | Positive | @smoke, @regression |
-| AUTH-007 | Verify protected page access without login | Unauthorized user is redirected to the login page with an error message | High | Negative, Access Control | @negative, @regression |
-| AUTH-008 | Verify login error message dismissal | Error disappears and the login form remains usable | Medium | Functional, UI | @regression |
+- SauceDemo is accessible.
+- Valid demonstration credentials are available.
+- Authentication tests execute in fresh browser contexts.
+- Authentication tests do not depend on an existing authenticated
+  storage state.
 
-### 3.3 Cross-Browser Execution Results
+### 3.3 Test Scenario Coverage
+
+| Test ID | Test Scenario | Expected Result | Status |
+|---|---|---|---|
+| AUTH-001 | Login with valid credentials | User is redirected to the inventory page | Passed |
+| AUTH-002 | Login with a locked-out user | Appropriate locked-out error is displayed | Passed |
+| AUTH-003 | Login with an incorrect password | Appropriate authentication error is displayed | Passed |
+| AUTH-004 | Login with an empty username | Username validation error is displayed | Passed |
+| AUTH-005 | Login with an empty password | Password validation error is displayed | Passed |
+| AUTH-006 | Verify logout functionality | User is redirected to the login page | Passed |
+| AUTH-007 | Access protected inventory without authentication | Unauthorized access is prevented | Passed |
+| AUTH-008 | Verify error message dismissal | Authentication error message is dismissed | Passed |
+
+### 3.4 Cross-Browser Execution Results
 
 | Test ID | Chromium | Firefox | WebKit |
 |---|---|---|---|
@@ -79,265 +97,144 @@ dismissal across supported browser projects.
 | AUTH-007 | Passed | Passed | Passed |
 | AUTH-008 | Passed | Passed | Passed |
 
-### 3.4 Test Execution Summary
+### 3.5 Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Unique Test Scenarios | 8 |
-| Browser Projects Tested | 3 |
-| Total Test Executions | 24 |
-| Passed | 24 |
-| Failed | 0 |
-| Skipped | 0 |
+| Planned Scenarios | 8 |
+| Automated Scenarios | 8 |
+| Browser Engines | 3 |
+| Reported Test Executions | 24 |
+| Reported Passed Executions | 24 |
+| Reported Failed Executions | 0 |
+| Module Coverage | 100% |
 | Reported Pass Rate | 100% |
-| Planned Authentication Coverage | 100% |
-| Overall Planned Scenario Coverage at Phase 1 Completion | 17.78% |
 
-### 3.5 Framework Implementation
+### 3.6 Framework Implementation
 
-- Page Object Model
-- Reusable Menu component
-- Centralized JSON test data
-- Data-driven authentication testing
-- Custom Playwright fixtures
-- Independent browser contexts
-- Authentication state management using storageState
-- Cross-browser execution
-- Parallel test execution support
-- Smoke, negative, and regression tagging
-- HTML test reporting
-- Failure screenshots, videos, and traces
-- TypeScript static type checking
+- Login Page Object.
+- Reusable Menu component.
+- Centralized authentication test data.
+- Custom Playwright fixtures.
+- Positive and negative authentication testing.
+- Web-first assertions.
+- Isolated browser contexts.
+- Cross-browser execution.
+- Authentication storage state setup.
 
-### 3.6 Requirement Traceability
+### 3.7 Requirement Traceability Matrix
 
-| Requirement ID | Requirement | Test Coverage | Status |
+| Requirement ID | Requirement | Test ID | Status |
 |---|---|---|---|
-| REQ-AUTH-001 | Valid users can authenticate successfully | AUTH-001 | Passed |
-| REQ-AUTH-002 | Locked-out users cannot authenticate | AUTH-002 | Passed |
-| REQ-AUTH-003 | Invalid credentials must be rejected | AUTH-003 | Passed |
-| REQ-AUTH-004 | Username must be mandatory | AUTH-004 | Passed |
-| REQ-AUTH-005 | Password must be mandatory | AUTH-005 | Passed |
-| REQ-AUTH-006 | Authenticated users can log out | AUTH-006 | Passed |
-| REQ-AUTH-007 | Protected pages require authentication | AUTH-007 | Passed |
-| REQ-AUTH-008 | Login error messages can be dismissed | AUTH-008 | Passed |
+| REQ-AUTH-001 | Authenticate valid users | AUTH-001 | Covered |
+| REQ-AUTH-002 | Prevent locked-out users from logging in | AUTH-002 | Covered |
+| REQ-AUTH-003 | Reject invalid credentials | AUTH-003 | Covered |
+| REQ-AUTH-004 | Validate mandatory username | AUTH-004 | Covered |
+| REQ-AUTH-005 | Validate mandatory password | AUTH-005 | Covered |
+| REQ-AUTH-006 | Allow authenticated users to log out | AUTH-006 | Covered |
+| REQ-AUTH-007 | Prevent unauthorized inventory access | AUTH-007 | Covered |
+| REQ-AUTH-008 | Allow users to dismiss authentication errors | AUTH-008 | Covered |
 
-### 3.7 Defect Status
+### 3.8 Scope Limitations
 
-No unexpected defects were reported during the execution
-of the eight authentication scenarios.
+The following scenarios are outside the current authentication
+module scope:
 
-The locked-out user rejection is expected application behavior
-and is not considered a defect.
-
-### 3.8 Scope and Limitations
-
-The authentication module covers the eight planned UI-level scenarios.
-
-The following areas are outside the current authentication test scope:
-
-- User registration
-- Password reset
-- Multi-factor authentication
-- Account recovery
-- API-level authentication
-- Session expiration
-- Security penetration testing
-- Protected page access after logout
-- Concurrent login session management
-
-The reported 100% coverage represents completion of the planned
-authentication scenarios, not exhaustive application coverage.
-
-### 3.9 Execution Commands
-
-Run authentication tests on Chromium:
-
-```powershell
-npx playwright test tests/auth/login.spec.ts --project=chromium
-```
-
-Run authentication tests across all three browsers:
-
-```powershell
-npx playwright test tests/auth/login.spec.ts --project=chromium --project=firefox --project=webkit
-```
-
-Run authentication smoke tests:
-
-```powershell
-npx playwright test tests/auth/login.spec.ts --grep @smoke
-```
-
-Run authentication negative tests:
-
-```powershell
-npx playwright test tests/auth/login.spec.ts --grep @negative
-```
-
-Run TypeScript type checking:
-
-```powershell
-npx tsc --noEmit
-```
-
-View HTML report:
-
-```powershell
-npx playwright show-report
-```
+- User registration.
+- Password reset.
+- Multi-factor authentication.
+- Account recovery.
+- Session expiration.
+- Concurrent session management.
+- Authentication API testing.
+- Security penetration testing.
+- Protected-page access after logout as a separate scenario.
 
 ---
 
-## 4. Module 2: Inventory & Sorting
+## 4. Module 2 - Inventory and Sorting
 
 ### 4.1 Objective
 
-Validate inventory page navigation, product availability, product data
-integrity, image loading, alphabetical sorting, and numerical price
-sorting across authenticated browser projects.
-
-Ensure that price sorting does not introduce missing products,
-duplicate products, or incorrect product-price associations.
+Validate product availability, catalog accuracy, product image
+integrity, and alphabetical and numerical sorting functionality.
 
 ### 4.2 Preconditions
 
-- The SauceDemo application is accessible.
-- The standard user account is available.
-- Authentication setup completes successfully.
-- A valid authentication storageState file is generated.
-- The expected product catalog is available in products.json.
-- Authenticated browser projects are correctly configured.
+- The user is authenticated as standard_user.
+- A valid authentication storage state is available.
+- The inventory page is accessible.
+- Expected product information is available in products.json.
 
-### 4.3 Test Scenarios
+### 4.3 Test Scenario Coverage
 
-| Test ID | Test Scenario | Expected Result | Priority | Test Type | Tags |
-|---|---|---|---|---|---|
-| INV-001 | Verify product inventory count | Inventory page loads with the expected title and six visible product cards | High | Positive, Functional | @smoke, @regression |
-| INV-002 | Verify product names and prices | Every expected product exists exactly once with its corresponding name and price | High | Functional, Data Integrity | @regression |
-| INV-003 | Verify product images are displayed correctly | Each product has one visible image with the expected source, alternative text, and successful loading status | Medium | Functional, UI | @regression |
-| INV-004 | Verify product sorting by name (A-Z) | Products are displayed in ascending alphabetical order after selecting the A-Z option | High | Positive, Functional | @regression |
-| INV-005 | Verify product sorting by name (Z-A) | Products are displayed in descending alphabetical order after selecting the Z-A option | High | Positive, Functional | @regression |
-| INV-006 | Verify product sorting by price (Low to High) | Products are displayed in ascending numerical price order without changing product-price associations | High | Positive, Functional, Data Integrity | @regression |
-| INV-007 | Verify product sorting by price (High to Low) | Products are displayed in descending numerical price order without changing product-price associations | High | Positive, Functional, Data Integrity | @regression |
+| Test ID | Test Scenario | Priority | Expected Result | Status |
+|---|---|---|---|---|
+| INV-001 | Verify product inventory count | High | All six product cards are displayed | Passed |
+| INV-002 | Verify product names and prices | High | All product names and prices match expected data | Passed |
+| INV-003 | Verify product images | Medium | Correct product images are visible and loaded | Passed |
+| INV-004 | Verify name sorting A-Z | High | Products are sorted alphabetically in ascending order | Passed |
+| INV-005 | Verify name sorting Z-A | High | Products are sorted alphabetically in descending order | Passed |
+| INV-006 | Verify price sorting Low to High | High | Prices are sorted numerically in ascending order | Passed |
+| INV-007 | Verify price sorting High to Low | High | Prices are sorted numerically in descending order | Passed |
 
-### 4.4 Detailed Validation Coverage
+### 4.4 Verified Product Catalog
 
-| Test ID | Validated Areas |
-|---|---|
-| INV-001 | Inventory URL, page title, product count, product card visibility |
-| INV-002 | Product existence, uniqueness, card visibility, exact product name, formatted product price |
-| INV-003 | Product existence, image count, image visibility, image source, alternative text, image loading status, positive natural dimensions |
-| INV-004 | Initial descending order, selected sorting option, complete ascending name sequence |
-| INV-005 | Initial ascending order, selected sorting option, complete descending name sequence |
-| INV-006 | Initial descending price order, selected sorting option, complete ascending price sequence, product-price integrity |
-| INV-007 | Initial ascending price order, selected sorting option, complete descending price sequence, product-price integrity |
+| Product ID | Product Name | Price |
+|---:|---|---:|
+| 4 | Sauce Labs Backpack | $29.99 |
+| 0 | Sauce Labs Bike Light | $9.99 |
+| 1 | Sauce Labs Bolt T-Shirt | $15.99 |
+| 5 | Sauce Labs Fleece Jacket | $49.99 |
+| 2 | Sauce Labs Onesie | $7.99 |
+| 3 | Test.allTheThings() T-Shirt (Red) | $15.99 |
 
-### 4.5 Product Test Data
-
-Product information is maintained in:
+Source of expected product data:
 
 `test-data/products.json`
 
-The dataset acts as a centralized regression baseline for inventory
-validation and can be reused by future Product Details, Shopping Cart,
-and Checkout modules.
+### 4.5 Verified Inventory Locators
 
-| Product Name | Expected Price (USD) |
-|---|---:|
-| Sauce Labs Backpack | 29.99 |
-| Sauce Labs Bike Light | 9.99 |
-| Sauce Labs Bolt T-Shirt | 15.99 |
-| Sauce Labs Fleece Jacket | 49.99 |
-| Sauce Labs Onesie | 7.99 |
-| Test.allTheThings() T-Shirt (Red) | 15.99 |
-
-The expected catalog contains six products.
-
-Prices are stored as numeric values to support numerical sorting
-and future financial calculations.
-
-Currency formatting is applied when comparing expected prices
-with the application UI.
-
-#### Verified Product Image Sources
-
-| Product | Expected Image Source |
+| Element | Test ID or Locator |
 |---|---|
-| Sauce Labs Backpack | `/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg` |
-| Sauce Labs Bike Light | `/assets/bike-light-1200x1500-DxcZRFOA.jpg` |
-| Sauce Labs Bolt T-Shirt | `/assets/bolt-shirt-1200x1500-mR0ldpVS.jpg` |
-| Sauce Labs Fleece Jacket | `/assets/sauce-pullover-1200x1500-BfbI-PSd.jpg` |
-| Sauce Labs Onesie | `/assets/red-onesie-1200x1500-BrSuq0ic.jpg` |
-| Test.allTheThings() T-Shirt (Red) | `/assets/red-tatt-1200x1500-E-qp6aYf.jpg` |
+| Page title | title |
+| Product card | inventory-item |
+| Product name | inventory-item-name |
+| Product price | inventory-item-price |
+| Sorting dropdown | product-sort-container |
+| Product image | img scoped to the product card |
+| Product title link | item-{id}-title-link |
+| Product image link | item-{id}-img-link |
 
-Expected image alternative text matches the corresponding product name
-in the verified application baseline.
+Inventory page URL:
 
-Image validation checks the following browser DOM properties:
+`/inventory.html`
 
-- `complete`
-- `naturalWidth`
-- `naturalHeight`
+Expected page title:
 
-An image is considered successfully loaded when its loading is complete
-and both natural dimensions are greater than zero.
+`Products`
 
-### 4.6 Verified Inventory Locators
+### 4.6 Sorting Configuration
 
-The Playwright configuration uses `data-test` as the test ID attribute.
-
-| Element | Locator or Test ID |
-|---|---|
-| Inventory Page Title | `title` |
-| Inventory Container | `inventory-container` |
-| Inventory List | `inventory-list` |
-| Product Card | `inventory-item` |
-| Product Name | `inventory-item-name` |
-| Product Price | `inventory-item-price` |
-| Product Image | `img` scoped within the product card |
-| Sorting Dropdown | `product-sort-container` |
-
-Locators were established through Playwright Codegen and application
-DOM inspection before implementation.
-
-Product-specific image and image-link test IDs were also inspected
-for future reuse.
-
-### 4.7 Sorting Test Data
-
-| Sorting Option | Application Value | Validation Criteria |
+| Sorting Option | Application Value | Test ID |
 |---|---|---|
-| Name (A to Z) | `az` | Ascending alphabetical order |
-| Name (Z to A) | `za` | Descending alphabetical order |
-| Price (low to high) | `lohi` | Ascending numerical price order |
-| Price (high to low) | `hilo` | Descending numerical price order |
+| Name (A to Z) | az | INV-004 |
+| Name (Z to A) | za | INV-005 |
+| Price (low to high) | lohi | INV-006 |
+| Price (high to low) | hilo | INV-007 |
 
-#### Data-Driven Sorting Scenarios
+### 4.7 Image Validation Strategy
 
-| Test ID | Initial Sorting Option | Target Sorting Option | Sorting Criteria |
-|---|---|---|---|
-| INV-004 | `za` | `az` | Name |
-| INV-005 | `az` | `za` | Name |
-| INV-006 | `hilo` | `lohi` | Price |
-| INV-007 | `lohi` | `hilo` | Price |
+The product image validation checks:
 
-The sorting tests establish and validate an opposite initial
-sorting order before selecting the target sorting option.
-
-Expected sorting sequences are generated from the centralized
-product dataset rather than collected from the current UI output.
-
-Name sorting uses English alphabetical comparison.
-
-Price sorting uses numerical comparators before applying
-currency formatting.
-
-Products with equal prices are not required to follow a specific
-secondary ordering rule because no such requirement has been established.
-
-Each sorting dataset generates an independently registered
-Playwright test with its original test ID.
+- Expected product card exists exactly once.
+- Exactly one image exists inside the product card.
+- Product image is visible.
+- Image source matches expected test data.
+- Alternative text matches the product name.
+- Image loading is complete.
+- Natural image width is greater than zero.
+- Natural image height is greater than zero.
 
 ### 4.8 Cross-Browser Execution Results
 
@@ -351,607 +248,660 @@ Playwright test with its original test ID.
 | INV-006 | Passed | Passed | Passed |
 | INV-007 | Passed | Passed | Passed |
 
-### 4.9 Test Execution Summary
+### 4.9 Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Unique Test Scenarios | 7 |
-| Browser Projects Tested | 3 |
-| Total Business Test Executions | 21 |
-| Passed Business Test Executions | 21 |
-| Failed Business Test Executions | 0 |
-| Skipped Business Test Executions | 0 |
-| Authentication Setup Executions | 1 |
-| Total Executions Including Setup | 22 |
+| Planned Scenarios | 7 |
+| Automated Scenarios | 7 |
+| Browser Engines | 3 |
+| Reported Test Executions | 21 |
+| Reported Passed Executions | 21 |
+| Reported Failed Executions | 0 |
+| Module Coverage | 100% |
 | Reported Pass Rate | 100% |
-| Planned Inventory Coverage | 100% |
-| Overall Planned Scenario Coverage at Phase 2 Completion | 33.33% |
 
-The authentication setup execution is counted as framework
-infrastructure and is not included in the planned business
-scenario count.
+### 4.10 Requirement Traceability Matrix
 
-### 4.10 Framework Implementation
-
-- Inventory Page Object
-- Reusable inventory navigation method
-- Product-specific locator scoping
-- Exact product name matching
-- Centralized JSON product catalog
-- Reusable product name, price, and image locators
-- Reusable product sorting method
-- TypeScript Union Types for sorting options
-- TypeScript Record utility type for expected sorting sequences
-- Custom InventoryPage fixture
-- Authenticated browser projects
-- Authentication state reuse using storageState
-- Retryable Playwright assertions
-- Image source and alternative text validation
-- Broken image detection using browser DOM properties
-- Retryable image loading validation using expect.poll()
-- Named execution steps using test.step()
-- Numerical and alphabetical sorting validation
-- Product-price integrity validation
-- Data-driven sorting test parameterization
-- Independent test registration and reporting
-- Cross-browser regression testing
-
-### 4.11 Requirement Traceability
-
-| Requirement ID | Requirement | Test Coverage | Status |
+| Requirement ID | Requirement | Test ID | Status |
 |---|---|---|---|
-| REQ-INV-001 | The inventory page must display all expected product cards | INV-001 | Passed |
-| REQ-INV-002 | Each product must display its expected name and corresponding price | INV-002 | Passed |
-| REQ-INV-003 | Each product must display a visible and successfully loaded image with its expected source and alternative text | INV-003 | Passed |
-| REQ-INV-004 | Products must be sortable by name in ascending alphabetical order | INV-004 | Passed |
-| REQ-INV-005 | Products must be sortable by name in descending alphabetical order | INV-005 | Passed |
-| REQ-INV-006 | Products must be sortable by price in ascending numerical order while preserving product-price integrity | INV-006 | Passed |
-| REQ-INV-007 | Products must be sortable by price in descending numerical order while preserving product-price integrity | INV-007 | Passed |
+| REQ-INV-001 | Display the complete product catalog | INV-001 | Covered |
+| REQ-INV-002 | Display accurate product names and prices | INV-002 | Covered |
+| REQ-INV-003 | Display correct and successfully loaded product images | INV-003 | Covered |
+| REQ-INV-004 | Support ascending alphabetical sorting | INV-004 | Covered |
+| REQ-INV-005 | Support descending alphabetical sorting | INV-005 | Covered |
+| REQ-INV-006 | Support ascending numerical price sorting | INV-006 | Covered |
+| REQ-INV-007 | Support descending numerical price sorting | INV-007 | Covered |
 
-### 4.12 Refactoring Summary
+### 4.11 Refactoring and Optimization
 
-The four sorting scenarios were initially implemented as
-individual test cases to establish and validate their behavior.
+- Centralized product data in JSON.
+- Reusable Inventory Page Object.
+- Exact product identification using scoped locators.
+- TypeScript union type for sorting options.
+- Typed sorting scenario configuration.
+- Data-driven sorting test registration.
+- Independent expected sorting sequences.
+- Opposite initial sorting state validation.
+- Product integrity validation after price sorting.
+- Reusable reporting steps using test.step().
+- Preservation of all seven original test scenarios.
 
-They were subsequently refactored into a reusable,
-data-driven implementation.
+### 4.12 Scope Limitations
 
-| Area | Before Refactoring | After Refactoring |
+- Inventory management and stock updates are not covered.
+- Product creation, modification, and deletion are not covered.
+- Product search and filtering are not covered.
+- Pagination is not covered.
+- Equal-price product tie ordering is not independently enforced.
+- Image checks do not include pixel-level visual comparison.
+- Image source expectations may require updates after application
+  asset changes.
+
+---
+
+## 5. Module 3 - Product Details
+
+### 5.1 Objective
+
+Validate navigation to individual product details pages,
+product information accuracy, navigation back to inventory,
+and cart functionality directly from product details.
+
+### 5.2 Preconditions
+
+- The user is authenticated as standard_user.
+- A valid authentication storage state is available.
+- The inventory page is accessible.
+- All six expected products are available.
+- Product identifiers, descriptions, prices, and image information
+  are available in products.json.
+- The cart is initially empty for cart functionality testing.
+
+### 5.3 Test Scenario Coverage
+
+| Test ID | Test Scenario | Priority | Tags | Expected Result | Status |
+|---|---|---|---|---|---|
+| PD-001 | Open product details by clicking product name | High | Smoke, Regression | Correct product details page opens | Passed |
+| PD-002 | Open product details by clicking product image | High | Regression | Correct product details page opens | Passed |
+| PD-003 | Verify product name, description, price and image | High | Regression | Product information matches expected data | Passed |
+| PD-004 | Verify navigation back to inventory | High | Regression | User returns to the complete inventory page | Passed |
+| PD-005 | Verify add and remove product from product details | High | Smoke, Regression | Cart badge and button states update correctly | Passed |
+
+### 5.4 Product-Level Coverage
+
+| Product Name | PD-001 | PD-002 | PD-003 | PD-004 | PD-005 |
+|---|---|---|---|---|---|
+| Sauce Labs Backpack | Passed | Passed | Passed | Passed | Passed |
+| Sauce Labs Bike Light | N/A | N/A | Passed | Passed | Passed |
+| Sauce Labs Bolt T-Shirt | N/A | N/A | Passed | Passed | Passed |
+| Sauce Labs Fleece Jacket | N/A | N/A | Passed | Passed | Passed |
+| Sauce Labs Onesie | N/A | N/A | Passed | Passed | Passed |
+| Test.allTheThings() T-Shirt (Red) | N/A | N/A | Passed | Passed | Passed |
+
+N/A indicates that the product is not included in the specific
+scenario's current automated dataset.
+
+PD-001 and PD-002 use Sauce Labs Backpack as the representative
+navigation product.
+
+PD-003, PD-004, and PD-005 validate all six products using
+centralized JSON test data.
+
+### 5.5 Verified Product Details URLs
+
+| Product | Product ID | Relative URL |
+|---|---:|---|
+| Sauce Labs Backpack | 4 | /inventory-item.html?id=4 |
+| Sauce Labs Bike Light | 0 | /inventory-item.html?id=0 |
+| Sauce Labs Bolt T-Shirt | 1 | /inventory-item.html?id=1 |
+| Sauce Labs Fleece Jacket | 5 | /inventory-item.html?id=5 |
+| Sauce Labs Onesie | 2 | /inventory-item.html?id=2 |
+| Test.allTheThings() T-Shirt (Red) | 3 | /inventory-item.html?id=3 |
+
+### 5.6 Product Details Locators
+
+| Element | Test ID |
+|---|---|
+| Product name | inventory-item-name |
+| Product description | inventory-item-desc |
+| Product price | inventory-item-price |
+| Back to products button | back-to-products |
+| Add to cart button | add-to-cart |
+| Remove button | remove |
+| Shopping cart link | shopping-cart-link |
+| Shopping cart badge | shopping-cart-badge |
+
+### 5.7 Product Image Locators
+
+| Product | Image Test ID |
+|---|---|
+| Sauce Labs Backpack | item-sauce-labs-backpack-img |
+| Sauce Labs Bike Light | item-sauce-labs-bike-light-img |
+| Sauce Labs Bolt T-Shirt | item-sauce-labs-bolt-t-shirt-img |
+| Sauce Labs Fleece Jacket | item-sauce-labs-fleece-jacket-img |
+| Sauce Labs Onesie | item-sauce-labs-onesie-img |
+| Test.allTheThings() T-Shirt (Red) | item-test.allthethings()-t-shirt-(red)-img |
+
+### 5.8 Product Test Data Structure
+
+The centralized products.json file contains the following
+properties for each product:
+
+| Property | Type | Purpose |
 |---|---|---|
-| Sorting Test Implementations | 4 individual implementations | 1 reusable implementation |
-| Sorting Test Cases | 4 | 4 |
-| Expected Data Preparation | Repeated | Centralized |
-| Sorting Configuration | Individual test logic | Structured TypeScript datasets |
-| Test IDs | INV-004 to INV-007 | Preserved |
-| Product Integrity Assertions | Implemented | Preserved |
-| Named Execution Steps | Implemented | Preserved |
-| Total Inventory Scenarios | 7 | 7 |
-| Cross-Browser Coverage | 3 browser projects | 3 browser projects |
+| id | number | Identifies the product and its details URL |
+| name | string | Expected product name |
+| description | string | Expected product description |
+| price | number | Expected numerical product price |
+| imageSrc | string | Expected product image source |
+| detailsImageTestId | string | Product details image locator |
 
-The refactoring was followed by static type checking,
-test discovery, targeted sorting test execution,
-inventory regression testing, and complete project regression.
+Product information is based on the observed standard-user
+application catalog.
 
-No additional business scenarios were introduced during refactoring.
+The inspection data is stored as a static test baseline rather
+than dynamically reading expected values during test execution.
 
-### 4.13 Defect Status
+### 5.9 Product Information Validation
 
-No unexpected functional defects were reported during the execution
-of the seven planned inventory scenarios using the standard user account.
+PD-003 validates the following for every product:
 
-Browser console warnings and unauthorized resource messages were
-observed during application exploration.
+- Correct product details URL.
+- Visible Back to products button.
+- Exactly one product name element.
+- Correct and visible product name.
+- Exactly one product description element.
+- Correct and visible product description.
+- Exactly one product price element.
+- Correct and visible product price.
+- Exactly one expected product image.
+- Visible product image.
+- Correct image source.
+- Correct alternative text.
+- Successful image loading.
+- Positive natural image dimensions.
 
-Their cause, reproducibility, and impact on business functionality
-have not been established. Therefore, they are not classified
-as confirmed defects at this stage.
+### 5.10 Back Navigation Validation
 
-Special-user defect investigation is planned for a later phase.
+PD-004 validates the following for every product:
 
-### 4.14 Scope and Limitations
+- Correct product details page is opened.
+- Product identity matches expected data.
+- Back to products button is visible.
+- Application back navigation works correctly.
+- Inventory URL is restored.
+- Inventory page title is Products.
+- All six expected product cards are displayed.
+- Every expected product exists exactly once.
+- Product details back button is no longer present.
 
-The Inventory & Sorting module covers seven planned UI-level scenarios.
+### 5.11 Cart State Transition Coverage
 
-The following areas are outside the current inventory test scope:
+| Validation | Initial State | After Adding | After Removing |
+|---|---|---|---|
+| Add to cart button | Visible and enabled | Absent | Visible and enabled |
+| Remove button | Absent | Visible and enabled | Absent |
+| Cart badge count | 0 elements | 1 element | 0 elements |
+| Cart badge text | N/A | 1 | N/A |
+| Product details URL | Correct | Unchanged | Unchanged |
 
-- Product details page validation
-- Product description validation
-- Add-to-cart functionality
-- Remove-from-cart functionality
-- Shopping cart badge validation
-- Checkout functionality
-- Backend inventory database validation
-- API-level inventory validation
-- Inventory performance and load testing
-- Responsive layout testing across mobile devices
-- Comprehensive accessibility testing
-- Pixel-level visual regression testing
-- Special-user defect investigation
+PD-005 verifies the complete empty-to-populated-to-empty
+cart state transition for all six products.
 
-Additional limitations:
+The scenario also verifies the expected Add to cart and Remove
+button text, and the visibility of the shopping cart link
+during the initial and restored empty states.
 
-- Expected product data is based on a manually verified
-  application catalog rather than official business specifications.
+### 5.12 Cross-Browser Execution Results
 
-- Exact image source paths contain build-specific filename suffixes.
-  A future application deployment may require baseline review.
+| Test ID | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| PD-001 | Passed | Passed | Passed |
+| PD-002 | Passed | Passed | Passed |
+| PD-003 | Passed | Passed | Passed |
+| PD-004 | Passed | Passed | Passed |
+| PD-005 | Passed | Passed | Passed |
 
-- Image source validation does not guarantee that image file contents
-  remain visually identical.
-
-- Alternative text validation alone does not establish
-  accessibility compliance.
-
-- Equal-price products may appear in either relative order because
-  a secondary sorting requirement has not been established.
-
-- Sorting tests verify DOM element order. They do not perform
-  pixel-level validation of visual layout.
-
-- Each sorting test uses an opposite sorting option as its
-  initial state. A defect in that initial sorting option may
-  cause a related test to fail during precondition validation.
-
-- Catalog validation stops at the first failed assertion
-  within an individual test execution.
-
-The reported 100% inventory coverage represents completion
-of the seven planned scenarios, not exhaustive inventory testing.
-
-### 4.15 Execution Commands
-
-Run inventory tests on authenticated Chromium:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated
-```
-
-Run inventory tests in headed mode:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --headed
-```
-
-Run inventory tests across all three authenticated browser projects:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
-```
-
-Run inventory smoke tests:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --grep @smoke
-```
-
-Run inventory regression tests:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --grep @regression
-```
-
-Run image validation:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --grep INV-003
-```
-
-Run all four sorting scenarios:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --grep "INV-00[4-7]"
-```
-
-List inventory tests:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --list
-```
-
-Debug an inventory test:
-
-```powershell
-npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --grep INV-003 --debug
-```
-
----
-
-## 5. Overall Requirement Traceability Summary
-
-| Module | Planned Requirements | Covered Requirements | Remaining | Coverage |
-|---|---:|---:|---:|---:|
-| Authentication | 8 | 8 | 0 | 100% |
-| Inventory & Sorting | 7 | 7 | 0 | 100% |
-| Product Details | 5 | 0 | 5 | 0% |
-| Shopping Cart | 6 | 0 | 6 | 0% |
-| Checkout Information | 6 | 0 | 6 | 0% |
-| Checkout Overview & Completion | 6 | 0 | 6 | 0% |
-| Menu, Navigation & Defect Detection | 7 | 0 | 7 | 0% |
-| **Total** | **45** | **15** | **30** | **33.33%** |
-
-The requirement identifiers are internally defined for this
-automation portfolio. They are not official Sauce Labs requirement IDs.
-
-The requirement counts follow a one-to-one mapping with the
-planned business test scenarios.
-
----
-
-## 6. Overall Cross-Browser Regression Results
-
-### 6.1 Browser Execution Matrix
-
-| Module | Chromium | Firefox | WebKit | Total |
-|---|---:|---:|---:|---:|
-| Authentication | 8 | 8 | 8 | 24 |
-| Inventory & Sorting | 7 | 7 | 7 | 21 |
-| Authentication Setup | 1 | - | - | 1 |
-| **Total** | **16** | **15** | **15** | **46** |
-
-### 6.2 Overall Test Execution Summary
+### 5.13 Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Unique Business Test Scenarios | 15 |
-| Browser Engines Tested | 3 |
-| Business Test Executions | 45 |
-| Authentication Setup Executions | 1 |
-| Total Test Executions | 46 |
-| Passed | 46 |
-| Failed | 0 |
-| Skipped | 0 |
+| Planned Scenarios | 5 |
+| Automated Scenarios | 5 |
+| Browser Engines | 3 |
+| Reported Test Executions | 15 |
+| Reported Passed Executions | 15 |
+| Reported Failed Executions | 0 |
+| Module Coverage | 100% |
 | Reported Pass Rate | 100% |
-| Overall Planned Scenario Coverage | 33.33% |
 
-### 6.3 Execution Evidence
+The product-level iterations inside PD-003, PD-004, and PD-005
+are reported as individual test steps rather than separately
+registered business test cases.
 
-The execution results documented in this report are based on
-reported local test completion confirmations.
+### 5.14 Requirement Traceability Matrix
 
-The Playwright HTML report provides detailed execution evidence,
-including individual test results, browser projects, durations,
-named test steps, and failure artifacts when applicable.
+| Requirement ID | Requirement | Test ID | Status |
+|---|---|---|---|
+| REQ-PD-001 | Allow users to open product details through the product name | PD-001 | Covered |
+| REQ-PD-002 | Allow users to open product details through the product image | PD-002 | Covered |
+| REQ-PD-003 | Display accurate product names, descriptions, prices and images | PD-003 | Covered |
+| REQ-PD-004 | Allow users to navigate back to the complete inventory page | PD-004 | Covered |
+| REQ-PD-005 | Allow users to add and remove products directly from product details | PD-005 | Covered |
 
-The latest report can be opened using:
+### 5.15 Framework Implementation
 
-```powershell
-npx playwright show-report
-```
+- Reusable ProductDetailsPage Page Object.
+- Extended InventoryPage navigation methods.
+- ProductDetailsPage custom fixture.
+- Extended JSON product dataset.
+- Product ID-based navigation.
+- Data-driven product validation.
+- Dynamic product image locator selection.
+- Web-first URL and element assertions.
+- Image loading validation using expect.poll().
+- Positive and negative element state assertions.
+- Cart state transition testing.
+- Nested test.step() reporting.
+- Cross-browser regression testing.
 
-Generated reports are local execution artifacts and may be
-overwritten by subsequent test runs.
+### 5.16 Refactoring and Optimization
 
-Permanent execution evidence, including dated reports and
-commit-specific execution records, can be archived in a future phase.
+The product details test suite was refactored to reduce repeated
+assertion logic while maintaining the existing scenario coverage.
+
+| Helper Function | Responsibility |
+|---|---|
+| verifyDetailsPage() | Validate the product details URL and page availability |
+| verifyProductIdentity() | Validate the uniqueness, visibility, and accuracy of the product name |
+| verifyEmptyCart() | Validate the empty cart and Add to cart button state |
+| verifySingleItemCart() | Validate the populated cart and Remove button state |
+
+Additional improvements:
+
+- Removed repeated hardcoded product names.
+- Retrieved the representative product from centralized JSON data.
+- Derived the Product type from the JSON dataset.
+- Added a fail-fast check for missing representative test data.
+- Strengthened destination product identity validation.
+- Preserved existing test IDs and tags.
+- Preserved all five original business scenarios.
+- Kept module-specific assertion helpers inside the test suite.
+
+### 5.17 Scope Limitations
+
+- Name and image navigation tests use one representative product.
+- Invalid product ID handling is not covered.
+- Direct product URL access is not independently tested.
+- Product sorting state persistence after back navigation is not covered.
+- Product image pixel-level comparison is not covered.
+- Product description content is based on an observed catalog baseline.
+- Multi-product cart management is not covered in this module.
+- Shopping cart page contents and product quantities are not
+  independently validated.
+- Checkout and order completion are outside this module.
+- Cart persistence across browser sessions is not covered.
+- Special-user defect detection remains planned.
 
 ---
 
-## 7. Framework Architecture and Features
+## 6. Consolidated Execution Summary
 
-### 7.1 Implemented Framework Features
+### 6.1 Module Execution Results
 
-| Feature | Status |
+| Module | Business Scenarios | Chromium | Firefox | WebKit | Total Executions |
+|---|---:|---:|---:|---:|---:|
+| Authentication | 8 | 8 | 8 | 8 | 24 |
+| Inventory and Sorting | 7 | 7 | 7 | 7 | 21 |
+| Product Details | 5 | 5 | 5 | 5 | 15 |
+| **Total** | **20** | **20** | **20** | **20** | **60** |
+
+### 6.2 Overall Regression Results
+
+| Metric | Result |
+|---|---:|
+| Total Planned Business Scenarios | 45 |
+| Total Automated Business Scenarios | 20 |
+| Remaining Business Scenarios | 25 |
+| Overall Automation Coverage | 44.44% |
+| Browser Engines | 3 |
+| Business Test Executions | 60 |
+| Authentication Setup Executions | 1 |
+| Total Reported Executions | 61 |
+| Reported Passed Executions | 61 |
+| Reported Failed Executions | 0 |
+| Reported Pass Rate | 100% |
+
+### 6.3 Execution Count Explanation
+
+- Authentication: 8 scenarios x 3 browsers = 24 executions.
+- Inventory and Sorting: 7 scenarios x 3 browsers = 21 executions.
+- Product Details: 5 scenarios x 3 browsers = 15 executions.
+- Authentication setup: 1 execution.
+- Total: 24 + 21 + 15 + 1 = 61 executions.
+
+Authentication setup is a framework prerequisite and is not
+counted as a business test scenario.
+
+The execution results are based on local implementation and
+regression completion confirmations. Archived HTML reports,
+terminal logs, and CI artifacts should be retained as detailed
+execution evidence.
+
+---
+
+## 7. Test Execution Strategy
+
+### 7.1 Browser Coverage
+
+| Browser Engine | Authentication | Inventory | Product Details |
+|---|---|---|---|
+| Chromium | Covered | Covered | Covered |
+| Firefox | Covered | Covered | Covered |
+| WebKit | Covered | Covered | Covered |
+
+### 7.2 Playwright Project Configuration
+
+| Project | Responsibility |
 |---|---|
-| Playwright with TypeScript | Implemented |
-| Page Object Model | Implemented |
-| Reusable Menu Component | Implemented |
-| Centralized JSON User Dataset | Implemented |
-| Centralized JSON Product Dataset | Implemented |
-| Data-Driven Authentication Tests | Implemented |
-| Data-Driven Inventory Sorting Tests | Implemented |
-| Custom Playwright Fixtures | Implemented |
-| Authentication Setup Project | Implemented |
-| Authentication State Reuse | Implemented |
-| Authenticated Browser Projects | Implemented |
-| Unauthenticated Browser Projects | Implemented |
-| Independent Browser Contexts | Implemented |
-| Cross-Browser Execution | Implemented |
-| Parallel Execution Support | Implemented |
-| Smoke, Regression, and Negative Tags | Implemented |
-| Retryable Assertions | Implemented |
-| Named Test Steps | Implemented |
-| HTML Reporting | Implemented |
-| Failure Screenshots | Implemented |
-| Failure Videos | Implemented |
-| Failure Traces | Implemented |
-| TypeScript Static Type Checking | Implemented |
-| Git Version Control | Implemented |
-| Test Coverage Documentation | Implemented |
-| Requirement Traceability | Implemented |
+| setup | Generate authenticated storage state |
+| chromium | Execute isolated authentication tests |
+| firefox | Execute isolated authentication tests |
+| webkit | Execute isolated authentication tests |
+| chromium-authenticated | Execute authenticated business tests |
+| firefox-authenticated | Execute authenticated business tests |
+| webkit-authenticated | Execute authenticated business tests |
 
-### 7.2 Pending Framework Features
+The authenticated browser projects depend on the
+authentication setup project.
 
-| Feature | Status |
+The generated authentication state is stored at:
+
+`playwright/.auth/standard-user.json`
+
+Authentication state files must remain excluded from
+version control.
+
+### 7.3 Test Classification
+
+| Classification | Current Status |
 |---|---|
-| Product Details Page Object | Pending |
-| Shopping Cart Page Object | Pending |
-| Checkout Page Objects | Pending |
-| Additional Reusable Components | Pending |
-| Checkout JSON Test Data | Pending |
-| Faker.js Test Data Generation | Pending |
-| Allure Reporting | Pending |
-| GitHub Actions Customization | Pending |
-| GitHub Pages Report Publishing | Pending |
-| Docker Integration | Pending |
-| Special-User Defect Detection | Pending |
-| Professional Defect Documentation | Pending |
-| Final Portfolio Documentation | Pending |
+| Functional Testing | Implemented |
+| Positive Testing | Implemented |
+| Negative Testing | Implemented |
+| Smoke Testing | Implemented |
+| Regression Testing | Implemented |
+| Cross-Browser Testing | Implemented |
+| Data-Driven Testing | Implemented |
+| Image Integrity Testing | Implemented |
+| Navigation Testing | Implemented |
+| State Transition Testing | Implemented |
+| Full Purchase E2E Workflow | Planned |
+| Dedicated Defect Detection | Planned |
+| API Testing | Outside current scope |
+| Performance Testing | Outside current scope |
+| Security Testing | Outside current scope |
 
-A starter GitHub Actions workflow exists in the repository.
-Production-oriented CI customization and report publishing
-remain pending.
+---
 
-### 7.3 Current Project Structure
+## 8. Framework Structure and Components
 
-```text
-saucedemo-playwright-automation/
-├── .github/
-│   └── workflows/
-│       └── playwright.yml
-├── components/
-│   └── Menu.ts
-├── docs/
-│   └── test-coverage.md
-├── fixtures/
-│   └── testFixtures.ts
-├── pages/
-│   ├── LoginPage.ts
-│   └── InventoryPage.ts
-├── playwright/
-│   └── .auth/
-│       └── standard-user.json
-├── test-data/
-│   ├── users.json
-│   └── products.json
-├── tests/
-│   ├── auth/
-│   │   └── login.spec.ts
-│   ├── inventory/
-│   │   └── inventory.spec.ts
-│   ├── setup/
-│   │   └── auth.setup.ts
-│   └── example.spec.ts
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── playwright.config.ts
-└── tsconfig.json
-```
+### 8.1 Page Objects
 
-The authentication state file is generated during setup
-and must remain excluded from Git version control.
-
-The starter example test is excluded from the business test suite.
-
-### 7.4 Custom Fixtures
-
-| Fixture | Responsibility |
-|---|---|
-| `loginPage` | Provides a reusable LoginPage instance |
-| `menu` | Provides a reusable Menu component instance |
-| `inventoryPage` | Provides a reusable InventoryPage instance |
-
-Custom fixtures are test-scoped and initialized when required.
-
-Each test receives an independent browser context managed by
-Playwright.
-
-### 7.5 Browser Project Configuration
-
-| Project | Authentication State | Purpose |
+| File | Responsibility | Status |
 |---|---|---|
-| setup | Fresh context | Generate standard user authentication state |
-| chromium | Fresh context | Authentication and future defect testing |
-| firefox | Fresh context | Authentication and future defect testing |
-| webkit | Fresh context | Authentication and future defect testing |
-| chromium-authenticated | Saved authentication state | Authenticated business functionality |
-| firefox-authenticated | Saved authentication state | Authenticated business functionality |
-| webkit-authenticated | Saved authentication state | Authenticated business functionality |
+| pages/LoginPage.ts | Authentication page locators and actions | Implemented |
+| pages/InventoryPage.ts | Inventory, sorting, and product navigation | Implemented |
+| pages/ProductDetailsPage.ts | Product details, navigation, and cart controls | Implemented |
 
-Authenticated browser projects depend on the setup project.
+### 8.2 Reusable Components
 
-Authentication tests use fresh browser contexts to avoid
-interference from previously authenticated sessions.
+| File | Responsibility | Status |
+|---|---|---|
+| components/Menu.ts | Reusable application menu interactions | Implemented |
+| Shopping Cart Component | Reusable cart link and badge interactions | Planned |
 
----
+### 8.3 Test Data
 
-## 8. Test Strategy and Design Principles
+| File | Responsibility | Status |
+|---|---|---|
+| test-data/users.json | Authentication test data | Implemented |
+| test-data/products.json | Centralized product catalog and details data | Implemented |
+| Dynamic Checkout Data | Faker.js-generated customer information | Planned |
 
-The framework follows the following automation and
-software engineering principles:
+### 8.4 Custom Fixtures
 
-- Page Object Model
-- Separation of Concerns
-- Don't Repeat Yourself (DRY)
-- Single Source of Truth for expected test data
-- Arrange, Act, Assert (AAA)
-- Test isolation
-- Data-driven testing
-- Stable and scoped locators
-- Retryable web-first assertions
-- Independent test registration
-- Requirement traceability
-- Incremental implementation
-- Regression testing after refactoring
-- Meaningful Git commit history
+| Fixture | Responsibility | Status |
+|---|---|---|
+| loginPage | Provide LoginPage instance | Implemented |
+| menu | Provide Menu component instance | Implemented |
+| inventoryPage | Provide InventoryPage instance | Implemented |
+| productDetailsPage | Provide ProductDetailsPage instance | Implemented |
 
-Expected business data is maintained separately from
-application interactions.
+Custom fixture definitions:
 
-Page Objects encapsulate locators and reusable actions,
-while test files contain scenario-specific assertions
-and expected behavior.
+`fixtures/testFixtures.ts`
 
----
+### 8.5 Current Test Suites
 
-## 9. Overall Defect Status
+| Test File | Scenarios |
+|---|---:|
+| Authentication test suite | 8 |
+| tests/inventory/inventory.spec.ts | 7 |
+| tests/product-details/product-details.spec.ts | 5 |
+| tests/setup/auth.setup.ts | Authentication prerequisite |
 
-No unexpected functional defects have been reported within
-the completed Authentication and Inventory scenarios.
-
-Expected negative application behavior is not classified
-as a defect.
-
-Unverified browser console errors and warnings require
-further investigation before defect classification.
-
-Future defect testing will investigate the behavior of
-SauceDemo's special user accounts, including:
-
-- problem_user
-- performance_glitch_user
-- error_user
-- visual_user
-
-Defect detection and reporting will be implemented in
-the relevant project phase.
-
-The absence of reported defects within the completed
-test scope does not establish that the entire application
-is defect-free.
+Temporary inspection scripts are excluded from permanent
+regression coverage.
 
 ---
 
-## 10. Overall Execution Commands
+## 9. Test Execution Commands
 
-### 10.1 Run All Implemented Tests
+Execute the following commands from the project root.
 
-```powershell
-npx playwright test
-```
-
-### 10.2 Run All Tests in Headed Mode
-
-```powershell
-npx playwright test --headed
-```
-
-### 10.3 List All Registered Tests
-
-```powershell
-npx playwright test --list
-```
-
-### 10.4 Run Smoke Tests
-
-```powershell
-npx playwright test --grep @smoke
-```
-
-### 10.5 Run Regression Tests
-
-```powershell
-npx playwright test --grep @regression
-```
-
-### 10.6 Run Negative Tests
-
-```powershell
-npx playwright test --grep @negative
-```
-
-### 10.7 Run Authentication Setup
-
-```powershell
-npx playwright test --project=setup
-```
-
-### 10.8 Run Tests with Two Workers
-
-```powershell
-npx playwright test --workers=2
-```
-
-### 10.9 Run TypeScript Static Type Checking
+### 9.1 TypeScript Validation
 
 ```powershell
 npx tsc --noEmit
 ```
 
-### 10.10 Open HTML Test Report
+### 9.2 Complete Test Discovery
+
+```powershell
+npx playwright test --list
+```
+
+Expected discovery result:
+
+61 tests across four test files, including authentication setup.
+
+### 9.3 Complete Regression Suite
+
+```powershell
+npx playwright test
+```
+
+### 9.4 Authentication Tests
+
+```powershell
+npx playwright test tests/auth --project=chromium --project=firefox --project=webkit
+```
+
+Expected business test executions: 24.
+
+### 9.5 Inventory Tests
+
+```powershell
+npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
+```
+
+Expected executions: 22, including authentication setup.
+
+### 9.6 Product Details Tests
+
+```powershell
+npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
+```
+
+Expected executions: 16, including authentication setup.
+
+### 9.7 Execute Individual Product Details Scenario
+
+```powershell
+npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --grep PD-005 --headed
+```
+
+Expected executions: 2, including authentication setup.
+
+### 9.8 Execute Smoke Tests
+
+```powershell
+npx playwright test --grep @smoke
+```
+
+### 9.9 Execute Regression Tests
+
+```powershell
+npx playwright test --grep @regression
+```
+
+### 9.10 Open HTML Test Report
 
 ```powershell
 npx playwright show-report
 ```
 
-### 10.11 Open Playwright UI Mode
+### 9.11 Debug Product Details Tests
 
 ```powershell
-npx playwright test --ui
+npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --debug
 ```
 
-### 10.12 Open Playwright Codegen
+### 9.12 Application Locator Inspection
 
 ```powershell
 npx playwright codegen --browser=chromium --target=playwright-test --test-id-attribute=data-test https://www.saucedemo.com
 ```
 
----
-
-## 11. Overall Scope and Limitations
-
-The project currently covers Authentication and Inventory & Sorting.
-
-The remaining business modules are planned but have not yet
-been implemented or validated.
-
-The current framework focuses on browser-based functional automation.
-
-The following are not established by the current test results:
-
-- Complete end-to-end shopping journey validation
-- Comprehensive API testing
-- Database validation
-- Production security certification
-- Performance benchmarking
-- Complete accessibility compliance
-- Comprehensive responsive design validation
-- Pixel-level visual regression coverage
-- Real payment processing
-- Exhaustive application coverage
-
-The SauceDemo application is a demonstration application.
-Its available business functionality differs from a complete
-production e-commerce system.
-
-Cross-browser testing currently covers Chromium, Firefox,
-and WebKit browser engines. WebKit execution does not constitute
-testing the actual Safari browser.
-
-Passing all implemented scenarios does not guarantee that
-untested functionality is defect-free.
+Expected execution counts assume the current project
+configuration and test registration remain unchanged.
 
 ---
 
-## 12. Project Progress and Next Milestone
+## 10. Defect Tracking and Technical Issues
 
-| Phase | Module | Completed | Planned | Status |
-|---|---|---:|---:|---|
-| Phase 1 | Authentication | 8 | 8 | Completed |
-| Phase 2 | Inventory & Sorting | 7 | 7 | Completed |
-| Phase 3 | Product Details | 0 | 5 | Pending |
-| Phase 4 | Shopping Cart | 0 | 6 | Pending |
-| Phase 5 | Checkout Information | 0 | 6 | Pending |
-| Phase 6 | Checkout Overview & Completion | 0 | 6 | Pending |
-| Phase 7 | Menu, Navigation & Defect Detection | 0 | 7 | Pending |
-| **Total** | | **15** | **45** | **In Progress** |
+### 10.1 Application Defects
 
-### Current Milestone Summary
+No confirmed application defect has been recorded within
+the completed standard-user scenario scope.
 
-- Authentication: 8 of 8 scenarios completed.
-- Inventory & Sorting: 7 of 7 scenarios completed.
-- Overall business scenarios: 15 of 45 completed.
-- Overall planned scenario coverage: 33.33%.
-- Reported business test executions: 45 passed.
-- Reported authentication setup executions: 1 passed.
-- Total reported regression executions: 46 passed.
+Dedicated defect detection using special SauceDemo user
+accounts remains planned.
 
-### Next Milestone
+Successful execution of the current scenarios does not
+establish that the entire application is defect-free.
+
+### 10.2 Resolved Automation Issues
+
+| Issue ID | Module | Issue | Resolution | Status |
+|---|---|---|---|---|
+| TECH-INV-001 | Inventory | TypeScript compilation errors caused by incomplete test file content | Restore complete imports, test data and existing test scenarios | Resolved |
+| TECH-PD-001 | Product Details | Strict mode violation caused by multiple matching product name elements during inspection | Add URL, page availability and unique element count assertions before accessing product details | Resolved |
+
+### 10.3 Preventive Measures
+
+- Verify application locators before implementation.
+- Verify destination URLs before accessing page-specific elements.
+- Use scoped and unique locators.
+- Avoid arbitrary hardcoded waits.
+- Preserve existing scenarios during refactoring.
+- Validate TypeScript before test execution.
+- Execute cross-browser regression after changes.
+- Use traces, screenshots, and videos for failure analysis.
+- Use centralized expected test data.
+
+Automation implementation errors are tracked separately
+from confirmed application defects.
+
+---
+
+## 11. Framework Implementation Status
+
+| Feature | Status |
+|---|---|
+| Playwright and TypeScript Setup | Implemented |
+| Page Object Model | Implemented |
+| Reusable Menu Component | Implemented |
+| JSON Data-Driven Testing | Implemented |
+| Custom Fixtures | Implemented |
+| Authentication Storage State | Implemented |
+| Cross-Browser Execution | Implemented |
+| Parallel Execution Configuration | Implemented |
+| Smoke and Regression Tags | Implemented |
+| Playwright HTML Reporting | Implemented |
+| Failure Screenshots | Implemented |
+| Failure Videos | Implemented |
+| Failure Traces | Implemented |
+| Git Version Control | Implemented |
+| Test Coverage Documentation | Implemented and maintained |
+| Requirement Traceability Matrix | Implemented for completed modules |
+| Faker.js Integration | Planned |
+| Reusable Shopping Cart Component | Planned |
+| Shopping Cart and Checkout Automation | Planned |
+| Allure Reporting | Planned |
+| GitHub Actions CI/CD Customization | Planned |
+| GitHub Pages Report Publishing | Planned |
+| Docker Integration | Planned |
+| Dedicated Defect Detection Suite | Planned |
+| Final Portfolio Documentation | Planned |
+
+---
+
+## 12. Remaining Scope and Next Milestone
+
+### 12.1 Remaining Functional Modules
+
+| Module | Remaining Scenarios | Status |
+|---|---:|---|
+| Shopping Cart | 6 | Planned |
+| Checkout Information | 6 | Planned |
+| Checkout Overview and Completion | 6 | Planned |
+| Menu, Navigation and Defect Detection | 7 | Planned |
+| **Total Remaining** | **25** | **Planned** |
+
+### 12.2 Current Milestone
 
 Phase 3 - Product Details
 
-The next phase will focus on verified product details functionality,
-reusable product navigation, and product information validation.
+- All five planned business scenarios implemented.
+- Product details data and locators verified.
+- Centralized product dataset extended.
+- Reusable assertion helpers implemented.
+- Cross-browser regression completion reported.
+- Requirement traceability updated.
+- Existing authentication and inventory scenarios preserved.
+- Phase 3 Learning Handbook pending.
 
-Detailed scenarios and expected results will be established
-after application exploration and locator verification.
+### 12.3 Next Milestone
+
+Phase 4 - Shopping Cart
+
+The next module will focus on shopping cart functionality,
+product management, cart badge consistency, product information,
+and navigation between inventory and shopping cart pages.
+
+Exact scenario details and application behavior will be
+verified before implementation.
+
+---
+
+**Document Status:** In Progress
+
+**Latest Completed Functional Phase:** Phase 3 - Product Details
+
+**Overall Planned Scenario Automation Coverage:** 44.44%
+
+**Maintenance Policy:** Update this document after every
+completed functional module and major framework enhancement.
