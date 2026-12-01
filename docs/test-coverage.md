@@ -9,14 +9,16 @@
 | Automation Tool | Playwright |
 | Programming Language | TypeScript |
 | Architecture | Page Object Model (POM) |
-| Test Data | JSON-based centralized test data |
+| Test Data | JSON and Faker.js |
+| Faker.js Version | 10.6.0 |
 | Authentication Strategy | Playwright Storage State |
 | Browser Coverage | Chromium, Firefox, WebKit |
 | Execution Strategy | Cross-browser and parallel execution |
 | Reporting | Playwright HTML Reporter |
-| Current Phase | Phase 4 - Shopping Cart |
+| Dependency Security | npm audit |
+| Current Phase | Phase 5 - Checkout Information |
 
-### Objective
+### 1.1 Objective
 
 The objective of this project is to build a scalable, maintainable,
 and portfolio-ready end-to-end test automation framework covering
@@ -24,7 +26,8 @@ critical e-commerce workflows.
 
 The framework focuses on functional validation, regression testing,
 cross-browser compatibility, reusable architecture, data-driven
-testing, and defect detection.
+testing, dynamic test data generation, dependency security,
+and defect detection.
 
 ---
 
@@ -36,24 +39,24 @@ testing, and defect detection.
 | Inventory and Sorting | 7 | 7 | 0 | 100% | Completed |
 | Product Details | 5 | 5 | 0 | 100% | Completed |
 | Shopping Cart | 6 | 6 | 0 | 100% | Completed |
-| Checkout Information | 6 | 0 | 6 | 0% | Planned |
+| Checkout Information | 6 | 6 | 0 | 100% | Completed |
 | Checkout Overview and Completion | 6 | 0 | 6 | 0% | Planned |
 | Menu, Navigation and Defect Detection | 7 | 0 | 7 | 0% | Planned |
-| **Total** | **45** | **26** | **19** | **57.78%** | **In Progress** |
+| **Total** | **45** | **32** | **13** | **71.11%** | **In Progress** |
 
 ### 2.1 Coverage Calculation
 
 - Total planned business scenarios: 45
-- Total automated business scenarios: 26
-- Remaining business scenarios: 19
-- Overall planned scenario automation coverage: 57.78%
-- Completed functional modules: 4 out of 7
+- Total automated business scenarios: 32
+- Remaining business scenarios: 13
+- Overall planned scenario automation coverage: 71.11%
+- Completed functional modules: 5 out of 7
 
 Formula:
 
 `Automation Coverage = (Automated Scenarios / Planned Scenarios) x 100`
 
-`Automation Coverage = (26 / 45) x 100 = 57.78%`
+`Automation Coverage = (32 / 45) x 100 = 71.11%`
 
 Coverage represents automated scenarios against the planned
 project scope. It does not represent source code coverage or
@@ -393,9 +396,6 @@ centralized JSON test data.
 
 ### 5.8 Product Test Data Structure
 
-The centralized products.json file contains the following
-properties for each product:
-
 | Property | Type | Purpose |
 |---|---|---|
 | id | number | Identifies the product and its details URL |
@@ -516,9 +516,6 @@ registered business test cases.
 
 ### 5.16 Refactoring and Optimization
 
-The product details test suite was refactored to reduce repeated
-assertion logic while maintaining the existing scenario coverage.
-
 | Helper Function | Responsibility |
 |---|---|
 | verifyDetailsPage() | Validate the product details URL and page availability |
@@ -548,7 +545,7 @@ Additional improvements:
 - Product sorting state persistence after back navigation is not covered.
 - Product image pixel-level comparison is not covered.
 - Product description content is based on an observed catalog baseline.
-- Multi-product cart management is not covered in this module.
+- Multi-product cart management is covered separately in Module 4.
 - Shopping cart page contents and product quantities are covered
   separately in Module 4.
 - Checkout and order completion are outside this module.
@@ -669,13 +666,11 @@ Expected cart state transition:
 
 ### 6.8 CART-002 - Multiple Product Addition
 
-All six products are added to the shopping cart.
-
 Validation coverage:
 
 - Verify the initial empty cart.
 - Verify the initial Add to cart button for each product.
-- Add products individually.
+- Add all six products individually.
 - Verify the cart badge after every successful addition.
 - Verify the Remove button replaces each Add to cart button.
 - Verify all six products remain added.
@@ -710,8 +705,6 @@ Additional validations:
 - Total quantity equals the expected product count.
 - Cart badge matches the calculated total quantity.
 - Checkout button is visible and enabled.
-
-Expected product quantity:
 
 | Product | Expected Quantity |
 |---|---:|
@@ -761,10 +754,9 @@ Expected cart state transition:
 
 ### 6.11 CART-005 - Complete Cart Removal
 
-All six products are initially added to the shopping cart.
-
 Validation coverage:
 
+- Add all six products.
 - Verify the initial six-product cart.
 - Remove products individually.
 - Verify every removed product is absent.
@@ -824,9 +816,7 @@ Expected workflow:
 
 `-> Add 1 Product -> Cart -> Reload -> Inventory`
 
-Expected final cart contents:
-
-| Product | Expected State |
+| Product | Expected Final State |
 |---|---|
 | Sauce Labs Backpack | Added |
 | Sauce Labs Bike Light | Added |
@@ -935,16 +925,944 @@ to maintain backward compatibility with Phase 3 tests.
 - Cart persistence across independent browser sessions is not covered.
 - Empty-cart checkout behavior is not independently tested.
 - Product discounts, taxes, and order totals are outside this module.
-- Checkout information and order completion remain planned.
+- Checkout information is covered separately in Module 5.
+- Checkout overview and order completion remain planned.
 - Special-user cart defects remain part of planned defect testing.
 - Product-level iterations are reported as test steps rather than
   independently registered business test cases.
 
 ---
 
-## 7. Consolidated Execution Summary
+## 7. Module 5 - Checkout Information
 
-### 7.1 Module Execution Results
+### 7.1 Objective
+
+Validate checkout information submission, mandatory field
+validation, error message dismissal, validation recovery,
+checkout cancellation, cart preservation, and successful
+navigation to the checkout overview.
+
+Introduce dynamic synthetic customer data generation using
+Faker.js and integrate it into the existing fixture-based
+automation architecture.
+
+### 7.2 Preconditions
+
+- SauceDemo is accessible.
+- The user is authenticated as standard_user.
+- A valid authentication storage state is available.
+- Each test starts with an independent browser context.
+- The shopping cart is initially empty.
+- The expected product catalog is available.
+- Faker.js 10.6.0 is installed.
+- The required Page Objects and custom fixtures are available.
+- Two selected products are added before checkout.
+- The checkout information form is initially empty.
+
+### 7.3 Test Scenario Coverage
+
+| Test ID | Test Scenario | Priority | Tags | Expected Result | Status |
+|---|---|---|---|---|---|
+| CI-001 | Submit valid checkout information using Faker.js | High | Smoke, Regression | User proceeds to Checkout Overview | Passed |
+| CI-002 | Submit empty checkout form and dismiss validation error | High | Regression | Required-field error appears, can be dismissed, and valid submission succeeds | Passed |
+| CI-003 | Verify checkout validation without first name | High | Regression | First name validation error appears and blocks checkout progression | Passed |
+| CI-004 | Verify checkout validation without last name | High | Regression | Last name validation error appears and blocks checkout progression | Passed |
+| CI-005 | Verify checkout validation without postal code | High | Regression | Postal code validation error appears and blocks checkout progression | Passed |
+| CI-006 | Cancel checkout and verify cart persistence | High | Regression | User returns to the cart without losing selected products | Passed |
+
+The CI prefix represents Checkout Information.
+
+### 7.4 Application URLs and Expected Texts
+
+| Page | Relative URL | Expected Title |
+|---|---|---|
+| Inventory | /inventory.html | Products |
+| Shopping Cart | /cart.html | Your Cart |
+| Checkout Information | /checkout-step-one.html | Checkout: Your Information |
+| Checkout Overview | /checkout-step-two.html | Checkout: Overview |
+
+Checkout Overview validation in this module focuses on
+successful navigation, page title, cart badge preservation,
+and absence of a validation error.
+
+Detailed overview and order calculation validation remain
+within the scope of Module 6.
+
+### 7.5 Checkout Information Locators
+
+| Element | Test ID |
+|---|---|
+| Page title | title |
+| First name input | firstName |
+| Last name input | lastName |
+| Postal code input | postalCode |
+| Continue button | continue |
+| Cancel button | cancel |
+| Validation error message | error |
+| Error close button | error-button |
+| Shopping cart link | shopping-cart-link |
+| Shopping cart badge | shopping-cart-badge |
+
+### 7.6 Expected Validation Messages
+
+| Validation Condition | Expected Error Message |
+|---|---|
+| All fields empty | Error: First Name is required |
+| First name missing | Error: First Name is required |
+| Last name missing | Error: Last Name is required |
+| Postal code missing | Error: Postal Code is required |
+
+The expected error messages are maintained independently
+from the actual runtime error messages.
+
+The tests validate the exact expected error text using
+Playwright web-first assertions.
+
+### 7.7 Selected Product Dataset
+
+| Product ID | Product Name | Price | Quantity |
+|---:|---|---:|---:|
+| 4 | Sauce Labs Backpack | $29.99 | 1 |
+| 0 | Sauce Labs Bike Light | $9.99 | 1 |
+
+Expected shopping cart badge before checkout:
+
+`2`
+
+Expected shopping cart item count:
+
+`2`
+
+The selected products are retrieved from the existing
+centralized JSON dataset using their product IDs.
+
+Source:
+
+`test-data/products.json`
+
+The checkout information module does not calculate or assert
+the final order subtotal, tax, or total amount.
+
+### 7.8 Dynamic Customer Test Data
+
+Customer information is generated using Faker.js.
+
+Factory file:
+
+`test-data/customerFactory.ts`
+
+Installed dependency:
+
+`@faker-js/faker@10.6.0`
+
+| Field | Type | Faker Method |
+|---|---|---|
+| firstName | string | faker.person.firstName() |
+| lastName | string | faker.person.lastName() |
+| postalCode | string | faker.location.zipCode('#####') |
+
+The postal code generator uses a five-digit pattern.
+
+Postal codes are represented as strings to preserve
+possible leading zeroes.
+
+The generated data is synthetic and does not require
+real customer information.
+
+### 7.9 Customer Data Factory
+
+The customer factory exposes the following type:
+
+```typescript
+export type CustomerData = {
+  firstName: string;
+  lastName: string;
+  postalCode: string;
+};
+```
+
+Factory function:
+
+`generateCustomerData()`
+
+The function supports optional field overrides using
+Partial<CustomerData>.
+
+Example:
+
+```typescript
+const customer = generateCustomerData();
+
+const customerWithoutFirstName =
+  generateCustomerData({
+    firstName: '',
+  });
+```
+
+The current negative tests create invalid data from the
+customerData fixture by overriding one required field.
+
+This preserves the original valid customer data for
+subsequent error recovery testing.
+
+### 7.10 Custom Customer Data Fixture
+
+Fixture name:
+
+`customerData`
+
+Responsibilities:
+
+- Generate synthetic customer information.
+- Provide strongly typed customer data to the test.
+- Attach the generated customer data to the Playwright report.
+- Maintain independent customer data for each test execution
+  that requests the fixture.
+
+Report attachment:
+
+`Generated Customer Data`
+
+Attachment format:
+
+`application/json`
+
+The generated information is created per fixture instance.
+Random generation does not guarantee unique values across
+all executions.
+
+The fixture is not currently configured with a fixed
+random seed.
+
+Generated values are attached to reports to support
+failure investigation.
+
+### 7.11 Common Test Preconditions
+
+A test.beforeEach() hook prepares the checkout information
+page independently before each checkout scenario.
+
+Common workflow:
+
+1. Open the inventory page.
+2. Verify the inventory URL and title.
+3. Verify the expected six-product catalog count.
+4. Verify the initial empty cart badge state.
+5. Locate Sauce Labs Backpack.
+6. Add the Backpack to the shopping cart.
+7. Verify the cart badge displays 1.
+8. Locate Sauce Labs Bike Light.
+9. Add the Bike Light to the shopping cart.
+10. Verify the cart badge displays 2.
+11. Open the shopping cart page.
+12. Verify the shopping cart URL and title.
+13. Verify the exact two expected cart items.
+14. Validate product names, descriptions, prices, and quantities.
+15. Verify the Checkout button is visible and enabled.
+16. Click Checkout.
+17. Verify the Checkout Information URL and title.
+18. Verify the form input fields and controls.
+19. Verify the form is initially empty.
+20. Verify the validation error is initially hidden.
+21. Verify the cart badge still displays 2.
+
+The hook eliminates repeated setup logic while maintaining
+independent test execution.
+
+No checkout test depends on the execution results of another
+checkout test.
+
+### 7.12 Checkout Form Readiness Validation
+
+The common checkout page assertion helper validates:
+
+- Correct Checkout Information URL.
+- Correct Checkout Information page title.
+- Exactly one First Name input.
+- Exactly one Last Name input.
+- Exactly one Postal Code input.
+- All three input fields are visible.
+- All three input fields are enabled.
+- All three input fields are editable.
+- Continue button is visible and enabled.
+- Cancel button is visible and enabled.
+
+The initial form state is validated separately.
+
+| Field | Expected Initial Value |
+|---|---|
+| First name | Empty string |
+| Last name | Empty string |
+| Postal code | Empty string |
+| Error message | Hidden or absent |
+| Cart badge | 2 |
+
+### 7.13 CI-001 - Valid Checkout Information
+
+Test classification:
+
+- Positive functional testing.
+- Smoke testing.
+- Regression testing.
+- Dynamic data-driven testing.
+
+Validation coverage:
+
+- Retrieve customer data from the custom fixture.
+- Verify the generated first name is non-empty.
+- Verify the generated last name is non-empty.
+- Verify the generated postal code contains five digits.
+- Fill all three checkout information fields.
+- Verify the actual input values match the generated data.
+- Verify no validation error is displayed.
+- Click Continue.
+- Verify successful navigation to Checkout Overview.
+- Verify the expected overview page title.
+- Verify the shopping cart badge remains 2.
+- Verify no validation error is displayed on the destination page.
+
+Expected workflow:
+
+`Inventory -> Cart -> Checkout Information -> Checkout Overview`
+
+Expected result:
+
+Valid customer information allows checkout progression.
+
+### 7.14 CI-002 - Empty Form and Error Dismissal
+
+Test classification:
+
+- Negative functional testing.
+- Required-field validation.
+- Error dismissal testing.
+- Error recovery testing.
+- Regression testing.
+
+Validation coverage:
+
+- Verify all three checkout fields are empty.
+- Click Continue without entering information.
+- Verify the validation error is displayed.
+- Verify the exact first-name-required error message.
+- Verify the application remains on Checkout Information.
+- Verify all three fields remain empty.
+- Verify the cart badge remains 2.
+- Verify the error close button is visible and enabled.
+- Click the error close button.
+- Verify the error message becomes hidden or absent.
+- Verify the error close button becomes hidden or absent.
+- Verify the checkout page remains available.
+- Fill the form with valid Faker-generated information.
+- Verify the entered field values.
+- Click Continue again.
+- Verify successful navigation to Checkout Overview.
+
+Expected initial error:
+
+`Error: First Name is required`
+
+Expected state transition:
+
+`Empty Form -> Validation Error -> Dismiss Error`
+
+`-> Correct Information -> Checkout Overview`
+
+### 7.15 CI-003 - Missing First Name
+
+Test classification:
+
+- Negative functional testing.
+- Mandatory field validation.
+- Data-driven testing.
+- Error recovery testing.
+- Regression testing.
+
+Input conditions:
+
+| Field | Input |
+|---|---|
+| First name | Empty |
+| Last name | Valid generated value |
+| Postal code | Valid generated value |
+
+Validation coverage:
+
+- Create invalid customer data with an empty first name.
+- Preserve the original valid customer data.
+- Attach the submitted invalid data to the test report.
+- Fill the checkout information form.
+- Verify all entered field values.
+- Submit the form.
+- Verify the exact required-field error.
+- Verify checkout progression is blocked.
+- Verify the checkout page remains available.
+- Verify the entered information is preserved.
+- Verify the cart badge remains 2.
+- Restore the original valid customer information.
+- Resubmit the form.
+- Verify successful checkout overview navigation.
+
+Expected error:
+
+`Error: First Name is required`
+
+### 7.16 CI-004 - Missing Last Name
+
+Test classification:
+
+- Negative functional testing.
+- Mandatory field validation.
+- Data-driven testing.
+- Error recovery testing.
+- Regression testing.
+
+Input conditions:
+
+| Field | Input |
+|---|---|
+| First name | Valid generated value |
+| Last name | Empty |
+| Postal code | Valid generated value |
+
+Validation coverage:
+
+- Create invalid customer data with an empty last name.
+- Preserve the original valid customer data.
+- Attach the submitted invalid data to the report.
+- Fill the checkout form.
+- Verify all entered field values.
+- Submit the form.
+- Verify the exact last-name-required error.
+- Verify checkout progression is blocked.
+- Verify the entered information is preserved.
+- Verify the cart badge remains 2.
+- Correct the missing field using the original customer data.
+- Resubmit the form.
+- Verify successful checkout overview navigation.
+
+Expected error:
+
+`Error: Last Name is required`
+
+### 7.17 CI-005 - Missing Postal Code
+
+Test classification:
+
+- Negative functional testing.
+- Mandatory field validation.
+- Data-driven testing.
+- Error recovery testing.
+- Regression testing.
+
+Input conditions:
+
+| Field | Input |
+|---|---|
+| First name | Valid generated value |
+| Last name | Valid generated value |
+| Postal code | Empty |
+
+Validation coverage:
+
+- Create invalid customer data with an empty postal code.
+- Preserve the original valid customer data.
+- Attach the submitted invalid data to the report.
+- Fill the checkout form.
+- Verify all entered field values.
+- Submit the form.
+- Verify the exact postal-code-required error.
+- Verify checkout progression is blocked.
+- Verify the entered information is preserved.
+- Verify the cart badge remains 2.
+- Restore the original valid customer information.
+- Resubmit the form.
+- Verify successful checkout overview navigation.
+
+Expected error:
+
+`Error: Postal Code is required`
+
+### 7.18 CI-006 - Checkout Cancellation and Cart Persistence
+
+Test classification:
+
+- Functional testing.
+- Navigation testing.
+- Cart persistence testing.
+- Regression testing.
+
+Validation coverage:
+
+- Enter valid generated customer information.
+- Verify the entered field values.
+- Verify the cart badge displays 2.
+- Click the Cancel button.
+- Verify navigation back to the shopping cart.
+- Verify the shopping cart URL and title.
+- Verify exactly two expected products remain in the cart.
+- Verify product names, descriptions, prices, and quantities.
+- Verify the cart badge remains 2.
+- Verify Checkout remains visible and enabled.
+- Verify Continue Shopping remains visible and enabled.
+- Return to the inventory page.
+- Verify the inventory URL and title.
+- Verify all six inventory products are available.
+- Verify the selected products retain their Remove buttons.
+- Verify the remaining products retain their Add to cart buttons.
+- Verify the cart badge remains consistent.
+- Reopen the shopping cart.
+- Verify the original products remain unchanged.
+- Restart checkout.
+- Verify the Checkout Information page is available again.
+- Verify the cart badge remains 2.
+
+Expected workflow:
+
+`Checkout Information -> Cancel -> Cart`
+
+`-> Continue Shopping -> Inventory -> Cart -> Checkout Information`
+
+The scenario verifies that cancellation does not remove
+selected products.
+
+Customer form value persistence after restarting checkout
+is not independently asserted.
+
+### 7.19 Required-Field Validation Matrix
+
+| Test ID | First Name | Last Name | Postal Code | Expected Initial Result |
+|---|---|---|---|---|
+| CI-001 | Valid | Valid | Valid | Checkout Overview |
+| CI-002 | Empty | Empty | Empty | First name error |
+| CI-003 | Empty | Valid | Valid | First name error |
+| CI-004 | Valid | Empty | Valid | Last name error |
+| CI-005 | Valid | Valid | Empty | Postal code error |
+| CI-006 | Valid | Valid | Valid | Return to cart after cancellation |
+
+Valid values are generated dynamically through Faker.js.
+
+For CI-006, the form is cancelled rather than submitted.
+
+### 7.20 Data-Driven Test Registration
+
+CI-003, CI-004, and CI-005 are registered through a
+typed validation scenario configuration.
+
+| Configuration Property | Responsibility |
+|---|---|
+| id | Unique business test identifier |
+| title | Human-readable scenario title |
+| missingField | Customer field to override with an empty value |
+| expectedError | Expected validation message |
+
+The missingField property uses:
+
+`keyof CustomerData`
+
+This restricts the field configuration to valid properties
+defined in the CustomerData type.
+
+Each configured scenario is registered as a separate
+Playwright test using a loop.
+
+The three validation scenarios are independently visible
+in the Playwright test report.
+
+The negative test data is derived without modifying
+the original customer data object.
+
+### 7.21 Error Recovery Coverage
+
+| Test ID | Initial Error | Recovery Action | Expected Final State |
+|---|---|---|---|
+| CI-002 | Empty form validation | Dismiss error and fill all fields | Checkout Overview |
+| CI-003 | Missing first name | Restore valid customer information | Checkout Overview |
+| CI-004 | Missing last name | Restore valid customer information | Checkout Overview |
+| CI-005 | Missing postal code | Restore valid customer information | Checkout Overview |
+
+Error recovery checks ensure that validation failures
+do not permanently prevent a user from progressing
+after correcting the required information.
+
+### 7.22 Cart Preservation Coverage
+
+| Workflow | Expected Badge | Validation |
+|---|---:|---|
+| Initial checkout | 2 | Both selected products verified before checkout |
+| Invalid form submission | 2 | Cart badge remains unchanged |
+| Successful checkout information submission | 2 | Badge remains unchanged on Checkout Overview |
+| Checkout cancellation | 2 | Exact cart contents verified |
+| Return to inventory after cancellation | 2 | Correct product button states verified |
+| Restart checkout | 2 | Checkout Information is available again |
+
+Detailed product-level validation on Checkout Overview
+is reserved for Module 6.
+
+### 7.23 Cross-Browser Execution Results
+
+| Test ID | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| CI-001 | Passed | Passed | Passed |
+| CI-002 | Passed | Passed | Passed |
+| CI-003 | Passed | Passed | Passed |
+| CI-004 | Passed | Passed | Passed |
+| CI-005 | Passed | Passed | Passed |
+| CI-006 | Passed | Passed | Passed |
+
+### 7.24 Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Planned Scenarios | 6 |
+| Automated Scenarios | 6 |
+| Browser Engines | 3 |
+| Reported Business Test Executions | 18 |
+| Reported Passed Executions | 18 |
+| Reported Failed Executions | 0 |
+| Module Coverage | 100% |
+| Reported Pass Rate | 100% |
+
+The authentication setup execution is excluded from
+business scenario coverage.
+
+The reported results are based on local implementation
+and regression completion confirmations.
+
+### 7.25 Requirement Traceability Matrix
+
+| Requirement ID | Requirement | Test ID | Status |
+|---|---|---|---|
+| REQ-CI-001 | Allow checkout progression with valid customer information | CI-001 | Covered |
+| REQ-CI-002 | Prevent empty form submission and allow validation error dismissal | CI-002 | Covered |
+| REQ-CI-003 | Require a first name before checkout progression | CI-003 | Covered |
+| REQ-CI-004 | Require a last name before checkout progression | CI-004 | Covered |
+| REQ-CI-005 | Require a postal code before checkout progression | CI-005 | Covered |
+| REQ-CI-006 | Allow checkout cancellation without losing selected products | CI-006 | Covered |
+
+Additional supporting requirements:
+
+| Requirement | Supporting Test IDs |
+|---|---|
+| Preserve cart badge during checkout information submission | CI-001 to CI-005 |
+| Allow recovery after invalid information submission | CI-002 to CI-005 |
+| Preserve entered information after required-field validation | CI-002 to CI-005 |
+| Allow checkout to restart after cancellation | CI-006 |
+
+### 7.26 Framework Implementation
+
+| File | Responsibility |
+|---|---|
+| pages/CheckoutInformationPage.ts | Checkout information locators and actions |
+| test-data/customerFactory.ts | Typed dynamic customer data generation |
+| fixtures/testFixtures.ts | Checkout Information and customer data fixtures |
+| tests/checkout-information/checkout-information.spec.ts | Six independent checkout information scenarios |
+| package.json | Faker.js development dependency declaration |
+| package-lock.json | Locked dependency versions |
+| pages/InventoryPage.ts | Reused inventory navigation and cart actions |
+| pages/CartPage.ts | Reused shopping cart and checkout actions |
+| components/ShoppingCart.ts | Reused cart link and badge locators |
+| test-data/products.json | Reused expected product information |
+
+### 7.27 Reusable Assertion Helpers
+
+| Helper Function | Responsibility |
+|---|---|
+| getProductById() | Retrieve expected product information |
+| verifyCartBadge() | Validate empty or populated cart badge state |
+| verifyCartContents() | Validate expected cart products |
+| verifyCheckoutInformationPage() | Validate checkout information page readiness |
+| verifyCustomerInformation() | Validate actual input values |
+| verifyEmptyForm() | Validate the initial empty form |
+| verifyValidationError() | Validate exact error text and blocked navigation |
+| verifyCheckoutOverview() | Validate successful checkout overview navigation |
+
+The current helpers remain within their respective
+test suite.
+
+Cross-module helper consolidation may be considered
+during final framework optimization.
+
+### 7.28 Checkout Information Page Object Methods
+
+| Method | Responsibility |
+|---|---|
+| fillFirstName() | Enter the customer first name |
+| fillLastName() | Enter the customer last name |
+| fillPostalCode() | Enter the customer postal code |
+| fillInformation() | Populate all customer information fields |
+| continueCheckout() | Submit checkout information |
+| cancelCheckout() | Cancel checkout information submission |
+| dismissError() | Dismiss the displayed validation error |
+
+Page Objects encapsulate application interactions.
+
+The test suite maintains the expected business results
+and validation assertions.
+
+### 7.29 Reporting and Debugging Enhancements
+
+The checkout module includes structured test steps
+and synthetic data attachments.
+
+| Attachment | Description | Applicable Tests |
+|---|---|---|
+| Generated Customer Data | Original generated customer information | CI-001 to CI-006 |
+| Submitted Invalid Customer Data | Customer information with an intentionally empty required field | CI-003 to CI-005 |
+
+The report attachments support:
+
+- Identification of the generated customer information.
+- Investigation of failed form submissions.
+- Verification of the intentionally missing field.
+- Manual reproduction of data-related failures.
+- Improved test execution transparency.
+
+The report retains the submitted values but does not
+automatically replay a failed randomized test with
+the exact same generated data.
+
+### 7.30 Refactoring and Optimization
+
+- Introduced a CheckoutInformationPage Page Object.
+- Introduced a typed customer data factory.
+- Introduced Faker.js-based test data generation.
+- Added checkoutInformationPage and customerData fixtures.
+- Preserved all six previous custom fixtures.
+- Reused existing inventory and shopping cart components.
+- Reused centralized JSON product data.
+- Extracted common checkout setup into test.beforeEach().
+- Extracted reusable assertion helpers.
+- Registered required-field tests through a typed configuration.
+- Used Partial<CustomerData> for optional factory overrides.
+- Used keyof CustomerData for valid field configuration.
+- Used object spread to create invalid test data.
+- Preserved the original valid customer data.
+- Added test report attachments for debugging.
+- Added validation error recovery testing.
+- Added checkout cancellation and cart preservation testing.
+- Avoided arbitrary hardcoded waits.
+- Preserved all previous 26 business scenarios.
+- Registered six new independent business scenarios.
+
+### 7.31 Scope Limitations
+
+- Whitespace-only input validation is not independently tested.
+- Maximum and minimum input lengths are not independently tested.
+- Special-character input validation is not independently tested.
+- Unicode input validation is not independently tested.
+- Invalid postal code format rejection is not tested.
+- Five-digit postal codes represent generated test data,
+  not a confirmed application format restriction.
+- International postal code validation is not covered.
+- Form value persistence across page reload is not covered.
+- Customer form reset after checkout cancellation is not asserted.
+- Checkout with an empty cart is not independently tested.
+- Direct unauthorized checkout URL access is not covered.
+- Payment information is not validated in this module.
+- Subtotal, tax, and order total calculations remain planned.
+- Order completion remains planned.
+- Special-user checkout defects remain planned.
+- Fixed-seed randomized test replay is not implemented.
+
+---
+
+## 8. Dependency Security and Faker.js Integration
+
+### 8.1 Objective
+
+Introduce dynamic test data generation without knowingly
+retaining the dependency vulnerability identified during
+Faker.js installation.
+
+### 8.2 Dependency Configuration
+
+| Property | Value |
+|---|---|
+| Package | @faker-js/faker |
+| Initial Installed Version | 9.9.0 |
+| Final Installed Version | 10.6.0 |
+| Dependency Type | Development Dependency |
+| Version Strategy | Exact Version Pinning |
+| Security Verification | npm audit |
+
+### 8.3 Identified Security Vulnerability
+
+The initial Faker.js installation reported one
+high-severity dependency vulnerability.
+
+| Field | Details |
+|---|---|
+| Issue ID | TECH-DEP-001 |
+| Vulnerable Package | @faker-js/faker |
+| Initially Installed Version | 9.9.0 |
+| Affected Version Range Reported by npm | 10.4.0 and earlier |
+| Severity | High |
+| Vulnerability Category | Arbitrary code execution |
+| Affected Function | helpers.fake |
+| Advisory ID | GHSA-qxc2-j82w-r537 |
+| Resolution | Upgrade Faker.js to version 10.6.0 |
+| Status | Resolved at the recorded audit |
+
+Advisory reference:
+
+https://github.com/advisories/GHSA-qxc2-j82w-r537
+
+The vulnerability was identified through npm audit.
+
+The project does not currently use helpers.fake().
+No exploitation of the vulnerability was attempted.
+
+This issue concerns the automation framework dependency,
+not a confirmed defect in the SauceDemo application.
+
+### 8.4 Initial Installation Command
+
+```powershell
+npm install --save-dev --save-exact @faker-js/faker@9.9.0
+```
+
+Observed installation result:
+
+```text
+added 1 package, and audited 8 packages in 4s
+
+1 high severity vulnerability
+```
+
+The installation succeeded, but dependency security
+verification identified a known vulnerability.
+
+### 8.5 Vulnerability Investigation
+
+Command:
+
+```powershell
+npm audit
+```
+
+Observed audit details:
+
+```text
+@faker-js/faker  <=10.4.0
+Severity: high
+
+Faker: helpers.fake exploitable into arbritary code execution
+
+fix available via npm audit fix --force
+
+Will install @faker-js/faker@10.6.0,
+which is a breaking change
+
+1 high severity vulnerability
+```
+
+The audit identified Faker.js as the affected dependency.
+
+### 8.6 Resolution Strategy
+
+Instead of executing an unrestricted forced audit fix,
+the affected package was explicitly upgraded.
+
+Executed command:
+
+```powershell
+npm install --save-dev --save-exact @faker-js/faker@10.6.0
+```
+
+Reasons for selecting a targeted upgrade:
+
+- Directly address the identified vulnerable dependency.
+- Avoid unnecessary changes to unrelated dependencies.
+- Make the upgraded version explicit.
+- Maintain reproducible dependency installation.
+- Review compatibility after the major-version upgrade.
+- Preserve the existing automation framework where possible.
+
+The forced audit fix command was not used.
+
+### 8.7 Observed Security Verification Result
+
+```text
+changed 1 package, and audited 8 packages in 1s
+
+found 0 vulnerabilities
+```
+
+| Metric | Before Upgrade | After Upgrade |
+|---|---:|---:|
+| High Severity Vulnerabilities | 1 | 0 |
+| Total Reported Vulnerabilities | 1 | 0 |
+| Faker.js Version | 9.9.0 | 10.6.0 |
+
+The recorded npm audit result reported zero known
+vulnerabilities after the upgrade.
+
+This result reflects the dependency tree and advisory
+database available at the time of the audit.
+
+It does not guarantee that future vulnerabilities
+will not be discovered.
+
+### 8.8 Compatibility Verification
+
+The following checks were performed or confirmed
+during the upgrade workflow:
+
+| Verification | Command or Method | Result |
+|---|---|---|
+| Installed Faker version | npm ls @faker-js/faker | Confirmed |
+| Dependency security | npm audit and installation audit | 0 vulnerabilities reported |
+| TypeScript compatibility | npx tsc --noEmit | Confirmed |
+| Runtime compatibility | Node.js Faker smoke check | Confirmed |
+| Dynamic first name generation | faker.person.firstName() | Confirmed |
+| Dynamic last name generation | faker.person.lastName() | Confirmed |
+| Dynamic postal code generation | faker.location.zipCode() | Confirmed |
+| Existing framework regression | npx playwright test | Completion reported |
+
+The zero-vulnerability installation result was directly
+observed in the shared terminal output.
+
+The subsequent compatibility and regression results
+are based on local completion confirmations.
+
+### 8.9 Runtime Compatibility Command
+
+```powershell
+node -e "const { faker } = require('@faker-js/faker'); console.log({ firstName: faker.person.firstName(), lastName: faker.person.lastName(), postalCode: faker.location.zipCode('#####') });"
+```
+
+Illustrative output:
+
+```text
+{
+  firstName: 'James',
+  lastName: 'Smith',
+  postalCode: '58321'
+}
+```
+
+Actual generated values vary between executions.
+
+### 8.10 Dependency Maintenance Policy
+
+- Use exact package versions where appropriate.
+- Commit package.json and package-lock.json together.
+- Review dependency upgrade release notes.
+- Execute npm audit periodically.
+- Investigate identified security vulnerabilities.
+- Avoid blindly executing npm audit fix --force.
+- Verify TypeScript compilation after dependency changes.
+- Verify runtime compatibility after major-version upgrades.
+- Execute the complete regression suite after upgrades.
+- Use npm ci for reproducible lockfile-based installations
+  when configuring CI and Docker execution.
+
+---
+
+## 9. Consolidated Execution Summary
+
+### 9.1 Module Execution Results
 
 | Module | Business Scenarios | Chromium | Firefox | WebKit | Total Executions |
 |---|---:|---:|---:|---:|---:|
@@ -952,51 +1870,54 @@ to maintain backward compatibility with Phase 3 tests.
 | Inventory and Sorting | 7 | 7 | 7 | 7 | 21 |
 | Product Details | 5 | 5 | 5 | 5 | 15 |
 | Shopping Cart | 6 | 6 | 6 | 6 | 18 |
-| **Total** | **26** | **26** | **26** | **26** | **78** |
+| Checkout Information | 6 | 6 | 6 | 6 | 18 |
+| **Total** | **32** | **32** | **32** | **32** | **96** |
 
-### 7.2 Overall Regression Results
+### 9.2 Overall Regression Results
 
 | Metric | Result |
 |---|---:|
 | Total Planned Business Scenarios | 45 |
-| Total Automated Business Scenarios | 26 |
-| Remaining Business Scenarios | 19 |
-| Overall Automation Coverage | 57.78% |
-| Completed Functional Modules | 4 |
+| Total Automated Business Scenarios | 32 |
+| Remaining Business Scenarios | 13 |
+| Overall Automation Coverage | 71.11% |
+| Completed Functional Modules | 5 |
 | Browser Engines | 3 |
-| Business Test Executions | 78 |
+| Business Test Executions | 96 |
 | Authentication Setup Executions | 1 |
-| Total Reported Executions | 79 |
-| Reported Passed Executions | 79 |
+| Total Reported Executions | 97 |
+| Reported Passed Executions | 97 |
 | Reported Failed Executions | 0 |
 | Reported Pass Rate | 100% |
 
-### 7.3 Execution Count Explanation
+### 9.3 Execution Count Explanation
 
 - Authentication: 8 scenarios x 3 browsers = 24 executions.
 - Inventory and Sorting: 7 scenarios x 3 browsers = 21 executions.
 - Product Details: 5 scenarios x 3 browsers = 15 executions.
 - Shopping Cart: 6 scenarios x 3 browsers = 18 executions.
+- Checkout Information: 6 scenarios x 3 browsers = 18 executions.
 - Authentication setup: 1 execution.
 
 Total business executions:
 
-`24 + 21 + 15 + 18 = 78`
+`24 + 21 + 15 + 18 + 18 = 96`
 
 Total executions including authentication setup:
 
-`78 + 1 = 79`
+`96 + 1 = 97`
 
 Authentication setup is a framework prerequisite and is not
 counted as a business test scenario.
 
-### 7.4 Execution Evidence
+### 9.4 Execution Evidence
 
 The execution results documented above are based on local
 implementation and regression completion confirmations.
 
-The complete final regression output has not been independently
-reviewed for this documentation update.
+The complete final regression output and browser-specific
+HTML report have not been independently reviewed for this
+documentation update.
 
 The following artifacts should be retained as execution evidence:
 
@@ -1005,25 +1926,28 @@ The following artifacts should be retained as execution evidence:
 - Failure screenshots.
 - Failure videos.
 - Playwright traces.
+- Generated customer data attachments.
+- Submitted invalid customer data attachments.
+- npm audit output.
 - Git commit history.
 - Future CI execution artifacts.
 
 The recorded pass rate refers to the reported regression run.
-It does not represent a guarantee of future execution success.
+It does not guarantee future execution success.
 
 ---
 
-## 8. Test Execution Strategy
+## 10. Test Execution Strategy
 
-### 8.1 Browser Coverage
+### 10.1 Browser Coverage
 
-| Browser Engine | Authentication | Inventory | Product Details | Shopping Cart |
-|---|---|---|---|---|
-| Chromium | Covered | Covered | Covered | Covered |
-| Firefox | Covered | Covered | Covered | Covered |
-| WebKit | Covered | Covered | Covered | Covered |
+| Browser Engine | Authentication | Inventory | Product Details | Shopping Cart | Checkout Information |
+|---|---|---|---|---|---|
+| Chromium | Covered | Covered | Covered | Covered | Covered |
+| Firefox | Covered | Covered | Covered | Covered | Covered |
+| WebKit | Covered | Covered | Covered | Covered | Covered |
 
-### 8.2 Playwright Project Configuration
+### 10.2 Playwright Project Configuration
 
 | Project | Responsibility |
 |---|---|
@@ -1045,18 +1969,21 @@ The generated authentication state is stored at:
 Authentication state files must remain excluded from
 version control.
 
-### 8.3 Test Isolation Strategy
+### 10.3 Test Isolation Strategy
 
 - Authentication tests use fresh browser contexts.
 - Authenticated business tests reuse the generated storage state.
 - Each business test receives an independent browser context.
 - Tests do not rely on another business test's cart contents.
 - Each cart scenario establishes its own preconditions.
+- Each checkout scenario independently prepares its cart.
 - Expected empty cart state is validated before adding products.
 - Cart changes are isolated within the current test context.
+- Customer data is generated through a test-scoped fixture.
+- Negative customer data is created without mutating valid data.
 - No fixed business test execution order is required.
 
-### 8.4 Test Classification
+### 10.4 Test Classification
 
 | Classification | Current Status |
 |---|---|
@@ -1066,34 +1993,46 @@ version control.
 | Smoke Testing | Implemented |
 | Regression Testing | Implemented |
 | Cross-Browser Testing | Implemented |
-| Data-Driven Testing | Implemented |
+| JSON Data-Driven Testing | Implemented |
+| Dynamic Test Data Generation | Implemented |
 | Image Integrity Testing | Implemented |
 | Navigation Testing | Implemented |
 | State Transition Testing | Implemented |
 | Cart Persistence Testing | Implemented |
+| Mandatory Field Validation | Implemented |
+| Error Dismissal Testing | Implemented |
+| Error Recovery Testing | Implemented |
+| Checkout Cancellation Testing | Implemented |
+| Dependency Security Verification | Performed |
 | Full Purchase E2E Workflow | Planned |
 | Dedicated Defect Detection | Planned |
 | API Testing | Outside current scope |
 | Performance Testing | Outside current scope |
-| Security Testing | Outside current scope |
+| Application Security Testing | Outside current scope |
 
-### 8.5 Test Design Techniques
+### 10.5 Test Design Techniques
 
 | Technique | Application |
 |---|---|
-| Positive Testing | Valid login, product navigation, and cart operations |
-| Negative Testing | Invalid login and missing authentication fields |
-| State Transition Testing | Add and Remove button transitions and cart badge updates |
-| Data-Driven Testing | JSON-based product and authentication validation |
+| Positive Testing | Valid authentication, product navigation, and checkout submission |
+| Negative Testing | Invalid credentials and missing mandatory checkout information |
+| State Transition Testing | Add and Remove buttons, cart badge updates, and validation recovery |
+| JSON Data-Driven Testing | Product and authentication baseline validation |
+| Dynamic Data Generation | Faker-generated checkout customer information |
+| Equivalence Partitioning | Empty and non-empty required-field input classes |
 | Boundary-Oriented Checks | Empty cart, single item, and full six-product catalog |
 | Requirement-Based Testing | Mapping business requirements to automated scenarios |
 | Regression Testing | Re-execution of existing scenarios after framework changes |
+| Recovery Testing | Successful checkout progression after correcting invalid input |
+
+The project does not claim complete boundary value analysis
+for checkout input length restrictions.
 
 ---
 
-## 9. Framework Structure and Components
+## 11. Framework Structure and Components
 
-### 9.1 Page Objects
+### 11.1 Page Objects
 
 | File | Responsibility | Status |
 |---|---|---|
@@ -1101,23 +2040,28 @@ version control.
 | pages/InventoryPage.ts | Inventory, sorting, product navigation, and cart actions | Implemented |
 | pages/ProductDetailsPage.ts | Product details, navigation, and cart controls | Implemented |
 | pages/CartPage.ts | Shopping cart locators, product management, and checkout navigation | Implemented |
+| pages/CheckoutInformationPage.ts | Checkout form, submission, cancellation, and error dismissal | Implemented |
 
-### 9.2 Reusable Components
+### 11.2 Reusable Components
 
 | File | Responsibility | Status |
 |---|---|---|
 | components/Menu.ts | Reusable application menu interactions | Implemented |
 | components/ShoppingCart.ts | Reusable cart link, badge, and navigation | Implemented |
 
-### 9.3 Test Data
+### 11.3 Test Data
 
 | File | Responsibility | Status |
 |---|---|---|
 | test-data/users.json | Authentication test data | Implemented |
 | test-data/products.json | Centralized product catalog and details data | Implemented |
-| Dynamic Checkout Data | Faker.js-generated customer information | Planned |
+| test-data/customerFactory.ts | Faker.js-generated customer information | Implemented |
 
-### 9.4 Custom Fixtures
+Static JSON data provides expected application baselines.
+
+Dynamic customer data provides synthetic form inputs.
+
+### 11.4 Custom Fixtures
 
 | Fixture | Responsibility | Status |
 |---|---|---|
@@ -1127,12 +2071,18 @@ version control.
 | productDetailsPage | Provide ProductDetailsPage instance | Implemented |
 | shoppingCart | Provide ShoppingCart component instance | Implemented |
 | cartPage | Provide CartPage instance | Implemented |
+| checkoutInformationPage | Provide CheckoutInformationPage instance | Implemented |
+| customerData | Provide generated customer information | Implemented |
+
+Total custom fixtures:
+
+`8`
 
 Custom fixture definitions:
 
 `fixtures/testFixtures.ts`
 
-### 9.5 Current Test Suites
+### 11.5 Current Test Suites
 
 | Test File | Business Scenarios |
 |---|---:|
@@ -1140,13 +2090,14 @@ Custom fixture definitions:
 | tests/inventory/inventory.spec.ts | 7 |
 | tests/product-details/product-details.spec.ts | 5 |
 | tests/cart/cart.spec.ts | 6 |
+| tests/checkout-information/checkout-information.spec.ts | 6 |
 | tests/setup/auth.setup.ts | Authentication prerequisite |
-| **Total Business Scenarios** | **26** |
+| **Total Business Scenarios** | **32** |
 
 Temporary inspection scripts are excluded from permanent
 regression coverage.
 
-### 9.6 Current Framework Directory Structure
+### 11.6 Current Framework Directory Structure
 
 ```text
 saucedemo-playwright-automation/
@@ -1160,6 +2111,7 @@ saucedemo-playwright-automation/
 |   |-- InventoryPage.ts
 |   |-- ProductDetailsPage.ts
 |   |-- CartPage.ts
+|   |-- CheckoutInformationPage.ts
 |
 |-- fixtures/
 |   |-- testFixtures.ts
@@ -1167,6 +2119,7 @@ saucedemo-playwright-automation/
 |-- test-data/
 |   |-- users.json
 |   |-- products.json
+|   |-- customerFactory.ts
 |
 |-- tests/
 |   |-- auth/
@@ -1176,6 +2129,8 @@ saucedemo-playwright-automation/
 |   |   |-- product-details.spec.ts
 |   |-- cart/
 |   |   |-- cart.spec.ts
+|   |-- checkout-information/
+|   |   |-- checkout-information.spec.ts
 |   |-- setup/
 |       |-- auth.setup.ts
 |
@@ -1202,11 +2157,11 @@ files and does not include every generated artifact.
 
 ---
 
-## 10. Test Execution Commands
+## 12. Test Execution Commands
 
 Execute the following commands from the project root.
 
-### 10.1 TypeScript Validation
+### 12.1 TypeScript Validation
 
 ```powershell
 npx tsc --noEmit
@@ -1216,7 +2171,7 @@ Expected result:
 
 No TypeScript compilation errors.
 
-### 10.2 Complete Test Discovery
+### 12.2 Complete Test Discovery
 
 ```powershell
 npx playwright test --list
@@ -1225,10 +2180,10 @@ npx playwright test --list
 Expected discovery result:
 
 ```text
-Total: 79 tests in 5 files
+Total: 97 tests in 6 files
 ```
 
-### 10.3 Complete Regression Suite
+### 12.3 Complete Regression Suite
 
 ```powershell
 npx playwright test
@@ -1237,10 +2192,10 @@ npx playwright test
 Expected successful execution:
 
 ```text
-79 passed
+97 passed
 ```
 
-### 10.4 Authentication Tests
+### 12.4 Authentication Tests
 
 ```powershell
 npx playwright test tests/auth --project=chromium --project=firefox --project=webkit
@@ -1248,7 +2203,7 @@ npx playwright test tests/auth --project=chromium --project=firefox --project=we
 
 Expected business test executions: 24.
 
-### 10.5 Inventory Tests
+### 12.5 Inventory Tests
 
 ```powershell
 npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
@@ -1256,7 +2211,7 @@ npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authent
 
 Expected executions: 22, including authentication setup.
 
-### 10.6 Product Details Tests
+### 12.6 Product Details Tests
 
 ```powershell
 npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
@@ -1264,7 +2219,7 @@ npx playwright test tests/product-details/product-details.spec.ts --project=chro
 
 Expected executions: 16, including authentication setup.
 
-### 10.7 Individual Product Details Scenario
+### 12.7 Individual Product Details Scenario
 
 ```powershell
 npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --grep PD-005 --headed
@@ -1272,7 +2227,7 @@ npx playwright test tests/product-details/product-details.spec.ts --project=chro
 
 Expected executions: 2, including authentication setup.
 
-### 10.8 Shopping Cart Tests
+### 12.8 Shopping Cart Tests
 
 ```powershell
 npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
@@ -1280,7 +2235,7 @@ npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --p
 
 Expected executions: 19, including authentication setup.
 
-### 10.9 Shopping Cart Chromium Execution
+### 12.9 Shopping Cart Chromium Execution
 
 ```powershell
 npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --headed
@@ -1288,7 +2243,7 @@ npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --h
 
 Expected executions: 7, including authentication setup.
 
-### 10.10 Individual Shopping Cart Scenarios
+### 12.10 Individual Shopping Cart Scenarios
 
 CART-001:
 
@@ -1329,46 +2284,145 @@ npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --g
 Expected executions for each individual cart scenario:
 2, including authentication setup.
 
-### 10.11 Execute Smoke Tests
+### 12.11 Checkout Information Tests
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
+```
+
+Expected executions: 19, including authentication setup.
+
+### 12.12 Checkout Information Chromium Execution
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --headed
+```
+
+Expected executions: 7, including authentication setup.
+
+### 12.13 Individual Checkout Information Scenarios
+
+CI-001:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-001 --headed
+```
+
+CI-002:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-002 --headed
+```
+
+CI-003:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-003 --headed
+```
+
+CI-004:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-004 --headed
+```
+
+CI-005:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-005 --headed
+```
+
+CI-006:
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-006 --headed
+```
+
+Expected executions for each individual checkout scenario:
+2, including authentication setup.
+
+### 12.14 Execute Smoke Tests
 
 ```powershell
 npx playwright test --grep @smoke
 ```
 
-### 10.12 Execute Regression Tests
+### 12.15 Execute Regression Tests
 
 ```powershell
 npx playwright test --grep @regression
 ```
 
-### 10.13 Open HTML Test Report
+### 12.16 Open HTML Test Report
 
 ```powershell
 npx playwright show-report
 ```
 
-### 10.14 Debug Product Details Tests
+The checkout information reports include generated
+customer data attachments.
+
+The required-field validation tests also include submitted
+invalid customer data attachments.
+
+### 12.17 Debug Product Details Tests
 
 ```powershell
 npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --debug
 ```
 
-### 10.15 Debug Shopping Cart Tests
+### 12.18 Debug Shopping Cart Tests
 
 ```powershell
 npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --debug
 ```
 
-### 10.16 Run Tests in UI Mode
+### 12.19 Debug Checkout Information Tests
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --debug
+```
+
+### 12.20 Run Tests in UI Mode
 
 ```powershell
 npx playwright test --ui
 ```
 
-### 10.17 Application Locator Inspection
+### 12.21 Application Locator Inspection
 
 ```powershell
 npx playwright codegen --browser=chromium --target=playwright-test --test-id-attribute=data-test https://www.saucedemo.com
+```
+
+### 12.22 Verify Faker.js Installation
+
+```powershell
+npm ls @faker-js/faker
+```
+
+Expected installed version:
+
+```text
+@faker-js/faker@10.6.0
+```
+
+### 12.23 Dependency Security Audit
+
+```powershell
+npm audit
+```
+
+Last observed successful audit result:
+
+```text
+found 0 vulnerabilities
+```
+
+### 12.24 Faker.js Runtime Verification
+
+```powershell
+node -e "const { faker } = require('@faker-js/faker'); console.log({ firstName: faker.person.firstName(), lastName: faker.person.lastName(), postalCode: faker.location.zipCode('#####') });"
 ```
 
 Expected execution counts assume that the current Playwright
@@ -1376,9 +2430,9 @@ project configuration and test registration remain unchanged.
 
 ---
 
-## 11. Defect Tracking and Technical Issues
+## 13. Defect Tracking and Technical Issues
 
-### 11.1 Application Defects
+### 13.1 Application Defects
 
 No confirmed application defect has been recorded within
 the completed standard-user scenario scope.
@@ -1389,14 +2443,15 @@ accounts remains planned.
 Successful execution of the current scenarios does not
 establish that the entire application is defect-free.
 
-### 11.2 Resolved Automation Issues
+### 13.2 Resolved Automation and Dependency Issues
 
 | Issue ID | Module | Issue | Resolution | Status |
 |---|---|---|---|---|
 | TECH-INV-001 | Inventory | TypeScript compilation errors associated with incomplete test file content | Restore complete imports, test data, and existing test scenarios | Resolved |
-| TECH-PD-001 | Product Details | Strict mode violation caused by multiple matching product name elements during inspection | Add URL, page availability, and unique element count assertions before accessing product details | Resolved |
+| TECH-PD-001 | Product Details | Strict mode violation caused by multiple matching product name elements during inspection | Add URL, page availability, and unique element count assertions | Resolved |
+| TECH-DEP-001 | Checkout Information | High-severity Faker.js dependency vulnerability | Upgrade Faker.js from 9.9.0 to 10.6.0 and verify compatibility | Resolved at recorded audit |
 
-### 11.3 TECH-INV-001 - TypeScript Compilation Errors
+### 13.3 TECH-INV-001 - TypeScript Compilation Errors
 
 Observed symptoms:
 
@@ -1418,7 +2473,7 @@ Resolution:
 - Execute TypeScript validation.
 - Execute regression tests.
 
-### 11.4 TECH-PD-001 - Strict Mode Violation
+### 13.4 TECH-PD-001 - Strict Mode Violation
 
 Observed symptoms:
 
@@ -1443,7 +2498,45 @@ Observed inspection result after the fix:
 
 `2 passed (4.9s)`
 
-### 11.5 Shopping Cart Implementation Considerations
+### 13.5 TECH-DEP-001 - Faker.js Dependency Vulnerability
+
+Observed symptoms:
+
+- Faker.js 9.9.0 installation completed successfully.
+- npm reported one high-severity vulnerability.
+- npm audit identified @faker-js/faker as the affected package.
+- The suggested automatic fix required a major-version upgrade.
+
+Root cause:
+
+The initially installed dependency version was included
+in the affected version range reported by npm audit.
+
+Resolution:
+
+- Investigate the vulnerability using npm audit.
+- Identify the affected dependency.
+- Avoid blindly executing npm audit fix --force.
+- Explicitly upgrade Faker.js to version 10.6.0.
+- Verify the dependency installation.
+- Verify the audit result.
+- Verify TypeScript compilation.
+- Verify Node.js runtime compatibility.
+- Verify synthetic customer data generation.
+- Execute the regression suite.
+
+Observed security result:
+
+`found 0 vulnerabilities`
+
+Reference:
+
+https://github.com/advisories/GHSA-qxc2-j82w-r537
+
+No application-level defect is claimed from this
+dependency security issue.
+
+### 13.6 Shopping Cart Implementation Considerations
 
 - Inventory and product details pages use different cart button
   test IDs.
@@ -1459,7 +2552,23 @@ Observed inspection result after the fix:
 No additional automation failure was reported during the
 Phase 4 implementation confirmation.
 
-### 11.6 Preventive Measures
+### 13.7 Checkout Information Implementation Considerations
+
+- Checkout fields require independently verified expected errors.
+- Negative data must preserve valid values in unrelated fields.
+- Invalid customer data must not mutate the original customer data.
+- Mandatory field validation is distinct from format validation.
+- Dynamic test data generation does not guarantee unique values.
+- Generated postal codes are maintained as strings.
+- Error recovery is verified through successful navigation.
+- Checkout cancellation is verified through cart preservation.
+- Checkout Overview business calculations are not part of
+  the Checkout Information module.
+
+No additional checkout test implementation failure was
+reported after resolving the Faker.js dependency issue.
+
+### 13.8 Preventive Measures
 
 - Verify application locators before implementation.
 - Verify destination URLs before accessing page-specific elements.
@@ -1470,16 +2579,22 @@ Phase 4 implementation confirmation.
 - Execute cross-browser regression after changes.
 - Use traces, screenshots, and videos for failure analysis.
 - Use centralized expected test data.
-- Verify cart preconditions before performing cart operations.
+- Verify cart preconditions before checkout.
 - Avoid dependencies between business test scenarios.
+- Attach generated data for failure investigation.
+- Preserve original customer data during negative testing.
+- Pin dependency versions where appropriate.
+- Maintain the package lockfile.
+- Review security audit findings.
+- Verify compatibility after major dependency upgrades.
 - Retain execution evidence for defect investigation.
 
-Automation implementation errors are tracked separately
-from confirmed application defects.
+Automation implementation errors, dependency vulnerabilities,
+and confirmed application defects are tracked separately.
 
 ---
 
-## 12. Framework Implementation Status
+## 14. Framework Implementation Status
 
 | Feature | Status |
 |---|---|
@@ -1488,7 +2603,10 @@ from confirmed application defects.
 | Reusable Menu Component | Implemented |
 | Reusable Shopping Cart Component | Implemented |
 | JSON Data-Driven Testing | Implemented |
+| Faker.js Integration | Implemented |
+| Customer Data Factory | Implemented |
 | Custom Fixtures | Implemented |
+| Dynamic Customer Data Fixture | Implemented |
 | Authentication Storage State | Implemented |
 | Cross-Browser Execution | Implemented |
 | Parallel Execution Configuration | Implemented |
@@ -1499,6 +2617,13 @@ from confirmed application defects.
 | Cart State Transition Testing | Implemented |
 | Cart Persistence Testing | Implemented |
 | Shopping Cart Automation | Implemented |
+| Checkout Information Automation | Implemented |
+| Data-Driven Required-Field Validation | Implemented |
+| Checkout Error Recovery Testing | Implemented |
+| Checkout Cancellation Testing | Implemented |
+| Generated Test Data Attachments | Implemented |
+| Dependency Version Pinning | Implemented for Faker.js |
+| Dependency Security Audit | Performed |
 | Playwright HTML Reporting | Implemented |
 | Failure Screenshots | Implemented |
 | Failure Videos | Implemented |
@@ -1506,8 +2631,6 @@ from confirmed application defects.
 | Git Version Control | Implemented |
 | Test Coverage Documentation | Implemented and maintained |
 | Requirement Traceability Matrix | Implemented for completed modules |
-| Faker.js Integration | Planned |
-| Checkout Information Automation | Planned |
 | Checkout Overview Automation | Planned |
 | Order Completion Automation | Planned |
 | Complete Purchase E2E Workflow | Planned |
@@ -1520,18 +2643,17 @@ from confirmed application defects.
 
 ---
 
-## 13. Remaining Scope and Next Milestone
+## 15. Remaining Scope and Next Milestone
 
-### 13.1 Remaining Functional Modules
+### 15.1 Remaining Functional Modules
 
 | Module | Remaining Scenarios | Status |
 |---|---:|---|
-| Checkout Information | 6 | Planned |
 | Checkout Overview and Completion | 6 | Planned |
 | Menu, Navigation and Defect Detection | 7 | Planned |
-| **Total Remaining** | **19** | **Planned** |
+| **Total Remaining** | **13** | **Planned** |
 
-### 13.2 Completed Milestones
+### 15.2 Completed Milestones
 
 | Phase | Module | Completed Scenarios | Status |
 |---|---|---:|---|
@@ -1539,74 +2661,92 @@ from confirmed application defects.
 | Phase 2 | Inventory and Sorting | 7/7 | Completed |
 | Phase 3 | Product Details | 5/5 | Completed |
 | Phase 4 | Shopping Cart | 6/6 | Completed |
+| Phase 5 | Checkout Information | 6/6 | Completed |
 
-### 13.3 Current Milestone
+### 15.3 Current Milestone
 
-Phase 4 - Shopping Cart
+Phase 5 - Checkout Information
 
 - All six planned business scenarios implemented.
-- Reusable ShoppingCart component implemented.
-- CartPage Page Object implemented.
-- InventoryPage extended.
-- ProductDetailsPage refactored.
-- Custom fixtures extended.
-- Centralized product data reused.
-- Single and multiple product additions validated.
-- Incremental cart badge updates validated.
-- Cart product information and quantities validated.
-- Individual and complete product removal validated.
-- Empty cart behavior validated.
-- Continue Shopping navigation validated.
-- Cart persistence after page reload validated.
+- CheckoutInformationPage Page Object implemented.
+- Faker.js integration completed.
+- Customer data factory implemented.
+- Dynamic customer data fixture implemented.
+- Checkout Information fixture implemented.
+- Common checkout preconditions implemented.
+- Centralized JSON product data reused.
+- Valid checkout information submission validated.
+- Empty form validation implemented.
+- Individual mandatory field validation implemented.
+- Data-driven negative testing implemented.
+- Validation error dismissal implemented.
+- Error recovery testing implemented.
+- Checkout cancellation implemented.
+- Cart preservation validated.
+- Generated customer data attachments implemented.
+- Dependency vulnerability identified and resolved.
+- Faker.js upgraded from 9.9.0 to 10.6.0.
+- Zero vulnerabilities reported after the dependency upgrade.
+- Compatibility verification confirmed.
 - Cross-browser regression completion reported.
 - Requirement traceability updated.
-- Previous 20 business scenarios preserved.
-- Phase 4 Learning Handbook pending.
+- Previous 26 business scenarios preserved.
+- Phase 5 Learning Handbook pending.
 
-### 13.4 Learning Documentation
+### 15.4 Learning Documentation
 
 | Learning Handbook | Status |
 |---|---|
 | Phase 1 - Authentication | Completed |
 | Phase 2 - Inventory and Sorting | Completed |
 | Phase 3 - Product Details | Completed |
-| Phase 4 - Shopping Cart | Pending |
-| Phase 5 - Checkout Information | Planned |
+| Phase 4 - Shopping Cart | Completed |
+| Phase 5 - Checkout Information | Pending |
 | Phase 6 - Checkout Overview and Completion | Planned |
 | Phase 7 - Menu, Navigation and Defect Detection | Planned |
 
-### 13.5 Next Milestone
+### 15.5 Next Milestone
 
-Phase 5 - Checkout Information
+Phase 6 - Checkout Overview and Completion
 
-The next module will focus on checkout information,
-mandatory field validation, dynamic customer test data
-using Faker.js, and navigation to the checkout overview.
+The next module will focus on checkout overview validation,
+product information, financial calculations, order completion,
+and the complete purchase workflow.
 
 Planned implementation areas:
 
-- Checkout Information Page Object.
-- Checkout-related custom fixtures.
-- Dynamic customer test data generation.
-- Valid checkout information submission.
-- Missing mandatory field validation.
-- Checkout cancellation.
-- Checkout overview navigation.
+- Checkout Overview Page Object.
+- Checkout Complete Page Object.
+- Additional custom fixtures.
+- Reuse of the existing Faker customer factory.
+- Checkout overview product validation.
+- Payment and shipping information validation.
+- Item subtotal calculation.
+- Tax calculation validation.
+- Final order total validation.
+- Checkout overview cancellation.
+- Successful order completion.
+- Order confirmation validation.
+- Post-purchase cart state validation.
+- Back Home navigation.
 - Cross-browser regression testing.
 
-Exact scenario details, application locators, and expected
-behavior will be verified before implementation.
+Exact scenario allocation, expected financial rules,
+application locators, and behavior will be verified
+before implementation.
 
-### 13.6 Final Framework Milestones
+### 15.6 Final Framework Milestones
 
-After completing the functional automation modules, the
-following framework enhancements remain:
+After completing the functional automation modules,
+the following framework enhancements remain:
 
 - Allure reporting integration.
 - GitHub Actions CI/CD workflow customization.
 - GitHub Pages report publishing.
 - Docker execution support.
 - Dedicated defect detection documentation.
+- Final dependency security verification.
+- Final framework optimization.
 - Final regression execution.
 - Professional README documentation.
 - Final portfolio presentation.
@@ -1615,17 +2755,21 @@ following framework enhancements remain:
 
 **Document Status:** In Progress
 
-**Latest Completed Functional Phase:** Phase 4 - Shopping Cart
+**Latest Completed Functional Phase:** Phase 5 - Checkout Information
 
-**Completed Functional Modules:** 4 out of 7
+**Completed Functional Modules:** 5 out of 7
 
-**Completed Business Scenarios:** 26 out of 45
+**Completed Business Scenarios:** 32 out of 45
 
-**Remaining Business Scenarios:** 19
+**Remaining Business Scenarios:** 13
 
-**Overall Planned Scenario Automation Coverage:** 57.78%
+**Overall Planned Scenario Automation Coverage:** 71.11%
 
-**Reported Full Regression Executions:** 79
+**Reported Full Regression Executions:** 97
+
+**Installed Faker.js Version:** 10.6.0
+
+**Last Observed npm Audit Vulnerabilities:** 0
 
 **Maintenance Policy:** Update this document after every
 completed functional module and major framework enhancement.
