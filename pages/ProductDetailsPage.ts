@@ -1,7 +1,9 @@
 import type { Page, Locator } from '@playwright/test';
+import { ShoppingCart } from '../components/ShoppingCart';
 
 export class ProductDetailsPage {
   readonly page: Page;
+  readonly shoppingCart: ShoppingCart;
   readonly backToProductsButton: Locator;
   readonly productName: Locator;
   readonly productDescription: Locator;
@@ -13,6 +15,8 @@ export class ProductDetailsPage {
 
   constructor(page: Page) {
     this.page = page;
+
+    this.shoppingCart = new ShoppingCart(page);
 
     this.backToProductsButton = page.getByTestId(
       'back-to-products'
@@ -38,13 +42,9 @@ export class ProductDetailsPage {
       'remove'
     );
 
-    this.cartLink = page.getByTestId(
-      'shopping-cart-link'
-    );
-
-    this.cartBadge = this.cartLink.getByTestId(
-      'shopping-cart-badge'
-    );
+    // Reuse shared shopping cart locators
+    this.cartLink = this.shoppingCart.cartLink;
+    this.cartBadge = this.shoppingCart.cartBadge;
   }
 
   // Locate the product details image
