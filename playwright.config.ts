@@ -12,7 +12,6 @@ const unauthenticatedTests = [
 // Tests excluded from authenticated browser projects
 const authenticatedTestIgnore = [
   ...unauthenticatedTests,
-  '**/example.spec.ts',
 ];
 
 export default defineConfig({

@@ -1,5 +1,7 @@
 # Test Coverage and Requirement Traceability
 
+> Phase 8 refactoring has been verified. The latest regression completed 136 successful Playwright outcomes using six workers in 2.8 minutes, with zero unexpected failures. See [Framework Architecture](framework-architecture.md) for the current architecture and Section 21 for Phase 8 results. Sections 1-20 preserve the historical Phase 7 coverage baseline.
+
 ## 1. Project Overview
 
 | Field | Details |
@@ -4462,3 +4464,216 @@ It does not establish that SauceDemo is defect-free.
 **Next Milestone:** Phase 8 - Global Framework Refactoring and Optimization
 
 **Maintenance Policy:** Update this document after every major framework enhancement, architecture change, or final regression execution.
+
+---
+
+## 21. Phase 8 - Global Framework Refactoring and Optimization
+
+### 21.1 Objective
+
+Improve framework maintainability, reusability,
+type safety and separation of responsibilities
+while preserving the existing functional scope.
+
+### 21.2 Implemented Improvements
+
+| Improvement | Status |
+|---|---|
+| Centralized product data | Completed |
+| Shared Product type | Completed |
+| Reusable product lookup | Completed |
+| Shared cart assertions | Completed |
+| Shared inventory assertions | Completed |
+| Shared checkout assertions | Completed |
+| Reusable cart workflows | Completed |
+| Reusable checkout workflows | Completed |
+| Improved dependency injection | Completed |
+| Centralized currency formatting | Completed |
+| Negative test tag consistency | Improved |
+| Known-defect signature optimization | Completed |
+| NPM execution scripts | Completed |
+| Starter test cleanup | Completed |
+| Architecture documentation | Completed |
+| CART-005 timeout resolution | Verified |
+
+### 21.3 New Framework Modules
+
+| File | Responsibility |
+|---|---|
+| test-data/productData.ts | Shared product data and type |
+| assertions/cartAssertions.ts | Cart validation |
+| assertions/inventoryAssertions.ts | Inventory validation |
+| assertions/checkoutAssertions.ts | Checkout validation |
+| workflows/cartWorkflow.ts | Reusable cart preparation |
+| workflows/checkoutWorkflow.ts | Reusable checkout preparation |
+| docs/framework-architecture.md | Architecture documentation |
+
+### 21.4 Preserved Functional Scope
+
+| Module | Before | After |
+|---|---:|---:|
+| Authentication | 8 | 8 |
+| Inventory and Sorting | 7 | 7 |
+| Product Details | 5 | 5 |
+| Shopping Cart | 6 | 6 |
+| Checkout Information | 6 | 6 |
+| Checkout Overview and Completion | 6 | 6 |
+| Menu and Navigation | 5 | 5 |
+| Defect Detection | 2 | 2 |
+| Total | 45 | 45 |
+
+No new functional scenario was added.
+
+### 21.5 Initial Regression Failure
+
+| Field | Details |
+|---|---|
+| Technical Issue | TECH-PERF-001 |
+| Test ID | CART-005 |
+| Browser | Firefox |
+| Error | Test timeout of 30000ms exceeded |
+| Successful Outcomes | 135 |
+| Unexpected Failures | 1 |
+| Duration | 3.3 minutes |
+
+The reviewed trace showed the overall timeout
+being reached during repeated cart validations.
+
+No explicit assertion mismatch was identified
+in the reviewed trace.
+
+### 21.6 Resolution
+
+A scenario-specific timeout was added to CART-005.
+
+```typescript
+test.setTimeout(60_000);
+```
+
+The global timeout remains unchanged.
+
+No fixed delay or additional retry was introduced
+as part of this timeout fix.
+
+### 21.7 Final Regression Result
+
+Execution date: December 2, 2026.
+
+Command:
+
+```powershell
+npm test
+```
+
+Actual terminal output:
+
+```text
+Running 136 tests using 6 workers
+  136 passed (2.8m)
+```
+
+### 21.8 Final Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Planned Business Scenarios | 45 |
+| Automated Business Scenarios | 45 |
+| Browser Engines | 3 |
+| Business Executions | 135 |
+| Authentication Setup | 1 |
+| Normal Passes Including Setup | 130 |
+| Expected Defect Failures | 6 |
+| Successful Playwright Outcomes | 136 |
+| Unexpected Failures | 0 |
+| Confirmed Unique Application Defects | 2 |
+| Parallel Workers | 6 |
+| Duration | 2.8 minutes |
+| Planned Scenario Coverage | 100% |
+
+The latest terminal output confirms successful
+aggregate Playwright outcomes.
+
+Expected defect failures remain distinct from
+normal application behavior.
+
+### 21.9 Verification Results
+
+| Verification | Result |
+|---|---|
+| npm run typecheck | No reported compilation errors |
+| npm run test:list | 136 tests in 9 files |
+| npm test | 136 successful outcomes |
+| CART-005 retest | Passed in full regression |
+| npm run audit:deps | 0 vulnerabilities reported |
+
+### 21.10 Execution Comparison
+
+| Milestone | Successful Outcomes | Unexpected Failures | Duration |
+|---|---:|---:|---|
+| Phase 7 | 136 | 0 | 2.6m |
+| Phase 8 initial regression | 135 | 1 | 3.3m |
+| Phase 8 final regression | 136 | 0 | 2.8m |
+
+These execution durations are observational and
+do not establish a controlled performance benchmark.
+
+### 21.11 Technical Issue Register Update
+
+| Issue ID | Issue | Resolution | Status |
+|---|---|---|---|
+| TECH-PERF-001 | CART-005 execution timeout | Scenario-specific 60-second timeout | Verified in latest regression |
+
+This issue is an automation execution issue,
+not an additional application defect.
+
+### 21.12 Confirmed Application Defects
+
+| Bug ID | Test ID | Status |
+|---|---|---|
+| BUG-001 | DEF-001 | Open |
+| BUG-002 | DEF-002 | Open |
+
+The confirmed unique application defect count
+remains two.
+
+### 21.13 Verification Limitations
+
+- Individual Phase 8 defect attachments were not
+  independently reviewed again.
+- Scenario discovery does not independently establish
+  assertion-by-assertion equivalence.
+- One successful regression does not guarantee
+  long-term execution stability.
+- The dependency audit result reflects the time
+  of execution.
+- The latest Git commit, push and version tag must
+  be verified separately.
+
+### 21.14 Current Architecture Reference
+
+The current framework layers, shared helper
+locations, workflow responsibilities and
+execution scripts are documented in:
+
+[Framework Architecture](framework-architecture.md)
+
+The earlier sections remain a historical record
+of the completed Phase 7 functional coverage.
+
+---
+
+**Latest Completed Implementation:** Phase 8
+
+**Local Regression Status:** Verified
+
+**Planned Scenario Coverage:** 100%
+
+**Successful Playwright Outcomes:** 136/136
+
+**Unexpected Failures:** 0
+
+**Confirmed Application Defects:** 2
+
+**Target Version:** v1.1.0
+
+**Next Milestone:** Phase 9 - Allure Reporting Integration

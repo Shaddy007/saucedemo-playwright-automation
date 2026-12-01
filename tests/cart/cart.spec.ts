@@ -1,32 +1,22 @@
-import type { Page } from '@playwright/test';
+import { addProducts } from '../../workflows/cartWorkflow';
+import {
+  verifyInventoryPage,
+  verifyInventoryProductState,
+} from '../../assertions/inventoryAssertions';
+import {
+  verifyCartBadge,
+  verifyCartPage,
+  verifyCartContents,
+} from '../../assertions/cartAssertions';
+import {
+  products,
+  getProductById,
+} from '../../test-data/productData';
 import { test, expect } from '../../fixtures/testFixtures';
-import type { InventoryPage } from '../../pages/InventoryPage';
-import type { CartPage } from '../../pages/CartPage';
-import type { ShoppingCart } from '../../components/ShoppingCart';
-import productData from '../../test-data/products.json';
-
-const { products } = productData;
-
-type Product = (typeof products)[number];
 
 // ======================================================
 // TEST DATA
 // ======================================================
-
-// Retrieve a product from centralized test data
-function getProductById(productId: number): Product {
-  const product = products.find(
-    (item) => item.id === productId
-  );
-
-  if (!product) {
-    throw new Error(
-      `Product with ID ${productId} was not found`
-    );
-  }
-
-  return product;
-}
 
 const backpack = getProductById(4);
 const bikeLight = getProductById(0);
@@ -39,240 +29,12 @@ const selectedProducts = [
 ];
 
 // ======================================================
-// REUSABLE ASSERTION HELPERS
-// ======================================================
-
-// Verify shopping cart badge count
-async function verifyCartBadge(
-  shoppingCart: ShoppingCart,
-  expectedCount: number
-): Promise<void> {
-  await expect(
-    shoppingCart.cartLink
-  ).toBeVisible();
-
-  if (expectedCount === 0) {
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveCount(0);
-  } else {
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveCount(1);
-
-    await expect(
-      shoppingCart.cartBadge
-    ).toBeVisible();
-
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveText(String(expectedCount));
-  }
-}
-
-// Verify the inventory page
-async function verifyInventoryPage(
-  page: Page,
-  inventoryPage: InventoryPage
-): Promise<void> {
-  await expect(page).toHaveURL('/inventory.html');
-
-  await expect(
-    inventoryPage.pageTitle
-  ).toBeVisible();
-
-  await expect(
-    inventoryPage.pageTitle
-  ).toHaveText('Products');
-
-  await expect(
-    inventoryPage.inventoryItems
-  ).toHaveCount(products.length);
-}
-
-// Verify inventory product button state
-async function verifyInventoryProductState(
-  inventoryPage: InventoryPage,
-  product: Product,
-  isAdded: boolean
-): Promise<void> {
-  const productCard = inventoryPage.getProductCard(
-    product.name
-  );
-
-  await expect(productCard).toHaveCount(1);
-  await expect(productCard).toBeVisible();
-
-  const addButton =
-    inventoryPage.getAddToCartButton(productCard);
-
-  const removeButton =
-    inventoryPage.getRemoveButton(productCard);
-
-  if (isAdded) {
-    await expect(removeButton).toBeVisible();
-    await expect(removeButton).toBeEnabled();
-    await expect(removeButton).toHaveText('Remove');
-
-    await expect(addButton).toHaveCount(0);
-  } else {
-    await expect(addButton).toBeVisible();
-    await expect(addButton).toBeEnabled();
-    await expect(addButton).toHaveText('Add to cart');
-
-    await expect(removeButton).toHaveCount(0);
-  }
-}
-
-// Verify the shopping cart page
-async function verifyCartPage(
-  page: Page,
-  cartPage: CartPage
-): Promise<void> {
-  await expect(page).toHaveURL('/cart.html');
-
-  await expect(
-    cartPage.pageTitle
-  ).toBeVisible();
-
-  await expect(
-    cartPage.pageTitle
-  ).toHaveText('Your Cart');
-
-  await expect(
-    cartPage.continueShoppingButton
-  ).toBeVisible();
-
-  await expect(
-    cartPage.continueShoppingButton
-  ).toBeEnabled();
-}
-
-// Verify a specific product inside the cart
-async function verifyCartItem(
-  cartPage: CartPage,
-  product: Product
-): Promise<void> {
-  const cartItem = cartPage.getCartItem(
-    product.name
-  );
-
-  await expect(cartItem).toHaveCount(1);
-  await expect(cartItem).toBeVisible();
-
-  const productName =
-    cartPage.getProductName(cartItem);
-
-  const productDescription =
-    cartPage.getProductDescription(cartItem);
-
-  const productPrice =
-    cartPage.getProductPrice(cartItem);
-
-  const productQuantity =
-    cartPage.getProductQuantity(cartItem);
-
-  const removeButton =
-    cartPage.getRemoveButton(cartItem);
-
-  // Verify product name
-  await expect(productName).toBeVisible();
-  await expect(productName).toHaveText(product.name);
-
-  // Verify product description
-  await expect(productDescription).toBeVisible();
-  await expect(productDescription).toHaveText(
-    product.description
-  );
-
-  // Verify product price
-  await expect(productPrice).toBeVisible();
-  await expect(productPrice).toHaveText(
-    `$${product.price.toFixed(2)}`
-  );
-
-  // Verify product quantity
-  await expect(productQuantity).toBeVisible();
-  await expect(productQuantity).toHaveText('1');
-
-  // Verify remove button
-  await expect(removeButton).toBeVisible();
-  await expect(removeButton).toBeEnabled();
-  await expect(removeButton).toHaveText('Remove');
-}
-
-// Verify the complete expected cart contents
-async function verifyCartContents(
-  cartPage: CartPage,
-  shoppingCart: ShoppingCart,
-  expectedProducts: readonly Product[]
-): Promise<void> {
-  await expect(
-    cartPage.cartItems
-  ).toHaveCount(expectedProducts.length);
-
-  await verifyCartBadge(
-    shoppingCart,
-    expectedProducts.length
-  );
-
-  for (const product of expectedProducts) {
-    await test.step(
-      `Verify cart item: ${product.name}`,
-      async () => {
-        await verifyCartItem(cartPage, product);
-      }
-    );
-  }
-}
-
-// Add products and verify incremental cart badge updates
-async function addProducts(
-  inventoryPage: InventoryPage,
-  shoppingCart: ShoppingCart,
-  productsToAdd: readonly Product[]
-): Promise<void> {
-  await verifyCartBadge(shoppingCart, 0);
-
-  let expectedCount = 0;
-
-  for (const product of productsToAdd) {
-    await test.step(
-      `Add ${product.name} to the cart`,
-      async () => {
-        await verifyInventoryProductState(
-          inventoryPage,
-          product,
-          false
-        );
-
-        await inventoryPage.addProductToCart(
-          product.name
-        );
-
-        expectedCount++;
-
-        await verifyInventoryProductState(
-          inventoryPage,
-          product,
-          true
-        );
-
-        await verifyCartBadge(
-          shoppingCart,
-          expectedCount
-        );
-      }
-    );
-  }
-}
-
-// ======================================================
 // CART-001
 // ======================================================
 
 // Verify adding a single product from inventory
-test('CART-001 | Add a single product to the cart from inventory @smoke @regression',
+test(
+  'CART-001 | Add a single product to the cart from inventory @smoke @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
     await test.step(
       'Verify initial inventory and empty cart state',
@@ -346,7 +108,8 @@ test('CART-001 | Add a single product to the cart from inventory @smoke @regress
 // ======================================================
 
 // Verify adding multiple products and cart badge updates
-test('CART-002 | Add multiple products and verify cart badge @smoke @regression',
+test(
+  'CART-002 | Add multiple products and verify cart badge @smoke @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
     await inventoryPage.goto();
 
@@ -406,7 +169,8 @@ test('CART-002 | Add multiple products and verify cart badge @smoke @regression'
 // ======================================================
 
 // Verify product information and quantities in the cart
-test('CART-003 | Verify product names, descriptions, prices and quantities @regression',
+test(
+  'CART-003 | Verify product names, descriptions, prices and quantities @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
     await inventoryPage.goto();
 
@@ -482,7 +246,8 @@ test('CART-003 | Verify product names, descriptions, prices and quantities @regr
 // ======================================================
 
 // Verify removing one product from a populated cart
-test('CART-004 | Remove a single product from the shopping cart @smoke @regression',
+test(
+  'CART-004 | Remove a single product from the shopping cart @smoke @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
     const productToRemove = bikeLight;
 
@@ -595,8 +360,13 @@ test('CART-004 | Remove a single product from the shopping cart @smoke @regressi
 // ======================================================
 
 // Verify removing all products and restoring an empty cart
-test('CART-005 | Remove all products and verify empty cart @regression',
+test(
+  'CART-005 | Remove all products and verify empty cart @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
+    // Allow additional time for repeated full-cart validations.
+    // Preserve all assertions during parallel cross-browser execution.
+    test.setTimeout(60_000);
+
     await inventoryPage.goto();
 
     await verifyInventoryPage(
@@ -711,7 +481,8 @@ test('CART-005 | Remove all products and verify empty cart @regression',
 // ======================================================
 
 // Verify Continue Shopping navigation and cart persistence
-test('CART-006 | Verify Continue Shopping navigation and cart persistence @regression',
+test(
+  'CART-006 | Verify Continue Shopping navigation and cart persistence @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
     const initialProducts = [
       backpack,

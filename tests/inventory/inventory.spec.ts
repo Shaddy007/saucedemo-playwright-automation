@@ -1,8 +1,7 @@
+import { formatCurrency, toCents } from '../../utils/priceCalculator';
+import { products } from '../../test-data/productData';
 import { test, expect } from '../../fixtures/testFixtures';
 import type { SortOption } from '../../pages/InventoryPage';
-import productData from '../../test-data/products.json';
-
-const { products } = productData;
 
 // Prepare expected alphabetical product orders
 const ascendingNames = products
@@ -15,7 +14,7 @@ const descendingNames = [...ascendingNames].reverse();
 const ascendingPrices = products
   .map((product) => product.price)
   .sort((a, b) => a - b)
-  .map((price) => `$${price.toFixed(2)}`);
+  .map((price) => formatCurrency(toCents(price)));
 
 const descendingPrices = [...ascendingPrices].reverse();
 
@@ -110,7 +109,7 @@ test('INV-002 | Verify product names and prices @regression',
 
       await expect(
         inventoryPage.getProductPrice(productCard)
-      ).toHaveText(`$${product.price.toFixed(2)}`);
+      ).toHaveText(formatCurrency(toCents(product.price)));
     }
   }
 );
@@ -246,7 +245,7 @@ for (const testCase of sortingTestCases) {
 
               await expect(
                 inventoryPage.getProductPrice(productCard)
-              ).toHaveText(`$${product.price.toFixed(2)}`);
+              ).toHaveText(formatCurrency(toCents(product.price)));
             }
           }
         );

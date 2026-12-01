@@ -1,9 +1,10 @@
+import { formatCurrency, toCents } from '../../utils/priceCalculator';
+import { products, getProductById, type Product } from '../../test-data/productData';
 import {
   test,
   expect,
 } from '../../fixtures/testFixtures';
 
-import productData from '../../test-data/products.json';
 import userData from '../../test-data/users.json';
 
 // Ensure defect tests start without authenticated storage
@@ -14,28 +15,11 @@ test.use({
   },
 });
 
-const { products } = productData;
 const { users, passwords } = userData;
-
-type Product = (typeof products)[number];
 
 // ======================================================
 // TEST DATA
 // ======================================================
-
-function getProductById(productId: number): Product {
-  const product = products.find(
-    (item) => item.id === productId
-  );
-
-  if (!product) {
-    throw new Error(
-      `Product with ID ${productId} was not found`
-    );
-  }
-
-  return product;
-}
 
 const boltTShirt = getProductById(1);
 
@@ -265,7 +249,7 @@ test('DEF-001 | Verify correct inventory product images for problem user @defect
       async () => {
         const knownDefectSignature =
           uniqueActualImages === 1 &&
-          mismatchedImages.length > 0;
+          mismatchedImages.length === products.length;
 
         const correctBehavior =
           mismatchedImages.length === 0;
@@ -332,7 +316,7 @@ test('DEF-002 | Verify Bolt T-Shirt can be added to cart by problem user @defect
             productCard
           )
         ).toHaveText(
-          `$${boltTShirt.price.toFixed(2)}`
+          formatCurrency(toCents(boltTShirt.price))
         );
 
         await expect(addButton).toBeVisible();

@@ -1,20 +1,10 @@
+import { formatCurrency, toCents } from '../../utils/priceCalculator';
+import { products, getProductById, type Product } from '../../test-data/productData';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../fixtures/testFixtures';
 import type { ProductDetailsPage } from '../../pages/ProductDetailsPage';
-import productData from '../../test-data/products.json';
 
-const { products } = productData;
-
-type Product = (typeof products)[number];
-
-// Retrieve the target product from centralized test data
-const targetProduct = products.find(
-  (product) => product.id === 4
-);
-
-if (!targetProduct) {
-  throw new Error('Target product with ID 4 was not found');
-}
+const targetProduct = getProductById(4);
 
 // Verify successful product details navigation
 async function verifyDetailsPage(
@@ -243,7 +233,7 @@ test('PD-003 | Verify product name, description, price and image @regression',
 
         await expect(
           productDetailsPage.productPrice
-        ).toHaveText(`$${product.price.toFixed(2)}`);
+        ).toHaveText(formatCurrency(toCents(product.price)));
 
         // Verify product image
         const productImage =

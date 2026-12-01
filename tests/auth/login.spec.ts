@@ -103,7 +103,7 @@ test('AUTH-007 | Verify protected page access without login @negative @regressio
 });
 
 // Error dismissal test
-test('AUTH-008 | Verify login error message dismissal @regression', async ({ page, loginPage }) => {
+test('AUTH-008 | Verify login error message dismissal @negative @regression', async ({ page, loginPage }) => {
   // Arrange
   await loginPage.goto();
   await loginPage.login(users.standard, passwords.invalid);

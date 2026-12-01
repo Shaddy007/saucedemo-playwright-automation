@@ -1,4 +1,7 @@
-import type { Page } from '@playwright/test';
+import { addProducts } from '../../workflows/cartWorkflow';
+import { verifyInventoryPage, verifyInventoryProductStates } from '../../assertions/inventoryAssertions';
+import { verifyCartBadge, verifyCartContents } from '../../assertions/cartAssertions';
+import { products, getProductById } from '../../test-data/productData';
 
 import {
   test,
@@ -6,33 +9,11 @@ import {
 } from '../../fixtures/testFixtures';
 
 import type { Menu } from '../../components/Menu';
-import type { InventoryPage } from '../../pages/InventoryPage';
-import type { ShoppingCart } from '../../components/ShoppingCart';
-import type { CartPage } from '../../pages/CartPage';
 
-import productData from '../../test-data/products.json';
-
-const { products } = productData;
-
-type Product = (typeof products)[number];
 
 // ======================================================
 // TEST DATA
 // ======================================================
-
-function getProductById(productId: number): Product {
-  const product = products.find(
-    (item) => item.id === productId
-  );
-
-  if (!product) {
-    throw new Error(
-      `Product with ID ${productId} was not found`
-    );
-  }
-
-  return product;
-}
 
 const selectedProducts = [
   getProductById(4),
@@ -47,52 +28,6 @@ const unauthorizedInventoryError =
 // ======================================================
 // REUSABLE ASSERTION HELPERS
 // ======================================================
-
-async function verifyInventoryPage(
-  page: Page,
-  inventoryPage: InventoryPage
-): Promise<void> {
-  await expect(page).toHaveURL('/inventory.html');
-
-  await expect(
-    inventoryPage.pageTitle
-  ).toBeVisible();
-
-  await expect(
-    inventoryPage.pageTitle
-  ).toHaveText('Products');
-
-  await expect(
-    inventoryPage.inventoryItems
-  ).toHaveCount(products.length);
-}
-
-async function verifyCartBadge(
-  shoppingCart: ShoppingCart,
-  expectedCount: number
-): Promise<void> {
-  await expect(
-    shoppingCart.cartLink
-  ).toBeVisible();
-
-  if (expectedCount === 0) {
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveCount(0);
-  } else {
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveCount(1);
-
-    await expect(
-      shoppingCart.cartBadge
-    ).toBeVisible();
-
-    await expect(
-      shoppingCart.cartBadge
-    ).toHaveText(String(expectedCount));
-  }
-}
 
 async function verifyMenuOptions(
   menu: Menu
@@ -145,141 +80,6 @@ async function verifyMenuClosed(
 
   await expect(menu.menuButton).toBeVisible();
   await expect(menu.menuButton).toBeEnabled();
-}
-
-async function addSelectedProducts(
-  inventoryPage: InventoryPage,
-  shoppingCart: ShoppingCart
-): Promise<void> {
-  await verifyCartBadge(shoppingCart, 0);
-
-  let expectedCount = 0;
-
-  for (const product of selectedProducts) {
-    await test.step(
-      `Add ${product.name} to the cart`,
-      async () => {
-        const productCard =
-          inventoryPage.getProductCard(
-            product.name
-          );
-
-        await expect(productCard).toHaveCount(1);
-        await expect(productCard).toBeVisible();
-
-        await expect(
-          inventoryPage.getAddToCartButton(
-            productCard
-          )
-        ).toBeVisible();
-
-        await inventoryPage.addProductToCart(
-          product.name
-        );
-
-        expectedCount++;
-
-        await expect(
-          inventoryPage.getRemoveButton(
-            productCard
-          )
-        ).toBeVisible();
-
-        await verifyCartBadge(
-          shoppingCart,
-          expectedCount
-        );
-      }
-    );
-  }
-}
-
-async function verifyCartContents(
-  cartPage: CartPage,
-  shoppingCart: ShoppingCart,
-  expectedProducts: readonly Product[]
-): Promise<void> {
-  await expect(
-    cartPage.cartItems
-  ).toHaveCount(expectedProducts.length);
-
-  await verifyCartBadge(
-    shoppingCart,
-    expectedProducts.length
-  );
-
-  for (const product of expectedProducts) {
-    const cartItem = cartPage.getCartItem(
-      product.name
-    );
-
-    await expect(cartItem).toHaveCount(1);
-    await expect(cartItem).toBeVisible();
-
-    await expect(
-      cartPage.getProductName(cartItem)
-    ).toHaveText(product.name);
-
-    await expect(
-      cartPage.getProductDescription(cartItem)
-    ).toHaveText(product.description);
-
-    await expect(
-      cartPage.getProductPrice(cartItem)
-    ).toHaveText(
-      `$${product.price.toFixed(2)}`
-    );
-
-    await expect(
-      cartPage.getProductQuantity(cartItem)
-    ).toHaveText('1');
-  }
-}
-
-async function verifyInventoryProductStates(
-  inventoryPage: InventoryPage,
-  expectedProducts: readonly Product[]
-): Promise<void> {
-  for (const product of products) {
-    await test.step(
-      `Verify inventory state: ${product.name}`,
-      async () => {
-        const productCard =
-          inventoryPage.getProductCard(
-            product.name
-          );
-
-        await expect(productCard).toHaveCount(1);
-        await expect(productCard).toBeVisible();
-
-        const addButton =
-          inventoryPage.getAddToCartButton(
-            productCard
-          );
-
-        const removeButton =
-          inventoryPage.getRemoveButton(
-            productCard
-          );
-
-        const isAdded = expectedProducts.some(
-          (item) => item.id === product.id
-        );
-
-        if (isAdded) {
-          await expect(removeButton).toBeVisible();
-          await expect(removeButton).toBeEnabled();
-          await expect(removeButton).toHaveText('Remove');
-          await expect(addButton).toHaveCount(0);
-        } else {
-          await expect(addButton).toBeVisible();
-          await expect(addButton).toBeEnabled();
-          await expect(addButton).toHaveText('Add to cart');
-          await expect(removeButton).toHaveCount(0);
-        }
-      }
-    );
-  }
 }
 
 // ======================================================
@@ -378,10 +178,7 @@ test('MENU-002 | Verify All Items navigation from shopping cart @regression',
     await test.step(
       'Prepare the shopping cart with two products',
       async () => {
-        await addSelectedProducts(
-          inventoryPage,
-          shoppingCart
-        );
+        await addProducts(inventoryPage, shoppingCart, selectedProducts);
 
         await shoppingCart.openCart();
 
@@ -494,10 +291,7 @@ test('MENU-004 | Verify Reset App State clears shopping cart contents @smoke @re
     await test.step(
       'Add two products before resetting the application',
       async () => {
-        await addSelectedProducts(
-          inventoryPage,
-          shoppingCart
-        );
+        await addProducts(inventoryPage, shoppingCart, selectedProducts);
       }
     );
 
@@ -647,7 +441,7 @@ test('MENU-004 | Verify Reset App State clears shopping cart contents @smoke @re
 // MENU-005
 // ======================================================
 
-test('MENU-005 | Verify protected inventory access is blocked after logout @smoke @regression',
+test('MENU-005 | Verify protected inventory access is blocked after logout @negative @smoke @regression',
   async ({
     page,
     menu,

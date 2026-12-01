@@ -46,8 +46,8 @@ export const test = base.extend<TestFixtures>({
     await use(inventoryPage);
   },
 
-  productDetailsPage: async ({ page }, use) => {
-    const productDetailsPage = new ProductDetailsPage(page);
+  productDetailsPage: async ({ page, shoppingCart }, use) => {
+    const productDetailsPage = new ProductDetailsPage(page, shoppingCart);
     await use(productDetailsPage);
   },
 

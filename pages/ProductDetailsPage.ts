@@ -13,10 +13,10 @@ export class ProductDetailsPage {
   readonly cartLink: Locator;
   readonly cartBadge: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, shoppingCart = new ShoppingCart(page)) {
     this.page = page;
 
-    this.shoppingCart = new ShoppingCart(page);
+    this.shoppingCart = shoppingCart;
 
     this.backToProductsButton = page.getByTestId(
       'back-to-products'
