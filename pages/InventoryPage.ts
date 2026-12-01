@@ -75,4 +75,28 @@ export class InventoryPage {
       .getByTestId(`item-${productId}-img-link`)
       .click();
   }
+
+  // Locate the add-to-cart button within a product card
+  getAddToCartButton(productCard: Locator): Locator {
+    return productCard.getByTestId(/^add-to-cart-/);
+  }
+
+  // Locate the remove button within a product card
+  getRemoveButton(productCard: Locator): Locator {
+    return productCard.getByTestId(/^remove-/);
+  }
+
+  // Add a specific product to the shopping cart
+  async addProductToCart(productName: string): Promise<void> {
+    const productCard = this.getProductCard(productName);
+
+    await this.getAddToCartButton(productCard).click();
+  }
+
+  // Remove a specific product from the shopping cart
+  async removeProductFromCart(productName: string): Promise<void> {
+    const productCard = this.getProductCard(productName);
+
+    await this.getRemoveButton(productCard).click();
+  }
 }
