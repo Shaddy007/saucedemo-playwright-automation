@@ -1,4 +1,5 @@
 import { test as base } from '@playwright/test';
+
 import { LoginPage } from '../pages/LoginPage';
 import { Menu } from '../components/Menu';
 import { InventoryPage } from '../pages/InventoryPage';
@@ -6,6 +7,8 @@ import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { ShoppingCart } from '../components/ShoppingCart';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutInformationPage } from '../pages/CheckoutInformationPage';
+import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 
 import {
   generateCustomerData,
@@ -21,6 +24,8 @@ type TestFixtures = {
   shoppingCart: ShoppingCart;
   cartPage: CartPage;
   checkoutInformationPage: CheckoutInformationPage;
+  checkoutOverviewPage: CheckoutOverviewPage;
+  checkoutCompletePage: CheckoutCompletePage;
   customerData: CustomerData;
 };
 
@@ -61,6 +66,20 @@ export const test = base.extend<TestFixtures>({
       new CheckoutInformationPage(page);
 
     await use(checkoutInformationPage);
+  },
+
+  checkoutOverviewPage: async ({ page }, use) => {
+    const checkoutOverviewPage =
+      new CheckoutOverviewPage(page);
+
+    await use(checkoutOverviewPage);
+  },
+
+  checkoutCompletePage: async ({ page }, use) => {
+    const checkoutCompletePage =
+      new CheckoutCompletePage(page);
+
+    await use(checkoutCompletePage);
   },
 
   customerData: async ({}, use, testInfo) => {
