@@ -726,3 +726,85 @@ composition and test-scoped dependencies.
 **Target Release:** v1.1.0
 
 **Next Milestone:** Allure Reporting Integration
+
+---
+
+## 26. Phase 9 - Reporting Architecture Extension
+
+Phase 9 extends the existing layered framework
+with centralized reporting metadata and execution
+verification utilities.
+
+### 26.1 Additional Source Files
+
+| File | Responsibility |
+|---|---|
+| reporting/allureMetadata.ts | Centralized reporting metadata |
+| scripts/clean-allure.cjs | Generated report cleanup |
+| scripts/verify-allure.cjs | Independent outcome verification |
+| allurerc.mjs | Allure configuration and history |
+| docs/reporting.md | Reporting documentation |
+
+### 26.2 Reporting Layer Responsibilities
+
+The reporting layer is responsible for:
+
+- Business feature classification.
+- Scenario identifiers.
+- Test severity mapping.
+- Browser project labels.
+- Known defect traceability.
+- Report generation configuration.
+
+The reporting layer does not replace Page Objects,
+assertions, workflows or business test scenarios.
+
+### 26.3 Updated Framework Metrics
+
+| Metric | Phase 8 | Phase 9 |
+|---|---:|---:|
+| Business scenarios | 45 | 45 |
+| Page Objects | 7 | 7 |
+| Custom fixtures | 10 | 11 |
+| Reusable components | 2 | 2 |
+| Shared assertion functions | 18 | 18 |
+| Workflow functions | 4 | 4 |
+| NPM scripts | 12 | 18 |
+| Browser engines | 3 | 3 |
+| Confirmed application defects | 2 | 2 |
+
+### 26.4 Configured Reporters
+
+- Line
+- HTML
+- JSON
+- Allure
+
+### 26.5 Reporting Principles
+
+- Preserve native Playwright debugging.
+- Centralize reporting metadata.
+- Retain business evidence.
+- Separate expected failures from normal passes.
+- Keep generated reports outside source control.
+- Preserve history across independent executions.
+
+### 26.6 Verification Status
+
+Reporting implementation and manual inspection
+were confirmed by the project owner.
+
+The Phase 8 verification results remain a historical
+baseline rather than newly measured Phase 9 results.
+
+Detailed reporting architecture:
+
+[Reporting Architecture](reporting.md)
+
+---
+
+**Current Milestone:** Phase 9
+
+**Target Release:** v1.2.0
+
+**Next Milestone:** GitHub Actions CI/CD Integration
