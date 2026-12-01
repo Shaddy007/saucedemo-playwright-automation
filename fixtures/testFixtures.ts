@@ -5,6 +5,12 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { ShoppingCart } from '../components/ShoppingCart';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutInformationPage } from '../pages/CheckoutInformationPage';
+
+import {
+  generateCustomerData,
+  type CustomerData,
+} from '../test-data/customerFactory';
 
 // Define custom fixture types
 type TestFixtures = {
@@ -14,6 +20,8 @@ type TestFixtures = {
   productDetailsPage: ProductDetailsPage;
   shoppingCart: ShoppingCart;
   cartPage: CartPage;
+  checkoutInformationPage: CheckoutInformationPage;
+  customerData: CustomerData;
 };
 
 // Extend Playwright's built-in test fixtures
@@ -46,6 +54,25 @@ export const test = base.extend<TestFixtures>({
   cartPage: async ({ page }, use) => {
     const cartPage = new CartPage(page);
     await use(cartPage);
+  },
+
+  checkoutInformationPage: async ({ page }, use) => {
+    const checkoutInformationPage =
+      new CheckoutInformationPage(page);
+
+    await use(checkoutInformationPage);
+  },
+
+  customerData: async ({}, use, testInfo) => {
+    const customer = generateCustomerData();
+
+    // Attach generated synthetic data for debugging
+    await testInfo.attach('Generated Customer Data', {
+      body: JSON.stringify(customer, null, 2),
+      contentType: 'application/json',
+    });
+
+    await use(customer);
   },
 });
 
