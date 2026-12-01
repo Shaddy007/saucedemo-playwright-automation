@@ -16,17 +16,31 @@
 | Execution Strategy | Cross-browser and parallel execution |
 | Reporting | Playwright HTML Reporter |
 | Dependency Security | npm audit |
-| Current Phase | Phase 6 - Checkout Overview and Order Completion |
+| Current Phase | Phase 7 - Menu, Navigation and Defect Detection |
+| Functional Automation Status | Completed |
+| Overall Framework Status | In Progress |
 
 ### 1.1 Objective
 
 Build a scalable, maintainable, and portfolio-ready end-to-end
 test automation framework covering critical e-commerce workflows.
 
-The framework focuses on functional validation, regression testing,
-cross-browser compatibility, reusable architecture, data-driven
-testing, dynamic test data generation, financial calculation
-validation, dependency security, and defect detection.
+The framework focuses on:
+
+- Functional testing.
+- Positive and negative testing.
+- Regression testing.
+- Smoke testing.
+- Cross-browser compatibility.
+- Reusable automation architecture.
+- JSON data-driven testing.
+- Dynamic synthetic test data generation.
+- Financial calculation validation.
+- End-to-end purchase workflow validation.
+- Application defect detection.
+- Professional defect documentation.
+- Requirement traceability.
+- Dependency security awareness.
 
 ### 1.2 Application Scope
 
@@ -53,28 +67,49 @@ validation, dependency security, and defect detection.
 | Shopping Cart | 6 | 6 | 0 | 100% | Completed |
 | Checkout Information | 6 | 6 | 0 | 100% | Completed |
 | Checkout Overview and Completion | 6 | 6 | 0 | 100% | Completed |
-| Menu, Navigation and Defect Detection | 7 | 0 | 7 | 0% | Planned |
-| **Total** | **45** | **38** | **7** | **84.44%** | **In Progress** |
+| Menu, Navigation and Defect Detection | 7 | 7 | 0 | 100% | Completed |
+| **Total** | **45** | **45** | **0** | **100%** | **Completed** |
 
 ### 2.1 Coverage Calculation
 
 - Total planned business scenarios: 45.
-- Total automated business scenarios: 38.
-- Remaining business scenarios: 7.
-- Completed functional modules: 6 out of 7.
-- Overall planned scenario automation coverage: 84.44%.
+- Total automated business scenarios: 45.
+- Standard functional scenarios: 43.
+- Dedicated defect detection scenarios: 2.
+- Remaining planned business scenarios: 0.
+- Completed functional modules: 7 out of 7.
 
 Formula:
 
 `Automation Coverage = (Automated Scenarios / Planned Scenarios) x 100`
 
-`Automation Coverage = (38 / 45) x 100 = 84.44%`
+`Automation Coverage = (45 / 45) x 100 = 100%`
 
-Coverage represents automated scenarios against the planned
-project scope.
+This metric represents automation coverage against the
+defined project scope.
 
-It does not represent source code coverage or complete
-application functionality coverage.
+It does not represent complete application functionality
+coverage, source code coverage, or a defect-free application.
+
+### 2.2 Final Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Automated Business Scenarios | 45 |
+| Browser Engines | 3 |
+| Standard Functional Executions | 129 |
+| Authentication Setup Executions | 1 |
+| Normal Passed Executions Including Setup | 130 |
+| Expected Defect Failure Executions | 6 |
+| Total Executions | 136 |
+| Successful Playwright Outcomes | 136 |
+| Unexpected Failures | 0 |
+| Confirmed Unique Application Defects | 2 |
+| Parallel Workers | 6 |
+| Execution Duration | 2.6 minutes |
+
+The successful Playwright outcome count includes
+expected failures associated with known defects.
 
 ---
 
@@ -83,30 +118,61 @@ application functionality coverage.
 ### 3.1 Objective
 
 Validate successful authentication, invalid login attempts,
-mandatory field validation, logout functionality, unauthorized
-access prevention, and error dismissal.
+mandatory field validation, logout, unauthorized access
+prevention, and authentication error dismissal.
 
 ### 3.2 Preconditions
 
 - SauceDemo is accessible.
-- Demonstration credentials are available.
-- Authentication tests execute in fresh browser contexts.
-- Authentication tests do not depend on authenticated storage state.
+- Valid demonstration credentials are available.
+- Authentication tests use fresh browser contexts.
+- Authentication tests do not depend on saved authenticated state.
 
 ### 3.3 Test Scenario Coverage
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
 | AUTH-001 | Login with valid credentials | User is redirected to inventory | Passed |
-| AUTH-002 | Login with a locked-out user | Appropriate locked-out error appears | Passed |
-| AUTH-003 | Login with an incorrect password | Authentication error appears | Passed |
-| AUTH-004 | Login with an empty username | Username validation error appears | Passed |
-| AUTH-005 | Login with an empty password | Password validation error appears | Passed |
-| AUTH-006 | Verify logout functionality | User returns to the login page | Passed |
-| AUTH-007 | Access protected inventory without authentication | Unauthorized access is prevented | Passed |
-| AUTH-008 | Verify error message dismissal | Authentication error is dismissed | Passed |
+| AUTH-002 | Login with a locked-out user | Locked-out error appears | Passed |
+| AUTH-003 | Login with incorrect password | Authentication error appears | Passed |
+| AUTH-004 | Login with empty username | Username validation error appears | Passed |
+| AUTH-005 | Login with empty password | Password validation error appears | Passed |
+| AUTH-006 | Verify successful logout | User returns to login page | Passed |
+| AUTH-007 | Verify protected page access without login | Unauthorized access is prevented | Passed |
+| AUTH-008 | Verify login error message dismissal | Authentication error is dismissed | Passed |
 
-### 3.4 Cross-Browser Execution Results
+### 3.4 Authentication Test Data
+
+Source:
+
+`test-data/users.json`
+
+| User | Purpose |
+|---|---|
+| standard_user | Standard positive functional testing |
+| locked_out_user | Locked-out authentication testing |
+| problem_user | Dedicated defect detection |
+
+Valid demonstration password:
+
+`secret_sauce`
+
+The credentials are public demonstration credentials
+provided for SauceDemo testing.
+
+### 3.5 Authentication Locators
+
+| Element | Locator |
+|---|---|
+| Username input | user-name |
+| Password input | password |
+| Login button | login-button |
+| Error message | error |
+| Error close button | error-button |
+| Open menu button | Role: button, name: Open Menu |
+| Logout link | logout-sidebar-link |
+
+### 3.6 Cross-Browser Execution Results
 
 | Test ID | Chromium | Firefox | WebKit |
 |---|---|---|---|
@@ -119,31 +185,19 @@ access prevention, and error dismissal.
 | AUTH-007 | Passed | Passed | Passed |
 | AUTH-008 | Passed | Passed | Passed |
 
-### 3.5 Execution Summary
+### 3.7 Execution Summary
 
 | Metric | Result |
 |---|---:|
 | Planned Scenarios | 8 |
 | Automated Scenarios | 8 |
 | Browser Engines | 3 |
-| Reported Business Executions | 24 |
-| Reported Passed Executions | 24 |
-| Reported Failed Executions | 0 |
+| Business Executions | 24 |
+| Passed Executions | 24 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
 
-### 3.6 Framework Implementation
-
-- LoginPage Page Object.
-- Reusable Menu component.
-- Centralized authentication test data.
-- Custom Playwright fixtures.
-- Positive and negative authentication testing.
-- Web-first assertions.
-- Independent browser contexts.
-- Cross-browser execution.
-- Authentication storage state setup.
-
-### 3.7 Requirement Traceability Matrix
+### 3.8 Requirement Traceability Matrix
 
 | Requirement ID | Requirement | Test ID | Status |
 |---|---|---|---|
@@ -154,19 +208,34 @@ access prevention, and error dismissal.
 | REQ-AUTH-005 | Validate mandatory password | AUTH-005 | Covered |
 | REQ-AUTH-006 | Allow authenticated users to log out | AUTH-006 | Covered |
 | REQ-AUTH-007 | Prevent unauthorized inventory access | AUTH-007 | Covered |
-| REQ-AUTH-008 | Allow dismissal of authentication errors | AUTH-008 | Covered |
+| REQ-AUTH-008 | Allow authentication error dismissal | AUTH-008 | Covered |
 
-### 3.8 Scope Limitations
+### 3.9 Framework Implementation
 
-- User registration.
-- Password reset.
-- Account recovery.
-- Multi-factor authentication.
-- Session expiration.
-- Concurrent session management.
-- Authentication API testing.
-- Security penetration testing.
-- Protected-page access after logout as a separate scenario.
+- LoginPage Page Object.
+- Reusable Menu component.
+- Centralized authentication test data.
+- Custom Playwright fixtures.
+- Positive and negative authentication testing.
+- Data-driven negative login scenarios.
+- Web-first assertions.
+- Independent browser contexts.
+- Authentication storage state setup.
+- Cross-browser execution.
+
+### 3.10 Scope Limitations
+
+- User registration is outside the application scope.
+- Password reset is not covered.
+- Account recovery is not covered.
+- Multi-factor authentication is not covered.
+- Session expiration is not independently tested.
+- Concurrent session management is not covered.
+- Authentication API testing is outside the current scope.
+- Security penetration testing is outside the current scope.
+
+Protected inventory access after successful logout
+is additionally covered by MENU-005.
 
 ---
 
@@ -174,27 +243,28 @@ access prevention, and error dismissal.
 
 ### 4.1 Objective
 
-Validate product availability, catalog accuracy, product image
-integrity, alphabetical sorting, and numerical price sorting.
+Validate product availability, catalog accuracy, product
+image integrity, alphabetical sorting, and numerical
+price sorting.
 
 ### 4.2 Preconditions
 
 - The user is authenticated as standard_user.
 - A valid authentication storage state is available.
 - The inventory page is accessible.
-- Expected product information is available in products.json.
+- Expected product data is available in products.json.
 
 ### 4.3 Test Scenario Coverage
 
 | Test ID | Test Scenario | Priority | Expected Result | Status |
 |---|---|---|---|---|
-| INV-001 | Verify inventory product count | High | All six products are displayed | Passed |
-| INV-002 | Verify product names and prices | High | Product information matches expected data | Passed |
-| INV-003 | Verify product images | Medium | Correct images are visible and loaded | Passed |
-| INV-004 | Verify name sorting A-Z | High | Products are sorted alphabetically in ascending order | Passed |
-| INV-005 | Verify name sorting Z-A | High | Products are sorted alphabetically in descending order | Passed |
-| INV-006 | Verify price sorting Low to High | High | Prices are sorted numerically in ascending order | Passed |
-| INV-007 | Verify price sorting High to Low | High | Prices are sorted numerically in descending order | Passed |
+| INV-001 | Verify product inventory count | High | All six products are displayed | Passed |
+| INV-002 | Verify product names and prices | High | Names and prices match expected data | Passed |
+| INV-003 | Verify product images are displayed correctly | Medium | Correct images are visible and loaded | Passed |
+| INV-004 | Verify product sorting by name (A-Z) | High | Products are sorted alphabetically in ascending order | Passed |
+| INV-005 | Verify product sorting by name (Z-A) | High | Products are sorted alphabetically in descending order | Passed |
+| INV-006 | Verify product sorting by price (Low to High) | High | Prices are sorted numerically in ascending order | Passed |
+| INV-007 | Verify product sorting by price (High to Low) | High | Prices are sorted numerically in descending order | Passed |
 
 ### 4.4 Verified Product Catalog
 
@@ -207,11 +277,12 @@ integrity, alphabetical sorting, and numerical price sorting.
 | 2 | Sauce Labs Onesie | $7.99 |
 | 3 | Test.allTheThings() T-Shirt (Red) | $15.99 |
 
-Source of expected product data:
+Source of expected data:
 
 `test-data/products.json`
 
-The expected catalog is maintained as a static baseline.
+The expected product catalog is maintained as an
+independent static baseline.
 
 ### 4.5 Inventory Locators
 
@@ -222,7 +293,7 @@ The expected catalog is maintained as a static baseline.
 | Product name | inventory-item-name |
 | Product price | inventory-item-price |
 | Sorting dropdown | product-sort-container |
-| Product image | img scoped to the product card |
+| Product image | img scoped to product card |
 | Product title link | item-{id}-title-link |
 | Product image link | item-{id}-img-link |
 | Add to cart button | /^add-to-cart-/ scoped to product card |
@@ -232,7 +303,7 @@ Inventory URL:
 
 `/inventory.html`
 
-Expected page title:
+Expected title:
 
 `Products`
 
@@ -247,7 +318,7 @@ Expected page title:
 
 ### 4.7 Image Validation Strategy
 
-- Verify exactly one expected product card.
+- Verify the expected product card exists exactly once.
 - Verify exactly one product image.
 - Verify image visibility.
 - Verify image source against expected data.
@@ -275,9 +346,9 @@ Expected page title:
 | Planned Scenarios | 7 |
 | Automated Scenarios | 7 |
 | Browser Engines | 3 |
-| Reported Business Executions | 21 |
-| Reported Passed Executions | 21 |
-| Reported Failed Executions | 0 |
+| Business Executions | 21 |
+| Passed Executions | 21 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
 
 ### 4.10 Requirement Traceability Matrix
@@ -286,7 +357,7 @@ Expected page title:
 |---|---|---|---|
 | REQ-INV-001 | Display the complete product catalog | INV-001 | Covered |
 | REQ-INV-002 | Display accurate product names and prices | INV-002 | Covered |
-| REQ-INV-003 | Display correct and successfully loaded images | INV-003 | Covered |
+| REQ-INV-003 | Display correct and successfully loaded product images | INV-003 | Covered |
 | REQ-INV-004 | Support ascending alphabetical sorting | INV-004 | Covered |
 | REQ-INV-005 | Support descending alphabetical sorting | INV-005 | Covered |
 | REQ-INV-006 | Support ascending numerical price sorting | INV-006 | Covered |
@@ -296,27 +367,40 @@ Expected page title:
 
 - Centralized product data in JSON.
 - Reusable InventoryPage Page Object.
-- Exact product identification using scoped locators.
+- Scoped exact-name product identification.
 - TypeScript union type for sorting options.
 - Typed sorting scenario configuration.
 - Data-driven sorting test registration.
 - Independent expected sorting sequences.
 - Opposite initial sorting state validation.
-- Product integrity validation after price sorting.
-- Reusable reporting steps using test.step().
+- Product integrity validation after sorting.
+- Structured reporting using test.step().
 - Preservation of all seven original scenarios.
 
-### 4.12 Scope Limitations
+### 4.12 Related Application Defect
 
-- Inventory management and stock updates.
+BUG-001 was detected when the same image accuracy
+requirement was validated using problem_user.
+
+INV-003 passes for standard_user.
+
+DEF-001 reproduces the incorrect image defect for
+problem_user.
+
+This demonstrates that the application behavior
+differs between user accounts.
+
+### 4.13 Scope Limitations
+
+- Inventory administration and stock updates.
 - Product creation, modification, and deletion.
 - Product search and filtering.
 - Pagination.
 - Independent equal-price tie ordering validation.
 - Pixel-level visual image comparison.
 
-Image source expectations may require maintenance after
-application asset changes.
+Static image source expectations may require updates
+after application asset changes.
 
 ---
 
@@ -325,17 +409,16 @@ application asset changes.
 ### 5.1 Objective
 
 Validate product details navigation, product information
-accuracy, back navigation, and cart functionality directly
-from individual product details pages.
+accuracy, back navigation, and shopping cart actions
+directly from individual product details pages.
 
 ### 5.2 Preconditions
 
 - The user is authenticated as standard_user.
 - A valid authentication storage state is available.
-- The inventory page is accessible.
 - All six expected products are available.
 - Expected product information is available in products.json.
-- The shopping cart is initially empty for cart testing.
+- The cart is initially empty for cart functionality testing.
 
 ### 5.3 Test Scenario Coverage
 
@@ -344,8 +427,8 @@ from individual product details pages.
 | PD-001 | Open product details by clicking product name | High | Smoke, Regression | Correct details page opens | Passed |
 | PD-002 | Open product details by clicking product image | High | Regression | Correct details page opens | Passed |
 | PD-003 | Verify product name, description, price and image | High | Regression | Product information matches expected data | Passed |
-| PD-004 | Verify navigation back to inventory | High | Regression | Complete inventory page is restored | Passed |
-| PD-005 | Verify add and remove product from product details | High | Smoke, Regression | Cart badge and buttons update correctly | Passed |
+| PD-004 | Verify navigation back to inventory | High | Regression | Complete inventory is restored | Passed |
+| PD-005 | Verify add and remove product from product details | High | Smoke, Regression | Cart badge and button states update correctly | Passed |
 
 ### 5.4 Product-Level Coverage
 
@@ -358,7 +441,7 @@ from individual product details pages.
 | Sauce Labs Onesie | N/A | N/A | Passed | Passed | Passed |
 | Test.allTheThings() T-Shirt (Red) | N/A | N/A | Passed | Passed | Passed |
 
-PD-001 and PD-002 use Sauce Labs Backpack as the
+PD-001 and PD-002 use Sauce Labs Backpack as a
 representative navigation product.
 
 PD-003, PD-004, and PD-005 validate all six products.
@@ -401,11 +484,11 @@ scenario's selected dataset.
 | Sauce Labs Onesie | item-sauce-labs-onesie-img |
 | Test.allTheThings() T-Shirt (Red) | item-test.allthethings()-t-shirt-(red)-img |
 
-### 5.8 Product Test Data Structure
+### 5.8 Product Data Structure
 
-| Property | Type | Purpose |
+| Property | Type | Responsibility |
 |---|---|---|
-| id | number | Product identifier |
+| id | number | Stable product identifier |
 | name | string | Expected product name |
 | description | string | Expected product description |
 | price | number | Expected numerical price |
@@ -417,13 +500,15 @@ scenario's selected dataset.
 PD-003 validates:
 
 - Correct product details URL.
-- Visible Back to products button.
-- Unique, visible, and correct product name.
-- Unique, visible, and correct product description.
-- Unique, visible, and correct product price.
+- Back to products button visibility.
+- Unique and visible product name.
+- Correct product name.
+- Unique and visible product description.
+- Correct product description.
+- Unique and visible product price.
+- Correct product price.
 - Unique and visible expected image.
-- Correct image source.
-- Correct alternative text.
+- Correct image source and alternative text.
 - Successful image loading.
 - Positive natural image dimensions.
 
@@ -434,8 +519,8 @@ PD-004 validates:
 - Correct product details page and identity.
 - Back to products button availability.
 - Navigation back to inventory.
-- Correct inventory URL and Products title.
-- All six expected products.
+- Correct inventory URL and title.
+- All six expected inventory products.
 - Unique product cards.
 - Absence of the product details back button.
 
@@ -449,11 +534,8 @@ PD-004 validates:
 | Cart badge text | N/A | 1 | N/A |
 | Product details URL | Correct | Unchanged | Unchanged |
 
-PD-005 validates the complete cart state transition
+PD-005 validates the complete state transition
 for all six products.
-
-The expected button texts and shopping cart link
-availability are also validated.
 
 ### 5.12 Cross-Browser Execution Results
 
@@ -472,65 +554,59 @@ availability are also validated.
 | Planned Scenarios | 5 |
 | Automated Scenarios | 5 |
 | Browser Engines | 3 |
-| Reported Business Executions | 15 |
-| Reported Passed Executions | 15 |
-| Reported Failed Executions | 0 |
+| Business Executions | 15 |
+| Passed Executions | 15 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
 
-Product-level iterations are reported as individual
-test steps rather than separate business scenarios.
+Product-level iterations are reported as test steps
+rather than separately registered business scenarios.
 
 ### 5.14 Requirement Traceability Matrix
 
 | Requirement ID | Requirement | Test ID | Status |
 |---|---|---|---|
-| REQ-PD-001 | Open product details through product name | PD-001 | Covered |
-| REQ-PD-002 | Open product details through product image | PD-002 | Covered |
+| REQ-PD-001 | Open details through product name | PD-001 | Covered |
+| REQ-PD-002 | Open details through product image | PD-002 | Covered |
 | REQ-PD-003 | Display accurate product details and images | PD-003 | Covered |
 | REQ-PD-004 | Navigate back to complete inventory | PD-004 | Covered |
 | REQ-PD-005 | Add and remove products directly from details | PD-005 | Covered |
 
-### 5.15 Framework Implementation
-
-- Reusable ProductDetailsPage Page Object.
-- Extended InventoryPage navigation methods.
-- ProductDetailsPage custom fixture.
-- Extended JSON product dataset.
-- Product ID-based navigation.
-- Dynamic image locator selection.
-- Data-driven product validation.
-- Image loading validation using expect.poll().
-- Web-first assertions.
-- Nested test.step() reporting.
-- Cross-browser regression testing.
-
-### 5.16 Refactoring and Optimization
+### 5.15 Reusable Helpers
 
 | Helper Function | Responsibility |
 |---|---|
 | verifyDetailsPage() | Validate details URL and page readiness |
 | verifyProductIdentity() | Validate product identity and uniqueness |
 | verifyEmptyCart() | Validate empty cart and initial button state |
-| verifySingleItemCart() | Validate populated cart and Remove button state |
+| verifySingleItemCart() | Validate populated cart and Remove button |
 
-Additional improvements:
+### 5.16 Framework Implementation and Optimization
 
-- Centralized representative product selection.
-- Derived Product type from JSON data.
-- Added fail-fast missing-product validation.
-- Preserved all five business scenarios.
-- Integrated the ShoppingCart component during Phase 4.
-- Preserved cartLink and cartBadge for backward compatibility.
+- Reusable ProductDetailsPage Page Object.
+- Extended InventoryPage navigation methods.
+- ProductDetailsPage custom fixture.
+- Extended centralized JSON dataset.
+- Product ID-based navigation.
+- Dynamic image locator selection.
+- Data-driven product validation.
+- Image loading validation using expect.poll().
+- Web-first assertions.
+- Nested test.step() reporting.
+- JSON-derived Product type.
+- Fail-fast missing-product validation.
+- Reusable ShoppingCart component integration.
+- Backward-compatible cartLink and cartBadge properties.
+- Preservation of all five business scenarios.
 
 ### 5.17 Scope Limitations
 
 - Name and image navigation use one representative product.
 - Invalid product identifiers are not independently tested.
 - Direct product URL access is not independently tested.
-- Sorting state persistence after back navigation is not tested.
+- Sorting persistence after back navigation is not covered.
 - Pixel-level image comparison is not covered.
 - Cart persistence across independent sessions is not covered.
-- Special-user defect detection remains planned.
 
 ---
 
@@ -538,17 +614,17 @@ Additional improvements:
 
 ### 6.1 Objective
 
-Validate single and multiple product additions, cart badge
-accuracy, product information, quantities, individual and
-complete product removal, Continue Shopping navigation,
-and cart persistence.
+Validate single and multiple product additions, cart
+badge accuracy, product information, quantities,
+individual and complete removal, Continue Shopping
+navigation, and shopping cart persistence.
 
 ### 6.2 Preconditions
 
 - The user is authenticated as standard_user.
 - A valid authentication storage state is available.
 - Each test starts with an independent browser context.
-- The cart is initially empty.
+- The shopping cart is initially empty.
 - All six expected products are available.
 - Expected product information is available in products.json.
 
@@ -616,12 +692,12 @@ Validation coverage:
 - Verify inventory readiness and empty cart.
 - Verify target product uniqueness and visibility.
 - Verify initial Add to cart button.
-- Add the product.
+- Add the target product.
 - Verify Remove replaces Add to cart.
 - Verify cart badge displays 1.
 - Navigate to the shopping cart.
-- Verify exactly one expected cart item.
-- Verify product name, description, price, and quantity.
+- Verify exactly one expected product.
+- Validate name, description, price, and quantity.
 - Verify Remove, Continue Shopping, and Checkout controls.
 
 Expected transition:
@@ -629,8 +705,6 @@ Expected transition:
 `Empty Cart -> One Product Added -> Cart Validation`
 
 ### 6.8 CART-002 - Multiple Product Addition
-
-Validation coverage:
 
 - Verify initial empty cart.
 - Add all six products individually.
@@ -647,19 +721,17 @@ Expected badge progression:
 
 ### 6.9 CART-003 - Product Information Validation
 
-Validation coverage:
-
 - Add the complete six-product catalog.
 - Verify product identity and uniqueness.
 - Verify product visibility.
-- Verify exact product names and descriptions.
+- Verify exact names and descriptions.
 - Verify formatted product prices.
-- Verify each product quantity equals 1.
+- Verify quantity equals 1 for every product.
 - Verify Remove button availability.
-- Calculate total displayed quantity.
+- Calculate the total displayed quantity.
 - Verify total quantity equals 6.
 - Verify cart badge matches total quantity.
-- Verify Checkout is available.
+- Verify Checkout availability.
 
 ### 6.10 CART-004 - Single Product Removal
 
@@ -693,17 +765,15 @@ Validation coverage:
 
 ### 6.11 CART-005 - Complete Cart Removal
 
-Validation coverage:
-
 - Add all six products.
 - Verify initial cart contents.
 - Remove products individually.
 - Verify each removed product is absent.
 - Verify remaining product information after every removal.
-- Verify incremental cart badge reductions.
-- Verify cart URL remains unchanged.
-- Verify final zero cart items.
-- Verify cart badge disappears.
+- Verify incremental badge reductions.
+- Verify shopping cart URL remains unchanged.
+- Verify zero cart items.
+- Verify the cart badge disappears.
 - Return to inventory.
 - Verify all Add to cart buttons are restored.
 - Verify all Remove buttons are absent.
@@ -736,10 +806,10 @@ Validation coverage:
 - Verify badge increases to 3.
 - Reopen the shopping cart.
 - Verify all three products and their information.
-- Reload the cart page.
+- Reload the shopping cart page.
 - Verify cart persistence after reload.
 - Return to inventory.
-- Verify correct Add and Remove button states for all products.
+- Verify correct button states for all products.
 
 Persistence is verified within the same browser context,
 not across independent browser sessions.
@@ -762,9 +832,9 @@ not across independent browser sessions.
 | Planned Scenarios | 6 |
 | Automated Scenarios | 6 |
 | Browser Engines | 3 |
-| Reported Business Executions | 18 |
-| Reported Passed Executions | 18 |
-| Reported Failed Executions | 0 |
+| Business Executions | 18 |
+| Passed Executions | 18 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
 
 ### 6.15 Requirement Traceability Matrix
@@ -773,7 +843,7 @@ not across independent browser sessions.
 |---|---|---|---|
 | REQ-CART-001 | Add an individual product | CART-001 | Covered |
 | REQ-CART-002 | Support multiple additions and accurate badge updates | CART-002 | Covered |
-| REQ-CART-003 | Display accurate cart information and quantities | CART-003 | Covered |
+| REQ-CART-003 | Display accurate product information and quantities | CART-003 | Covered |
 | REQ-CART-004 | Remove an individual product | CART-004 | Covered |
 | REQ-CART-005 | Remove all products and restore empty state | CART-005 | Covered |
 | REQ-CART-006 | Preserve cart contents during navigation and reload | CART-006 | Covered |
@@ -792,33 +862,44 @@ not across independent browser sessions.
 
 ### 6.17 Reusable Helpers
 
-| Helper | Responsibility |
+| Helper Function | Responsibility |
 |---|---|
-| getProductById() | Retrieve expected product information |
-| verifyCartBadge() | Verify empty or populated badge state |
+| getProductById() | Retrieve expected product data |
+| verifyCartBadge() | Validate empty or populated badge |
 | verifyInventoryPage() | Validate inventory readiness |
 | verifyInventoryProductState() | Validate product button states |
 | verifyCartPage() | Validate cart URL, title, and controls |
-| verifyCartItem() | Validate individual product information |
-| verifyCartContents() | Validate complete cart contents |
+| verifyCartItem() | Validate individual cart products |
+| verifyCartContents() | Validate complete expected cart |
 | addProducts() | Add products and verify badge progression |
 
 ### 6.18 Refactoring and Optimization
 
-- Reusable ShoppingCart component.
-- Centralized cart navigation and badge locators.
-- Backward-compatible ProductDetailsPage properties.
-- Product-specific scoped regular expression locators.
-- Exact product name matching.
-- Reusable assertion and action helpers.
-- JSON-derived Product type.
-- Readonly product array parameters.
-- Non-mutating expected cart state management.
-- Nested test steps.
-- Independent browser contexts.
-- Preservation of all previous 20 business scenarios.
+- Introduced reusable ShoppingCart component.
+- Centralized shared cart locators.
+- Preserved existing ProductDetailsPage interfaces.
+- Used scoped regular expression button locators.
+- Used exact product name matching.
+- Extracted reusable assertion helpers.
+- Derived Product type from JSON data.
+- Used readonly product array parameters.
+- Used non-mutating expected state management.
+- Used nested test steps.
+- Avoided arbitrary hardcoded waits.
+- Preserved all previous 20 business scenarios.
 
-### 6.19 Scope Limitations
+### 6.19 Related Application Defect
+
+BUG-002 was detected during product addition using
+problem_user.
+
+CART-001 and CART-002 validate successful product
+addition using standard_user.
+
+DEF-002 detects the inability to add Sauce Labs
+Bolt T-Shirt using problem_user.
+
+### 6.20 Scope Limitations
 
 - Quantity editing is not independently tested.
 - Duplicate product addition is not a separate scenario.
@@ -826,7 +907,7 @@ not across independent browser sessions.
 - Cross-session cart persistence is not covered.
 - Empty-cart checkout behavior is not independently tested.
 - Product discounts are not covered.
-- Special-user cart defects remain planned.
+- Special-user cart defect coverage is limited to DEF-002.
 
 ---
 
@@ -834,18 +915,18 @@ not across independent browser sessions.
 
 ### 7.1 Objective
 
-Validate checkout information submission, mandatory fields,
-error dismissal, error recovery, checkout cancellation,
+Validate checkout information submission, mandatory
+fields, error dismissal, error recovery, cancellation,
 cart preservation, and successful overview navigation.
 
-Introduce dynamic synthetic customer data using Faker.js.
+Introduce synthetic customer data using Faker.js.
 
 ### 7.2 Preconditions
 
 - The user is authenticated as standard_user.
 - A valid authentication storage state is available.
-- Each test starts with an independent browser context.
-- The initial shopping cart is empty.
+- Every test starts with an independent browser context.
+- The cart is initially empty.
 - Faker.js 10.6.0 is installed.
 - Two selected products are added before checkout.
 - The checkout information form is initially empty.
@@ -921,10 +1002,11 @@ Dependency:
 | lastName | string | faker.person.lastName() |
 | postalCode | string | faker.location.zipCode('#####') |
 
-Postal codes are strings to preserve possible leading zeroes.
+Postal codes are represented as strings to preserve
+possible leading zeroes.
 
-Generated values are synthetic and do not require
-real customer information.
+Generated information is synthetic and does not
+require real customer information.
 
 ### 7.9 Customer Factory and Fixture
 
@@ -950,10 +1032,9 @@ Example:
 ```typescript
 const customer = generateCustomerData();
 
-const customerWithoutFirstName =
-  generateCustomerData({
-    firstName: '',
-  });
+const invalidCustomer = generateCustomerData({
+  firstName: '',
+});
 ```
 
 Fixture:
@@ -962,30 +1043,31 @@ Fixture:
 
 Responsibilities:
 
-- Generate synthetic customer information per fixture instance.
+- Generate synthetic customer information.
 - Provide strongly typed customer data.
 - Attach generated values to the test report.
-- Support valid and invalid checkout scenarios.
+- Support independent valid and invalid checkout tests.
 
-Random generation does not guarantee unique values.
+Random generation does not guarantee uniqueness.
+
 Fixed-seed replay is not currently configured.
 
 ### 7.10 Common Preconditions
 
 Each checkout information test independently:
 
-1. Opens the inventory page.
+1. Opens inventory.
 2. Verifies the complete product catalog.
 3. Verifies the initial empty cart.
 4. Adds Backpack and Bike Light.
-5. Verifies incremental cart badge updates.
+5. Verifies incremental badge updates.
 6. Opens the shopping cart.
-7. Verifies exact selected products and quantities.
+7. Verifies exact cart products and quantities.
 8. Verifies Checkout availability.
 9. Navigates to Checkout Information.
 10. Verifies input field readiness.
 11. Verifies the initial empty form.
-12. Verifies the error message is hidden or absent.
+12. Verifies the error is hidden or absent.
 13. Verifies the preserved cart badge.
 
 The common workflow is implemented using test.beforeEach().
@@ -1002,88 +1084,76 @@ The common workflow is implemented using test.beforeEach().
 
 ### 7.12 CI-001 - Valid Checkout Information
 
-Validation coverage:
-
-- Verify generated first and last names are non-empty.
+- Verify generated names are non-empty.
 - Verify generated postal code contains five digits.
-- Fill all three fields.
-- Verify actual input values.
+- Fill all checkout information fields.
+- Verify actual entered values.
 - Verify no validation error is displayed.
 - Click Continue.
 - Verify Checkout Overview URL and title.
 - Verify cart badge remains 2.
-- Verify absence of a validation error on the destination page.
+- Verify absence of validation errors.
 
 ### 7.13 CI-002 - Empty Form and Error Dismissal
 
-Validation coverage:
-
 - Submit all fields empty.
-- Verify exact first-name-required error.
+- Verify the first-name-required error.
 - Verify checkout progression is blocked.
 - Verify empty field values remain unchanged.
 - Verify cart badge remains 2.
-- Verify error close button is available.
-- Dismiss the error.
-- Verify the error and close button become hidden or absent.
-- Fill valid generated customer information.
+- Verify error close button availability.
+- Dismiss the validation error.
+- Verify the error and close button are hidden or absent.
+- Fill valid generated information.
 - Resubmit.
 - Verify successful Checkout Overview navigation.
 
 ### 7.14 CI-003 - Missing First Name
 
-Validation coverage:
-
 - Override firstName with an empty string.
 - Preserve valid last name and postal code.
-- Attach invalid submitted customer data.
+- Attach invalid submitted data.
 - Verify entered field values.
-- Submit and verify the first name error.
-- Verify blocked navigation.
-- Verify field values and cart badge are preserved.
-- Restore the original valid data.
+- Submit and verify the expected first name error.
+- Verify checkout progression is blocked.
+- Verify entered values and cart badge are preserved.
+- Restore original valid customer data.
 - Resubmit and verify successful overview navigation.
 
 ### 7.15 CI-004 - Missing Last Name
-
-Validation coverage:
 
 - Override lastName with an empty string.
 - Preserve valid first name and postal code.
 - Attach invalid submitted data.
 - Verify entered field values.
-- Submit and verify the last name error.
+- Submit and verify the expected last name error.
 - Verify blocked navigation and preserved data.
 - Verify cart badge remains 2.
 - Restore valid data.
-- Verify successful overview navigation after resubmission.
+- Resubmit and verify successful overview navigation.
 
 ### 7.16 CI-005 - Missing Postal Code
-
-Validation coverage:
 
 - Override postalCode with an empty string.
 - Preserve valid first and last names.
 - Attach invalid submitted data.
 - Verify entered field values.
-- Submit and verify the postal code error.
+- Submit and verify the expected postal code error.
 - Verify blocked navigation and preserved data.
 - Verify cart badge remains 2.
-- Restore valid data.
-- Verify successful overview navigation after resubmission.
+- Restore valid customer data.
+- Resubmit and verify successful overview navigation.
 
 ### 7.17 CI-006 - Checkout Cancellation
 
-Validation coverage:
-
 - Enter valid customer information.
-- Verify field values and cart badge.
+- Verify entered values and cart badge.
 - Cancel Checkout Information.
 - Verify navigation to the shopping cart.
 - Verify exact original cart contents.
 - Verify Checkout and Continue Shopping availability.
 - Return to inventory.
-- Verify all six expected products.
+- Verify all six inventory products.
 - Verify selected product Remove buttons.
 - Verify unselected product Add to cart buttons.
 - Reopen the cart.
@@ -1091,8 +1161,8 @@ Validation coverage:
 - Restart checkout.
 - Verify Checkout Information is available again.
 
-Customer field value persistence after restarting checkout
-is not independently asserted.
+Customer field value persistence after restarting
+checkout is not independently asserted.
 
 ### 7.18 Required-Field Validation Matrix
 
@@ -1114,37 +1184,37 @@ scenario configuration.
 |---|---|
 | id | Unique test identifier |
 | title | Human-readable scenario title |
-| missingField | Customer field to make empty |
+| missingField | Customer field to override |
 | expectedError | Expected validation message |
 
 The missingField property uses keyof CustomerData.
 
-Each configured scenario is registered as an independent
-Playwright test.
+Each configured scenario is registered as an
+independent Playwright test.
 
-Object spread syntax preserves the original valid data
-for error recovery.
+Object spread preserves original valid data for
+subsequent error recovery.
 
 ### 7.20 Error Recovery Coverage
 
 | Test ID | Initial Error | Recovery Action |
 |---|---|---|
-| CI-002 | Empty form | Dismiss error and populate all fields |
+| CI-002 | Empty form | Dismiss error and populate fields |
 | CI-003 | Missing first name | Restore valid first name |
 | CI-004 | Missing last name | Restore valid last name |
 | CI-005 | Missing postal code | Restore valid postal code |
 
-All four recovery workflows verify successful navigation
-to Checkout Overview after valid resubmission.
+All four recovery workflows verify successful overview
+navigation after valid resubmission.
 
 ### 7.21 Cart Preservation Coverage
 
 | Workflow | Expected Badge | Validation |
 |---|---:|---|
-| Initial checkout | 2 | Both selected products |
+| Initial checkout | 2 | Original selected products |
 | Invalid submission | 2 | Unchanged badge |
 | Successful submission | 2 | Preserved overview badge |
-| Cancellation | 2 | Exact original cart contents |
+| Checkout cancellation | 2 | Exact original cart contents |
 | Return to inventory | 2 | Correct product button states |
 | Restart checkout | 2 | Checkout remains available |
 
@@ -1166,9 +1236,9 @@ to Checkout Overview after valid resubmission.
 | Planned Scenarios | 6 |
 | Automated Scenarios | 6 |
 | Browser Engines | 3 |
-| Reported Business Executions | 18 |
-| Reported Passed Executions | 18 |
-| Reported Failed Executions | 0 |
+| Business Executions | 18 |
+| Passed Executions | 18 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
 
 ### 7.24 Requirement Traceability Matrix
@@ -1189,22 +1259,22 @@ to Checkout Overview after valid resubmission.
 | pages/CheckoutInformationPage.ts | Checkout form locators and actions |
 | test-data/customerFactory.ts | Typed synthetic customer data generation |
 | fixtures/testFixtures.ts | Checkout page and customer data fixtures |
-| tests/checkout-information/checkout-information.spec.ts | Six independent checkout scenarios |
-| package.json | Faker.js dependency declaration |
+| tests/checkout-information/checkout-information.spec.ts | Six checkout scenarios |
+| package.json | Faker.js development dependency |
 | package-lock.json | Locked dependency versions |
 
 ### 7.26 Reusable Helpers
 
-| Helper | Responsibility |
+| Helper Function | Responsibility |
 |---|---|
-| getProductById() | Retrieve expected product data |
+| getProductById() | Retrieve expected product information |
 | verifyCartBadge() | Validate badge state |
 | verifyCartContents() | Validate expected cart products |
 | verifyCheckoutInformationPage() | Validate form readiness |
 | verifyCustomerInformation() | Validate actual input values |
 | verifyEmptyForm() | Validate initial empty fields |
-| verifyValidationError() | Validate expected error and blocked navigation |
-| verifyCheckoutOverview() | Validate successful navigation |
+| verifyValidationError() | Validate errors and blocked navigation |
+| verifyCheckoutOverview() | Validate successful overview navigation |
 
 ### 7.27 Page Object Methods
 
@@ -1225,9 +1295,10 @@ to Checkout Overview after valid resubmission.
 | Generated Customer Data | CI-001 to CI-006 |
 | Submitted Invalid Customer Data | CI-003 to CI-005 |
 
-Attachments support debugging and manual reproduction.
+Attachments support failure investigation and
+manual reproduction.
 
-The generated values are not automatically replayed
+Generated values are not automatically replayed
 during retries.
 
 ### 7.29 Refactoring and Optimization
@@ -1236,22 +1307,23 @@ during retries.
 - Introduced typed customer data factory.
 - Integrated Faker.js.
 - Added checkoutInformationPage and customerData fixtures.
-- Preserved all six previous fixtures.
-- Reused existing product data and cart components.
+- Preserved all previous fixtures.
+- Reused centralized product data.
+- Reused cart and inventory components.
 - Extracted common test preconditions.
-- Added reusable assertion helpers.
+- Extracted reusable assertions.
 - Registered independent required-field tests using a loop.
 - Used Partial<CustomerData> and keyof CustomerData.
-- Preserved original valid data using object spread.
+- Preserved original data using object spread.
 - Added report attachments.
-- Added validation recovery testing.
+- Added error recovery and cancellation testing.
 - Preserved all previous 26 business scenarios.
 
 ### 7.30 Scope Limitations
 
 - Whitespace-only input validation.
 - Minimum and maximum input lengths.
-- Special-character and Unicode input validation.
+- Special-character and Unicode validation.
 - Invalid postal code format rejection.
 - International postal code validation.
 - Form persistence after reload.
@@ -1261,8 +1333,9 @@ during retries.
 - Fixed-seed randomized test replay.
 - Special-user checkout defects.
 
-The five-digit postal code pattern represents generated
-test data, not a verified application format restriction.
+The five-digit postal code pattern represents
+generated test data, not a verified application
+format restriction.
 
 ---
 
@@ -1270,24 +1343,22 @@ test data, not a verified application format restriction.
 
 ### 8.1 Objective
 
-Validate checkout overview product information, payment
-and shipping information, subtotal, tax, final order total,
-checkout cancellation, successful purchase, order confirmation,
-cart reset, and Back Home navigation.
+Validate checkout overview products, payment and
+shipping information, subtotal, tax, final order
+total, checkout cancellation, order completion,
+confirmation, cart reset, and Back Home navigation.
 
-Introduce reusable financial calculation utilities and
-complete authenticated end-to-end purchase automation.
+Introduce reusable financial calculation utilities
+and complete authenticated purchase E2E testing.
 
 ### 8.2 Preconditions
 
-- SauceDemo is accessible.
 - The user is authenticated as standard_user.
 - A valid authentication storage state is available.
 - Each test starts with an independent browser context.
-- The initial shopping cart is empty.
-- Expected product information is available in products.json.
-- Faker.js 10.6.0 is installed.
-- The customer data factory is available.
+- The initial cart is empty.
+- Expected product information is available.
+- Faker.js and the customer factory are available.
 - Two selected products are added to the cart.
 - Valid synthetic checkout information is submitted.
 - Checkout Overview is accessible.
@@ -1296,14 +1367,12 @@ complete authenticated end-to-end purchase automation.
 
 | Test ID | Test Scenario | Priority | Tags | Expected Result | Status |
 |---|---|---|---|---|---|
-| CO-001 | Verify checkout overview product information | High | Smoke, Regression | Product information and quantities match expected data | Passed |
+| CO-001 | Verify checkout overview product information | High | Smoke, Regression | Products and quantities match expected data | Passed |
 | CO-002 | Verify payment and shipping information | High | Regression | Correct payment and shipping information is displayed | Passed |
-| CO-003 | Verify item subtotal calculation | High | Regression | Displayed subtotal matches independently calculated subtotal | Passed |
+| CO-003 | Verify item subtotal calculation | High | Regression | Displayed subtotal matches expected subtotal | Passed |
 | CO-004 | Verify tax and final total calculation | High | Smoke, Regression | Tax and total match expected calculations | Passed |
-| CO-005 | Cancel checkout overview and verify cart preservation | High | Regression | Inventory opens without losing cart products | Passed |
+| CO-005 | Cancel checkout overview and verify cart preservation | High | Regression | Inventory opens without losing products | Passed |
 | CO-006 | Complete purchase and verify order confirmation and cart reset | Critical | Smoke, Regression, E2E | Order completes, cart clears, and Back Home works | Passed |
-
-The CO prefix represents Checkout Overview.
 
 ### 8.4 Application URLs and Expected Titles
 
@@ -1337,10 +1406,8 @@ The CO prefix represents Checkout Overview.
 | Cancel button | cancel |
 | Finish button | finish |
 
-Order item locators are scoped to the cart-list container.
-
-Individual order items are identified through exact
-product name matching.
+Order item locators are scoped to the cart-list
+container and identified using exact product names.
 
 ### 8.6 Checkout Complete Locators
 
@@ -1374,8 +1441,8 @@ Expected confirmation message:
 
 ### 8.8 Application Behavior Baseline
 
-The checkout behavior and 8 percent tax calculation were
-cross-checked against the SauceDemo application source code.
+Checkout behavior and the 8 percent tax rate were
+cross-checked against the SauceDemo application source.
 
 Source repository:
 
@@ -1387,11 +1454,8 @@ https://github.com/saucelabs/sample-app-web
 | Cancel Checkout Information | Return to shopping cart |
 | Cancel Checkout Overview | Return to inventory |
 | Finish checkout | Navigate to Checkout Complete |
-| Successful order completion | Clear shopping cart |
+| Successful purchase | Clear shopping cart |
 | Back Home | Return to inventory |
-
-The two checkout cancellation destinations are intentionally
-validated as different application behaviors.
 
 ### 8.9 Selected Product Dataset
 
@@ -1401,14 +1465,8 @@ validated as different application behaviors.
 | 0 | Sauce Labs Bike Light | $9.99 | 1 | $9.99 |
 | **Total** | **2 Products** | | **2** | **$39.98** |
 
-Source:
-
-`test-data/products.json`
-
-Products are selected through their stable product IDs.
-
-Expected product information is not dynamically copied
-from the actual checkout overview during execution.
+Products are retrieved from the independent expected
+dataset using their stable product identifiers.
 
 ### 8.10 Expected Financial Calculation
 
@@ -1438,18 +1496,15 @@ Expected application display:
 - Tax: $3.20
 - Total: $43.18
 
-The expected free shipping behavior is represented by
-the verified shipping information text and the absence
-of an additional charge in the expected total.
+Free shipping is represented by the verified shipping
+text and the absence of an additional charge in
+the expected total.
 
 ### 8.11 Integer-Based Monetary Calculation
 
 Utility file:
 
 `utils/priceCalculator.ts`
-
-Financial calculations use integer cents to avoid
-unnecessary floating-point precision problems.
 
 | Component | Dollar Value | Integer Cents |
 |---|---:|---:|
@@ -1459,22 +1514,13 @@ unnecessary floating-point precision problems.
 | Tax | $3.20 | 320 |
 | Total | $43.18 | 4318 |
 
-Formula:
+Integer cents reduce unnecessary floating-point
+precision problems.
 
-`subtotalCents = Sum of expected product prices in cents`
+The current utility assumes a quantity of one
+for every selected product.
 
-`taxCents = Math.round(subtotalCents x 8 / 100)`
-
-`totalCents = subtotalCents + taxCents`
-
-Currency display formatting:
-
-`$ + (cents / 100).toFixed(2)`
-
-The current utility assumes each selected product
-has a quantity of one.
-
-### 8.12 Price Calculator Types
+### 8.12 Financial Utility Types and Configuration
 
 ```typescript
 type PricedProduct = {
@@ -1486,223 +1532,125 @@ export type OrderTotals = {
   taxCents: number;
   totalCents: number;
 };
-```
 
-Expected tax configuration:
-
-```typescript
 export const TAX_RATE_PERCENT = 8;
 ```
 
-### 8.13 Reusable Financial Utility Functions
+### 8.13 Reusable Financial Functions
 
 | Function | Responsibility |
 |---|---|
-| toCents() | Convert dollar amounts to integer cents |
-| formatCurrency() | Format integer cents as a dollar value |
+| toCents() | Convert dollars to integer cents |
+| formatCurrency() | Format integer cents as dollars |
 | calculateOrderTotals() | Calculate expected subtotal, tax, and total |
 
-The utility separates financial calculation logic from
+Financial calculations are separated from application
 Page Objects and business test scenarios.
-
-It accepts objects containing a numeric price property
-without requiring the complete Product data structure.
 
 ### 8.14 Independent Expected Result Strategy
 
 Expected financial results are calculated using:
 
-- Static product prices from products.json.
+- Static prices from products.json.
 - Selected product identifiers.
 - Expected quantity of one per product.
-- The verified 8 percent tax rate.
-- Integer-based monetary calculation.
-- Currency formatting to two decimal places.
+- Verified 8 percent tax rate.
+- Integer-based monetary calculations.
+- Two-decimal currency formatting.
 
-Actual financial results are read through the
-CheckoutOverviewPage locators.
-
-Playwright assertions compare the displayed results
-against independently calculated expected values.
-
-Expected values are not derived from the application's
-displayed subtotal, tax, or final total.
+Expected financial values are not copied from
+the application's displayed totals.
 
 ### 8.15 Common Test Preconditions
 
-The common test.beforeEach() hook prepares the
-Checkout Overview independently for every scenario.
+The test.beforeEach() hook independently:
 
-Workflow:
+1. Opens inventory.
+2. Verifies inventory readiness.
+3. Verifies the initial empty cart.
+4. Adds Backpack and Bike Light.
+5. Verifies incremental badge updates.
+6. Opens the shopping cart.
+7. Verifies both expected products.
+8. Validates names, descriptions, prices, and quantities.
+9. Verifies Checkout availability.
+10. Navigates to Checkout Information.
+11. Fills Faker-generated customer information.
+12. Verifies entered values.
+13. Clicks Continue.
+14. Verifies Checkout Overview readiness.
+15. Verifies Cancel and Finish controls.
+16. Verifies cart badge remains 2.
+17. Attaches expected financial information.
 
-1. Open inventory.
-2. Verify inventory URL and title.
-3. Verify all six expected inventory products.
-4. Verify initial empty cart badge.
-5. Locate Sauce Labs Backpack.
-6. Add Backpack to the cart.
-7. Verify badge displays 1.
-8. Locate Sauce Labs Bike Light.
-9. Add Bike Light to the cart.
-10. Verify badge displays 2.
-11. Open the shopping cart.
-12. Verify cart URL and title.
-13. Verify both expected cart products.
-14. Validate product names, descriptions, prices, and quantities.
-15. Verify Checkout is visible and enabled.
-16. Click Checkout.
-17. Verify Checkout Information URL and title.
-18. Verify absence of a validation error.
-19. Fill Faker-generated customer information.
-20. Verify entered field values.
-21. Click Continue.
-22. Verify Checkout Overview URL and title.
-23. Verify cart list availability.
-24. Verify Cancel and Finish controls.
-25. Verify cart badge remains 2.
-26. Attach expected order data to the report.
-
-Each scenario establishes its own preconditions.
-
-No scenario depends on the result or cart state of
-another scenario.
-
-### 8.16 Checkout Overview Readiness Validation
-
-The shared overview assertion helper validates:
+### 8.16 Checkout Overview Readiness
 
 - Correct checkout overview URL.
-- Visible page title.
-- Exact Checkout: Overview title.
+- Visible Checkout: Overview title.
 - Visible cart list.
 - Visible and enabled Cancel button.
-- Exact Cancel button text.
+- Correct Cancel button text.
 - Visible and enabled Finish button.
-- Exact Finish button text.
+- Correct Finish button text.
 
-### 8.17 CO-001 - Checkout Overview Product Information
-
-Classification:
-
-- Positive functional testing.
-- Smoke testing.
-- Regression testing.
-- Data-driven product validation.
-
-Validation coverage:
+### 8.17 CO-001 - Overview Product Information
 
 - Verify exactly two order items.
-- Locate each expected product by exact name.
+- Locate products by exact expected name.
 - Verify each product exists exactly once.
-- Verify each order item is visible.
-- Verify exact product name.
-- Verify exact product description.
-- Verify expected formatted price.
-- Verify quantity equals 1 for each product.
-- Read displayed quantity values.
+- Verify product visibility.
+- Validate names and descriptions.
+- Validate formatted prices.
+- Validate quantity equals 1.
 - Calculate total displayed quantity.
 - Verify total quantity equals 2.
-- Verify cart badge matches total quantity.
-
-| Product | Expected Quantity | Expected Price |
-|---|---:|---:|
-| Sauce Labs Backpack | 1 | $29.99 |
-| Sauce Labs Bike Light | 1 | $9.99 |
-
-Expected result:
-
-The Checkout Overview contains exactly the original
-selected products with accurate information and quantities.
+- Verify the cart badge matches total quantity.
 
 ### 8.18 CO-002 - Payment and Shipping Information
 
-Classification:
+- Verify payment label visibility and text.
+- Verify exact payment value.
+- Verify shipping label visibility and text.
+- Verify exact shipping value.
+- Verify the overview remains available.
+- Verify cart badge remains 2.
 
-- Functional testing.
-- Information validation.
-- Regression testing.
-
-Validation coverage:
-
-- Verify Payment Information label visibility.
-- Verify exact payment label text.
-- Verify payment value visibility.
-- Verify exact payment information.
-- Verify Shipping Information label visibility.
-- Verify exact shipping label text.
-- Verify shipping value visibility.
-- Verify exact shipping information.
-- Verify the checkout overview remains available.
-- Verify the cart badge remains 2.
-
-Expected payment information:
+Expected payment:
 
 `SauceCard #31337`
 
-Expected shipping information:
+Expected shipping:
 
 `Free Pony Express Delivery!`
 
-The scenario validates displayed demonstration information.
-
-It does not perform real payment gateway testing
-or shipment verification.
+This scenario validates displayed demonstration
+information, not actual payment processing or shipment.
 
 ### 8.19 CO-003 - Item Subtotal Calculation
 
-Classification:
-
-- Financial calculation testing.
-- Functional testing.
-- Regression testing.
-
-Validation coverage:
-
-- Verify the original order products.
-- Verify individual product prices.
-- Verify product quantities.
+- Verify expected products.
+- Verify individual prices and quantities.
 - Verify Price Total heading.
-- Calculate expected subtotal from JSON test data.
+- Calculate subtotal independently.
 - Verify displayed subtotal visibility.
-- Compare displayed subtotal with expected subtotal.
+- Compare displayed and expected subtotal.
 
-Expected calculation:
-
-`2999 + 999 = 3998 cents`
-
-Expected displayed subtotal:
+Expected subtotal:
 
 `Item total: $39.98`
 
-Expected result:
-
-The displayed subtotal matches the sum of expected
-selected product prices.
-
 ### 8.20 CO-004 - Tax and Final Total Calculation
 
-Classification:
-
-- Financial calculation testing.
-- Smoke testing.
-- Regression testing.
-
-Validation coverage:
-
-- Verify expected order items and quantities.
-- Verify the independently calculated subtotal.
-- Calculate expected tax at 8 percent.
+- Verify expected products and quantities.
+- Verify expected subtotal.
+- Calculate tax at 8 percent.
 - Round tax to the nearest integer cent.
 - Calculate expected total.
-- Verify displayed tax.
-- Verify displayed final total.
-- Compare both values against independent expectations.
+- Compare displayed tax and total against expectations.
 
-Expected tax:
+Expected calculation:
 
 `Math.round(3998 x 8 / 100) = 320 cents`
-
-Expected total:
 
 `3998 + 320 = 4318 cents`
 
@@ -1711,110 +1659,67 @@ Expected display:
 - Tax: $3.20
 - Total: $43.18
 
-Expected result:
-
-The displayed tax and total match the expected
-financial calculation for the selected dataset.
-
 ### 8.21 CO-005 - Checkout Overview Cancellation
 
-Classification:
-
-- Functional testing.
-- Navigation testing.
-- Cart persistence testing.
-- Regression testing.
-
-Validation coverage:
-
-- Verify original checkout overview contents.
+- Verify original overview product contents.
 - Verify initial cart badge displays 2.
-- Click Cancel on Checkout Overview.
-- Verify navigation to inventory.
-- Verify inventory URL and Products title.
+- Cancel checkout overview.
+- Verify inventory navigation.
 - Verify all six inventory products.
 - Verify order confirmation heading is hidden or absent.
 - Verify Finish button is hidden or absent.
 - Verify cart badge remains 2.
 - Verify selected products retain Remove buttons.
-- Verify unselected products retain Add to cart buttons.
-- Verify button visibility, enabled state, and expected text.
+- Verify other products retain Add to cart buttons.
 - Reopen the shopping cart.
-- Verify the shopping cart URL and title.
-- Verify both original cart products.
-- Verify their names, descriptions, prices, and quantities.
+- Verify both original products and quantities.
 - Verify Checkout remains available.
 
-Expected state transition:
+Expected workflow:
 
 `Checkout Overview -> Cancel -> Inventory -> Shopping Cart`
 
-| Product | Expected State After Cancellation |
-|---|---|
-| Sauce Labs Backpack | Preserved |
-| Sauce Labs Bike Light | Preserved |
-| Sauce Labs Bolt T-Shirt | Not added |
-| Sauce Labs Fleece Jacket | Not added |
-| Sauce Labs Onesie | Not added |
-| Test.allTheThings() T-Shirt (Red) | Not added |
-
-Expected result:
-
-Cancellation returns the user to inventory without
-clearing the original cart products.
-
 ### 8.22 CO-006 - Complete Purchase Workflow
-
-Classification:
-
-- Positive functional testing.
-- End-to-end testing.
-- Smoke testing.
-- Regression testing.
-- State transition testing.
-
-Complete validation coverage:
 
 #### Stage 1 - Authenticated Context
 
-- Reuse the existing authentication storage state.
+- Reuse authenticated storage state.
 - Start with an independent browser context.
 - Verify authenticated inventory access.
 
 #### Stage 2 - Product Selection
 
 - Verify inventory readiness.
-- Verify empty initial cart.
+- Verify initial empty cart.
 - Add Backpack and Bike Light.
-- Verify incremental badge progression from 0 to 2.
+- Verify badge progression from 0 to 2.
 
 #### Stage 3 - Shopping Cart
 
-- Open the cart.
+- Open the shopping cart.
 - Verify both selected products.
-- Verify product names, descriptions, prices, and quantities.
+- Validate names, descriptions, prices, and quantities.
 - Verify Checkout availability.
 
 #### Stage 4 - Checkout Information
 
 - Navigate to Checkout Information.
-- Reuse Faker-generated customer data.
-- Fill customer first name, last name, and postal code.
+- Generate synthetic customer information.
+- Fill first name, last name, and postal code.
 - Verify actual entered values.
 - Submit valid checkout information.
 
 #### Stage 5 - Checkout Overview
 
-- Verify Checkout Overview readiness.
-- Verify expected order products.
-- Verify product names, descriptions, prices, and quantities.
+- Verify overview readiness.
+- Verify expected products and quantities.
 - Verify payment information.
 - Verify shipping information.
 - Verify item subtotal.
 - Verify tax.
-- Verify final order total.
+- Verify final total.
 - Verify cart badge displays 2.
-- Verify Finish is visible and enabled.
+- Verify Finish availability.
 
 #### Stage 6 - Order Completion
 
@@ -1823,37 +1728,29 @@ Complete validation coverage:
 - Verify Checkout: Complete! title.
 - Verify exact confirmation heading.
 - Verify exact confirmation message.
-- Verify exactly one visible confirmation image.
-- Verify image loading completion.
-- Verify positive natural image dimensions.
-- Verify Back Home is visible and enabled.
-- Verify exact Back Home button text.
+- Verify unique and visible confirmation image.
+- Verify successful image loading.
+- Verify Back Home availability and text.
 - Verify Finish button is hidden or absent.
 
 #### Stage 7 - Post-Purchase Cart Reset
 
-- Verify shopping cart link remains visible.
-- Verify shopping cart badge is absent.
+- Verify cart link remains visible.
+- Verify the cart badge is absent.
 - Click Back Home.
 - Verify inventory URL and title.
-- Verify all six expected inventory products.
+- Verify all six products.
 - Verify confirmation heading is hidden or absent.
-- Verify all six Add to cart buttons are restored.
+- Verify all Add to cart buttons are restored.
 - Verify all Remove buttons are absent.
 - Reopen the shopping cart.
 - Verify exactly zero cart items.
 - Verify cart badge remains absent.
 - Verify Continue Shopping remains available.
 - Return to inventory.
-- Verify the restored empty cart state.
+- Verify the restored empty cart.
 
-Expected result:
-
-The authenticated purchase workflow completes successfully,
-the order confirmation is displayed, and the shopping cart
-is restored to its empty state.
-
-### 8.23 Complete Purchase Workflow Diagram
+### 8.23 Purchase Workflow Diagram
 
 ```mermaid
 flowchart TD
@@ -1884,27 +1781,19 @@ flowchart TD
 | Destination | Shopping Cart | Inventory |
 | Cart Badge After Cancellation | 2 | 2 |
 | Original Products Preserved | Yes | Yes |
-| Order Completion Performed | No | No |
+| Order Completed | No | No |
 
-The scenarios validate cancellation behavior at two
-different stages of the checkout process.
+### 8.25 Confirmation Image Validation
 
-### 8.25 Order Confirmation Image Validation
-
-The confirmation image is validated using:
-
-- Unique image element count.
+- Unique image count.
 - Image visibility.
 - HTMLImageElement.complete.
 - Positive naturalWidth.
 - Positive naturalHeight.
 - Playwright expect.poll().
 
-The polling assertion waits for the expected image loading
-condition rather than introducing an arbitrary hardcoded wait.
-
-The current validation does not perform pixel-level
-visual comparison or assert the exact image asset source.
+The polling assertion waits for image loading rather
+than introducing arbitrary hardcoded delays.
 
 ### 8.26 Post-Purchase State Transition
 
@@ -1913,14 +1802,14 @@ visual comparison or assert the exact image asset source.
 | Selected products | 2 | 0 |
 | Cart badge text | 2 | N/A |
 | Cart badge element | Present | Absent |
-| Selected inventory button | Remove | Add to cart |
-| Other inventory buttons | Add to cart | Add to cart |
-| Finish button | Available on overview | Absent after navigation |
+| Selected product buttons | Remove | Add to cart |
+| Other product buttons | Add to cart | Add to cart |
+| Finish button | Available | Absent after navigation |
 | Confirmation heading | Not displayed | Displayed on completion page |
-| Back Home | Not applicable | Available |
+| Back Home | N/A | Available |
 
-The empty cart is verified both through the badge
-and through the actual cart item count.
+The empty cart is validated using both badge absence
+and actual cart item count.
 
 ### 8.27 Cross-Browser Execution Results
 
@@ -1940,111 +1829,69 @@ and through the actual cart item count.
 | Planned Scenarios | 6 |
 | Automated Scenarios | 6 |
 | Browser Engines | 3 |
-| Reported Business Executions | 18 |
-| Reported Passed Executions | 18 |
-| Reported Failed Executions | 0 |
+| Business Executions | 18 |
+| Passed Executions | 18 |
+| Unexpected Failures | 0 |
 | Module Coverage | 100% |
-| Reported Pass Rate | 100% |
-
-The authentication setup execution is excluded from
-business scenario coverage.
-
-Results are based on local implementation and
-regression completion confirmations.
 
 ### 8.29 Requirement Traceability Matrix
 
 | Requirement ID | Requirement | Test ID | Status |
 |---|---|---|---|
-| REQ-CO-001 | Display accurate selected product information and quantities | CO-001 | Covered |
+| REQ-CO-001 | Display accurate order products and quantities | CO-001 | Covered |
 | REQ-CO-002 | Display expected payment and shipping information | CO-002 | Covered |
 | REQ-CO-003 | Calculate accurate item subtotal | CO-003 | Covered |
-| REQ-CO-004 | Calculate accurate tax and final order total | CO-004 | Covered |
-| REQ-CO-005 | Allow checkout cancellation without losing selected products | CO-005 | Covered |
+| REQ-CO-004 | Calculate accurate tax and final total | CO-004 | Covered |
+| REQ-CO-005 | Cancel overview without losing cart products | CO-005 | Covered |
 | REQ-CO-006 | Complete purchase, display confirmation, clear cart, and allow home navigation | CO-006 | Covered |
-
-Additional supporting requirements:
-
-| Requirement | Supporting Test IDs |
-|---|---|
-| Preserve cart quantity during checkout progression | CO-001 to CO-006 |
-| Display accessible checkout controls | CO-001 to CO-006 |
-| Preserve selected products during overview cancellation | CO-005 |
-| Restore inventory button states after purchase | CO-006 |
-| Load order confirmation image successfully | CO-006 |
-| Allow return to inventory after purchase | CO-006 |
-| Restore empty cart after order completion | CO-006 |
-| Validate the complete authenticated purchase workflow | CO-006 |
 
 ### 8.30 Framework Implementation
 
 | File | Responsibility |
 |---|---|
-| pages/CheckoutOverviewPage.ts | Overview locators, order item identification, and actions |
-| pages/CheckoutCompletePage.ts | Confirmation locators and Back Home interaction |
-| utils/priceCalculator.ts | Expected financial calculations and currency formatting |
-| fixtures/testFixtures.ts | Provide Overview and Complete Page Objects |
-| tests/checkout-overview/checkout-overview.spec.ts | Six independent checkout and completion scenarios |
-| test-data/customerFactory.ts | Reused synthetic customer generation |
-| test-data/products.json | Reused expected product data |
-| pages/InventoryPage.ts | Reused inventory navigation and product selection |
-| pages/CartPage.ts | Reused cart and checkout interactions |
-| components/ShoppingCart.ts | Reused shopping cart navigation and badge locators |
-| pages/CheckoutInformationPage.ts | Reused checkout information submission |
+| pages/CheckoutOverviewPage.ts | Order summary locators and actions |
+| pages/CheckoutCompletePage.ts | Confirmation and Back Home interaction |
+| utils/priceCalculator.ts | Expected financial calculations |
+| fixtures/testFixtures.ts | Overview and Complete Page Object fixtures |
+| tests/checkout-overview/checkout-overview.spec.ts | Six independent scenarios |
+| test-data/customerFactory.ts | Reused synthetic customer data |
+| test-data/products.json | Reused expected product information |
 
-### 8.31 Checkout Overview Page Object Methods
-
-| Method | Responsibility |
-|---|---|
-| getOrderItem() | Locate an order item by exact product name |
-| getProductName() | Locate the order item name |
-| getProductDescription() | Locate the order item description |
-| getProductPrice() | Locate the order item price |
-| getProductQuantity() | Locate the order item quantity |
-| cancelCheckout() | Cancel checkout overview |
-| finishCheckout() | Complete the purchase |
-
-### 8.32 Checkout Complete Page Object Methods
-
-| Method | Responsibility |
-|---|---|
-| backHome() | Return to the inventory page |
-
-The Page Object also exposes confirmation title,
-heading, message, image, and Back Home locators.
-
-Page Objects encapsulate application interactions.
-
-Business assertions and expected outcomes remain
-in the test suite.
-
-### 8.33 Reusable Assertion Helpers
+### 8.31 Reusable Assertion Helpers
 
 | Helper Function | Responsibility |
 |---|---|
-| getProductById() | Retrieve centralized expected product data |
-| verifyCartBadge() | Validate empty or populated cart badge |
+| getProductById() | Retrieve expected product information |
+| verifyCartBadge() | Validate cart badge state |
 | verifyInventoryPage() | Validate inventory readiness |
-| verifyInventoryProductStates() | Validate expected product button states |
-| verifyCartContents() | Validate complete expected cart contents |
-| verifyCheckoutOverviewPage() | Validate overview URL, title, and controls |
-| verifyOverviewItems() | Validate selected order item information |
-| verifyPaymentAndShipping() | Validate payment and shipping labels and values |
+| verifyInventoryProductStates() | Validate inventory buttons |
+| verifyCartContents() | Validate expected cart contents |
+| verifyCheckoutOverviewPage() | Validate overview readiness |
+| verifyOverviewItems() | Validate selected order items |
+| verifyPaymentAndShipping() | Validate payment and shipping information |
 | verifySubtotal() | Validate expected subtotal |
 | verifyTaxAndTotal() | Validate expected tax and total |
-| verifyOrderCompletion() | Validate successful order confirmation |
+| verifyOrderCompletion() | Validate successful confirmation |
 
-Current assertion helpers remain module-specific.
+### 8.32 Page Object Methods
 
-Cross-module helper consolidation remains a planned
-global framework optimization.
-
-### 8.34 Reporting Attachments
-
-| Attachment | Description | Applicable Tests |
+| Page Object | Method | Responsibility |
 |---|---|---|
-| Generated Customer Data | Synthetic customer information | CO-001 to CO-006 |
-| Expected Order Summary | Expected products, quantities, tax rate, and financial totals | CO-001 to CO-006 |
+| CheckoutOverviewPage | getOrderItem() | Identify order item by name |
+| CheckoutOverviewPage | getProductName() | Locate order item name |
+| CheckoutOverviewPage | getProductDescription() | Locate order item description |
+| CheckoutOverviewPage | getProductPrice() | Locate order item price |
+| CheckoutOverviewPage | getProductQuantity() | Locate order item quantity |
+| CheckoutOverviewPage | cancelCheckout() | Cancel checkout overview |
+| CheckoutOverviewPage | finishCheckout() | Complete the purchase |
+| CheckoutCompletePage | backHome() | Return to inventory |
+
+### 8.33 Reporting Attachments
+
+| Attachment | Applicable Tests |
+|---|---|
+| Generated Customer Data | CO-001 to CO-006 |
+| Expected Order Summary | CO-001 to CO-006 |
 
 Example expected order summary:
 
@@ -2071,110 +1918,1095 @@ Example expected order summary:
 }
 ```
 
-The expected order summary attachment supports:
-
-- Test data transparency.
-- Financial assertion investigation.
-- Failure reproduction.
-- Expected versus actual result analysis.
-- Improved test reporting.
-
-### 8.35 Refactoring and Optimization
+### 8.34 Refactoring and Optimization
 
 - Introduced CheckoutOverviewPage.
 - Introduced CheckoutCompletePage.
-- Introduced reusable priceCalculator utility.
-- Used integer cents for monetary calculations.
-- Calculated expected financial results independently.
-- Reused centralized JSON product information.
+- Introduced reusable financial calculator.
+- Used integer cents for calculations.
+- Used independent expected financial results.
+- Reused JSON product information.
 - Reused Faker.js customer factory.
-- Added two custom Page Object fixtures.
-- Preserved all eight existing custom fixtures.
-- Extracted common checkout preparation using beforeEach().
+- Extended custom fixtures to ten.
+- Extracted common checkout preparation.
 - Extracted reusable assertion helpers.
-- Used scoped exact-name product locators.
 - Added financial calculation assertions.
 - Added expected order summary attachments.
-- Added confirmation image integrity validation.
-- Added complete authenticated purchase coverage.
-- Added post-purchase cart state validation.
-- Introduced the @e2e test classification.
-- Avoided arbitrary hardcoded waits.
-- Preserved all previous 32 business scenarios.
-- Registered six new independent business scenarios.
+- Added confirmation image validation.
+- Added complete authenticated purchase testing.
+- Added post-purchase cart reset validation.
+- Introduced the @e2e tag.
+- Preserved all previous 32 scenarios.
 
-### 8.36 Scope Limitations
+### 8.35 Scope Limitations
 
 - Financial scenarios use a fixed two-product dataset.
-- All possible product combinations are not covered.
-- Alternative tax rates are not covered.
+- All product combinations are not covered.
+- Alternative tax rates are not tested.
 - Tax rounding boundaries are not independently parameterized.
-- The price calculator is not independently unit tested.
-- Multiple quantities of the same product are not supported
-  by the current expected calculation utility.
-- Discounts, coupons, and promotional pricing are not covered.
-- Alternative currencies are not covered.
-- Real payment authorization and settlement are not tested.
-- Real shipment tracking and delivery are not tested.
+- Price calculator unit tests are not implemented.
+- Multiple quantities of the same product are not covered.
+- Discounts, coupons, and alternative currencies are not covered.
+- Real payment authorization is not tested.
+- Real shipment tracking is not tested.
 - Backend order records are not independently verified.
 - Duplicate order prevention is not independently tested.
-- Repeated Finish button submission is not independently tested.
-- Empty-cart purchase behavior is not independently tested.
-- Direct unauthorized completion URL access is not covered.
-- Confirmation persistence after reload is not tested.
-- Special-user checkout defects remain planned.
-- Exact confirmation image source and pixel-level image
-  comparison are not covered.
-- The purchase scenario reuses authenticated storage state
-  rather than performing a fresh UI login inside CO-006.
+- Empty-cart purchase behavior is not tested.
+- Direct unauthorized completion URL access is not tested.
+- Confirmation persistence after reload is not covered.
+- Pixel-level confirmation image comparison is not covered.
+
+CO-006 reuses authenticated storage state rather than
+performing a fresh UI login inside the scenario.
 
 ---
 
-## 9. Dependency Security and Faker.js Integration
+## 9. Module 7 - Menu, Navigation and Defect Detection
 
 ### 9.1 Objective
 
-Introduce dynamic synthetic test data without knowingly
-retaining the identified Faker.js dependency vulnerability.
+Validate application menu functionality, internal
+navigation, external link configuration, application
+state reset, authorization after logout, and known
+application defects associated with problem_user.
 
-### 9.2 Dependency Configuration
+### 9.2 Scenario Allocation
+
+| Scenario Category | Planned | Automated |
+|---|---:|---:|
+| Menu and Navigation | 5 | 5 |
+| Dedicated Defect Detection | 2 | 2 |
+| **Total** | **7** | **7** |
+
+### 9.3 Preconditions
+
+#### Menu and Navigation Tests
+
+- SauceDemo is accessible.
+- The user is authenticated as standard_user.
+- A valid authentication storage state is available.
+- The initial shopping cart is empty.
+- The application menu is initially closed.
+- Each test starts with an independent browser context.
+
+#### Defect Detection Tests
+
+- SauceDemo is accessible.
+- The problem_user account is available.
+- Tests start with an empty authentication storage state.
+- The user logs in through the Login Page Object.
+- The inventory contains the expected six products.
+- The initial shopping cart is empty.
+- Expected product data is available in products.json.
+
+### 9.4 Test Scenario Coverage
+
+| Test ID | Test Scenario | Priority | Tags | Expected Business Result | Status |
+|---|---|---|---|---|---|
+| MENU-001 | Verify menu opening closing and available options | Medium | Smoke, Regression | Menu opens, displays all options, and closes correctly | Passed |
+| MENU-002 | Verify All Items navigation from shopping cart | High | Regression | Inventory opens without losing cart contents | Passed |
+| MENU-003 | Verify About link destination | Medium | Regression | About link contains the correct external destination | Passed |
+| MENU-004 | Verify Reset App State clears shopping cart contents | High | Smoke, Regression | Shopping cart becomes empty and inventory state is restored after navigation | Passed |
+| MENU-005 | Verify protected inventory access is blocked after logout | High | Smoke, Regression | Unauthorized inventory access is prevented after logout | Passed |
+| DEF-001 | Verify correct inventory product images for problem user | High | Defect | Every product displays its corresponding image | Expected Failure - BUG-001 |
+| DEF-002 | Verify Bolt T-Shirt can be added to cart by problem user | High | Defect | Selected product is successfully added to cart | Expected Failure - BUG-002 |
+
+Expected Failure indicates that a known application
+defect was reproduced.
+
+It does not indicate correct application behavior.
+
+### 9.5 Application Menu Locators
+
+| Element | Test ID or Locator |
+|---|---|
+| Open menu button | Role: button, name: Open Menu |
+| Close menu button | Role: button, name: Close Menu |
+| All Items link | inventory-sidebar-link |
+| About link | about-sidebar-link |
+| Logout link | logout-sidebar-link |
+| Reset App State link | reset-sidebar-link |
+
+### 9.6 Expected Menu Options
+
+| Menu Option | Expected Behavior |
+|---|---|
+| All Items | Navigate to inventory |
+| About | Provide the Sauce Labs website destination |
+| Logout | End authenticated session and return to login |
+| Reset App State | Clear shopping cart state |
+
+Expected About destination:
+
+`https://saucelabs.com/`
+
+Expected All Items destination:
+
+`/inventory.html`
+
+Expected Logout destination:
+
+`/`
+
+### 9.7 Common Menu Test Preconditions
+
+The test.beforeEach() hook:
+
+1. Opens authenticated inventory.
+2. Verifies inventory URL and title.
+3. Verifies all six expected products.
+4. Verifies the initial empty cart.
+5. Verifies the application menu is closed.
+6. Verifies the Open Menu button is available.
+
+### 9.8 MENU-001 - Menu Opening and Closing
+
+Classification:
+
+- Functional testing.
+- Smoke testing.
+- Regression testing.
+- UI state transition testing.
+
+Validation coverage:
+
+- Open the application menu.
+- Verify All Items is visible and enabled.
+- Verify About is visible and enabled.
+- Verify Logout is visible and enabled.
+- Verify Reset App State is visible and enabled.
+- Verify exact menu option texts.
+- Verify each option exists exactly once.
+- Verify Close Menu button availability.
+- Close the menu.
+- Verify menu options become hidden.
+- Verify Close Menu button becomes hidden.
+- Verify Open Menu button becomes available.
+- Verify inventory remains accessible.
+- Reopen the menu.
+- Verify all menu options again.
+- Close the menu and verify the final closed state.
+
+Expected transition:
+
+`Closed Menu -> Open Menu -> Closed Menu -> Reopen -> Close`
+
+### 9.9 MENU-002 - All Items Navigation
+
+Selected products:
+
+- Sauce Labs Backpack.
+- Sauce Labs Bike Light.
+
+Validation coverage:
+
+- Verify the initial empty cart.
+- Add both selected products.
+- Verify incremental badge updates.
+- Open the shopping cart.
+- Verify exact original cart products.
+- Open the application menu.
+- Click All Items.
+- Verify inventory URL and title.
+- Verify all six products.
+- Ensure the menu is closed.
+- Verify cart badge remains 2.
+- Verify selected product Remove buttons.
+- Verify unselected product Add to cart buttons.
+- Verify product button availability and expected text.
+
+Expected workflow:
+
+`Inventory -> Add Products -> Cart -> All Items -> Inventory`
+
+Expected result:
+
+All Items navigation does not remove existing cart
+contents.
+
+### 9.10 MENU-003 - About Link Destination
+
+Validation coverage:
+
+- Open the application menu.
+- Verify all expected menu options.
+- Verify the About link is visible.
+- Verify its exact href attribute.
+- Close the application menu.
+- Verify inventory remains accessible.
+
+Expected href:
+
+`https://saucelabs.com/`
+
+The test validates the link destination without loading
+the third-party website.
+
+This avoids making the functional regression dependent
+on external website availability.
+
+Actual third-party navigation and external website
+functionality are outside this scenario's scope.
+
+### 9.11 MENU-004 - Reset App State
+
+Selected products:
+
+- Sauce Labs Backpack.
+- Sauce Labs Bike Light.
+
+Validation coverage:
+
+- Verify the initial empty cart.
+- Add both products.
+- Verify the badge displays 2.
+- Capture the populated inventory state.
+- Open the application menu.
+- Click Reset App State.
+- Verify inventory URL remains unchanged.
+- Verify cart badge disappears.
+- Close the application menu if necessary.
+- Collect immediate inventory button states.
+- Capture the post-reset screenshot.
+- Open the shopping cart.
+- Verify cart URL and title.
+- Verify exactly zero cart items.
+- Verify the badge remains absent.
+- Click Continue Shopping.
+- Verify inventory URL and title.
+- Verify all Add to cart buttons are restored.
+- Verify all Remove buttons are absent.
+- Reload inventory.
+- Verify empty cart state persists.
+- Verify restored inventory button states.
+
+Expected cart transition:
+
+`0 -> 1 -> 2 -> Reset App State -> 0`
+
+#### Reset State Evidence
+
+The scenario generates:
+
+- Before Reset App State screenshot.
+- Immediate Reset Button States JSON attachment.
+- Immediately After Reset screenshot.
+
+Immediate inventory button states are collected as
+observational evidence.
+
+Immediate button restoration is not a mandatory
+assertion in the current implementation.
+
+Button restoration is asserted after navigation back
+to inventory and after page reload.
+
+No additional defect is claimed from the observational
+reset-state evidence.
+
+### 9.12 MENU-005 - Protected Access After Logout
+
+Classification:
+
+- Functional testing.
+- Negative authorization testing.
+- Smoke testing.
+- Regression testing.
+
+Validation coverage:
+
+- Log out from an authenticated session.
+- Verify navigation to the login page.
+- Verify username input visibility.
+- Verify password input visibility.
+- Verify Login button visibility.
+- Attempt direct access to protected inventory.
+- Verify redirection to the login page.
+- Verify authorization error visibility.
+- Verify the exact expected authorization error.
+- Verify Login button remains enabled.
+- Verify inventory products are not displayed.
+
+Expected authorization error:
+
+`Epic sadface: You can only access '/inventory.html' when you are logged in.`
+
+Expected workflow:
+
+`Authenticated Inventory -> Logout -> Login`
+
+`-> Attempt Protected URL -> Access Denied`
+
+This scenario differs from AUTH-007.
+
+AUTH-007 validates unauthorized access without prior
+authentication.
+
+MENU-005 validates unauthorized access after ending
+an existing authenticated session.
+
+### 9.13 Defect Detection Authentication Strategy
+
+The dedicated defect suite explicitly starts with
+empty authentication storage.
+
+```typescript
+test.use({
+  storageState: {
+    cookies: [],
+    origins: [],
+  },
+});
+```
+
+The defect suite logs in using problem_user.
+
+The standard_user authentication storage state
+is not reused for defect detection.
+
+This prevents the incorrect user account from being
+used during the dedicated defect tests.
+
+### 9.14 Common Defect Test Preconditions
+
+Each defect test independently:
+
+1. Opens the login page.
+2. Verifies the login URL.
+3. Verifies login form availability.
+4. Logs in using problem_user.
+5. Verifies inventory navigation.
+6. Verifies the Products title.
+7. Verifies all six expected products are present.
+8. Verifies the shopping cart link is visible.
+9. Verifies the shopping cart is initially empty.
+10. Attaches the defect test environment information.
+
+Environment attachment information includes:
+
+- Username.
+- Browser project.
+- Application URL.
+- Execution timestamp.
+
+### 9.15 DEF-001 - Incorrect Product Image Detection
+
+Linked defect:
+
+`BUG-001`
+
+Related requirement:
+
+`REQ-INV-003`
+
+Target account:
+
+`problem_user`
+
+Classification:
+
+- Functional defect detection.
+- Product data integrity testing.
+- Image mapping validation.
+- Expected failure testing.
+
+Validation coverage:
+
+- Verify all six expected product cards.
+- Identify each product by its exact expected name.
+- Verify product identity and visibility.
+- Verify exactly one product image.
+- Verify image visibility.
+- Verify successful image loading.
+- Extract the actual image source.
+- Normalize the image URL pathname.
+- Retrieve the expected source from products.json.
+- Compare expected and actual image sources.
+- Collect mismatched product images.
+- Count unique actual image sources.
+- Attach image comparison information.
+- Capture a full inventory screenshot.
+- Assert that the mismatch array is empty.
+
+Expected image comparison result:
+
+```typescript
+[]
+```
+
+Actual Chromium result:
+
+An array containing six image mapping mismatches.
+
+| Metric | Expected | Actual |
+|---|---:|---:|
+| Products inspected | 6 | 6 |
+| Correct product images | 6 | 0 |
+| Incorrect product images | 0 | 6 |
+| Unique displayed images | 6 | 1 |
+| Affected product percentage | 0% | 100% |
+
+All six products display the same incorrect dog image.
+
+The image itself loads successfully.
+
+The issue is incorrect image mapping, not a broken
+image loading condition.
+
+### 9.16 DEF-001 - Affected Product Matrix
+
+| Product | Expected Image | Actual Image | Business Result |
+|---|---|---|---|
+| Sauce Labs Backpack | Backpack image | Dog image | Failed |
+| Sauce Labs Bike Light | Bike Light image | Dog image | Failed |
+| Sauce Labs Bolt T-Shirt | T-Shirt image | Dog image | Failed |
+| Sauce Labs Fleece Jacket | Fleece Jacket image | Dog image | Failed |
+| Sauce Labs Onesie | Onesie image | Dog image | Failed |
+| Test.allTheThings() T-Shirt (Red) | Red T-Shirt image | Dog image | Failed |
+
+### 9.17 DEF-001 - Business Assertion
+
+```typescript
+expect(
+  mismatchedImages,
+  'Every product should display its own expected image'
+).toEqual([]);
+```
+
+The expected assertion represents correct application
+behavior.
+
+The assertion is not modified to accept incorrect images.
+
+### 9.18 DEF-001 - Expected Failure Strategy
+
+```typescript
+const knownDefectSignature =
+  uniqueActualImages === 1 &&
+  mismatchedImages.length > 0;
+
+const correctBehavior =
+  mismatchedImages.length === 0;
+
+test.fail(
+  knownDefectSignature || correctBehavior,
+  'BUG-001: Problem user displays the same incorrect product image.'
+);
+```
+
+The expected failure annotation is applied after
+preconditions and evidence collection.
+
+If the known defect signature is reproduced, the
+business assertion fails as expected.
+
+If no image mismatches are detected, the annotated
+test unexpectedly passes its business assertion.
+
+This requires investigation and removal of the
+known-defect annotation after a verified fix.
+
+Other mismatch patterns remain unexpected failures.
+
+The current signature checks shared image sources
+and mismatches. The exact dog image asset is confirmed
+through the reviewed execution evidence rather than
+explicitly matched by the signature.
+
+### 9.19 DEF-001 - Evidence Attachments
+
+| Attachment | Purpose |
+|---|---|
+| Defect Test Environment | Identify browser, account, and execution |
+| Product Image Comparison | Compare expected and actual image sources |
+| Problem User Inventory Screenshot | Provide visual reproduction evidence |
+| Assertion Error | Identify the failed business expectation |
+| Test Steps | Identify successful preconditions and failing validation |
+
+The Chromium evidence confirms all six image
+mismatches and the duplicated dog image.
+
+Firefox and WebKit reproducibility was confirmed
+by the project owner.
+
+### 9.20 DEF-002 - Product Addition Defect Detection
+
+Linked defect:
+
+`BUG-002`
+
+Related requirement:
+
+`REQ-CART-001`
+
+Target account:
+
+`problem_user`
+
+Target product:
+
+`Sauce Labs Bolt T-Shirt`
+
+| Product Attribute | Value |
+|---|---|
+| Product ID | 1 |
+| Product Name | Sauce Labs Bolt T-Shirt |
+| Expected Price | $15.99 |
+| Initial Button | Add to cart |
+| Expected Button After Addition | Remove |
+
+Validation coverage:
+
+- Verify the target product exists exactly once.
+- Verify target product visibility.
+- Verify expected product name.
+- Verify expected product price.
+- Verify Add to cart is visible and enabled.
+- Verify Remove is initially absent.
+- Verify the initial shopping cart is empty.
+- Capture the initial inventory state.
+- Click Add to cart.
+- Verify inventory URL remains unchanged.
+- Capture the inventory state after clicking.
+- Collect Add and Remove button visibility.
+- Collect shopping cart badge values.
+- Open the shopping cart.
+- Verify cart URL and title.
+- Collect actual cart product names.
+- Compare expected and actual cart states.
+- Attach the comparison information.
+- Capture the cart screenshot.
+- Assert correct business behavior.
+
+### 9.21 DEF-002 - Expected Assertion Data
+
+```json
+{
+  "addButtonVisible": false,
+  "removeButtonVisible": true,
+  "badgeTexts": ["1"],
+  "cartProducts": ["Sauce Labs Bolt T-Shirt"]
+}
+```
+
+### 9.22 DEF-002 - Actual Assertion Data
+
+```json
+{
+  "addButtonVisible": true,
+  "removeButtonVisible": false,
+  "badgeTexts": [],
+  "cartProducts": []
+}
+```
+
+The actual result was observed in the Chromium
+assertion failure details.
+
+### 9.23 DEF-002 - Expected vs Actual Matrix
+
+| Validation | Expected | Actual | Business Result |
+|---|---|---|---|
+| Add to cart button visible | False | True | Failed |
+| Remove button visible | True | False | Failed |
+| Cart badge | 1 | Absent | Failed |
+| Cart item count | 1 | 0 | Failed |
+| Target product in cart | Present | Absent | Failed |
+
+The customer cannot proceed to checkout with the
+affected product because it is not added to the cart.
+
+### 9.24 DEF-002 - Business Assertion
+
+```typescript
+expect(
+  actualResult,
+  'Adding an eligible product should update the button, badge and cart contents'
+).toEqual(expectedResult);
+```
+
+The expected result represents a successful shopping
+cart operation.
+
+The empty cart is not accepted as correct application
+behavior.
+
+### 9.25 DEF-002 - Expected Failure Strategy
+
+```typescript
+const knownDefectSignature =
+  actualResult.addButtonVisible &&
+  !actualResult.removeButtonVisible &&
+  actualResult.badgeTexts.length === 0 &&
+  actualResult.cartProducts.length === 0;
+
+const correctBehavior =
+  !actualResult.addButtonVisible &&
+  actualResult.removeButtonVisible &&
+  actualResult.badgeTexts.length === 1 &&
+  actualResult.badgeTexts[0] === '1' &&
+  actualResult.cartProducts.length === 1 &&
+  actualResult.cartProducts[0] ===
+    boltTShirt.name;
+
+test.fail(
+  knownDefectSignature || correctBehavior,
+  'BUG-002: Problem user cannot add Sauce Labs Bolt T-Shirt to the cart.'
+);
+```
+
+Only the known defect signature or the fully corrected
+business result activates the expected failure annotation.
+
+Unrelated state mismatches remain unexpected failures.
+
+### 9.26 DEF-002 - Evidence Attachments
+
+| Attachment | Purpose |
+|---|---|
+| Defect Test Environment | Identify execution environment |
+| Before Adding Bolt T-Shirt | Capture initial product state |
+| After Clicking Add to Cart | Capture post-action inventory state |
+| Add to Cart Defect Comparison | Compare expected and actual state |
+| Cart Contents After Add Attempt | Capture actual cart contents |
+| Assertion Error | Identify the failed business assertion |
+| Test Steps | Identify successful interactions and final failure |
+
+The Chromium assertion comparison and test steps
+were reviewed.
+
+The original application screenshot thumbnails did not
+render in the supplied DEF-002 report screenshot.
+
+The assertion data nevertheless confirms the unchanged
+button state, absent badge, and empty cart.
+
+Firefox and WebKit reproducibility was confirmed
+by the project owner.
+
+### 9.27 Expected Failure Versus Unexpected Failure
+
+| Outcome | Meaning |
+|---|---|
+| Normal Pass | Application behavior matches expectations |
+| Expected Failure | Known application defect is reproduced |
+| Unexpected Pass | Known defect may have been corrected |
+| Unexpected Failure | New defect, automation issue, or environment issue requires investigation |
+| Skipped Test | Test does not execute |
+
+The defect suite uses test.fail() rather than
+test.skip() because defect reproduction must remain
+part of the execution.
+
+The expected failure annotation is applied immediately
+before the relevant business assertion.
+
+Authentication, navigation, locator, and evidence
+collection failures occurring earlier in the test
+are not intentionally accepted as known defect outcomes.
+
+This strategy reduces the risk of hiding unrelated
+automation failures.
+
+### 9.28 Cross-Browser Execution Results
+
+| Test ID | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| MENU-001 | Passed | Passed | Passed |
+| MENU-002 | Passed | Passed | Passed |
+| MENU-003 | Passed | Passed | Passed |
+| MENU-004 | Passed | Passed | Passed |
+| MENU-005 | Passed | Passed | Passed |
+| DEF-001 | Expected Failure | Expected Failure | Expected Failure |
+| DEF-002 | Expected Failure | Expected Failure | Expected Failure |
+
+Detailed Chromium defect evidence was reviewed.
+
+Firefox and WebKit defect reproduction outcomes
+were confirmed by the project owner and are consistent
+with the successful aggregate regression result.
+
+### 9.29 Recorded Menu Execution Durations
+
+| Test ID | Chromium | Firefox | WebKit |
+|---|---:|---:|---:|
+| MENU-001 | 5.5s | 8.8s | 7.2s |
+| MENU-002 | 5.6s | 8.1s | 7.3s |
+| MENU-003 | 3.7s | 7.0s | 5.1s |
+| MENU-004 | 6.6s | 11.7s | 10.3s |
+| MENU-005 | 2.7s | 4.8s | 4.4s |
+
+### 9.30 Recorded Defect Execution Durations
+
+| Test ID | Chromium | Firefox | WebKit |
+|---|---:|---:|---:|
+| DEF-001 | 2.7s | 6.0s | 3.7s |
+| DEF-002 | 2.0s | 4.9s | 3.1s |
+
+These durations were recorded in the supplied
+Playwright HTML report listing.
+
+They describe a specific regression execution
+and are not formal performance benchmarks.
+
+### 9.31 Module Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Planned Scenarios | 7 |
+| Automated Scenarios | 7 |
+| Menu and Navigation Scenarios | 5 |
+| Defect Detection Scenarios | 2 |
+| Browser Engines | 3 |
+| Normal Passed Executions | 15 |
+| Expected Defect Failure Executions | 6 |
+| Total Business Executions | 21 |
+| Successful Playwright Outcomes | 21 |
+| Unexpected Failures | 0 |
+| Confirmed Unique Defects | 2 |
+| Module Automation Coverage | 100% |
+
+Authentication setup is excluded from the module's
+business scenario count.
+
+### 9.32 Requirement Traceability Matrix
+
+| Requirement ID | Requirement | Test ID | Coverage | Business Result |
+|---|---|---|---|---|
+| REQ-MENU-001 | Allow the menu to open, display all options, and close | MENU-001 | Covered | Passed |
+| REQ-MENU-002 | Navigate to inventory without losing cart contents | MENU-002 | Covered | Passed |
+| REQ-MENU-003 | Provide the correct About link destination | MENU-003 | Covered | Passed |
+| REQ-MENU-004 | Reset the shopping cart and restore its empty state | MENU-004 | Covered | Passed |
+| REQ-MENU-005 | Prevent protected inventory access after logout | MENU-005 | Covered | Passed |
+| REQ-INV-003 | Display correct product images for the tested user account | DEF-001 | Covered | Failed - BUG-001 |
+| REQ-CART-001 | Allow successful addition of an eligible product | DEF-002 | Covered | Failed - BUG-002 |
+
+DEF-001 and DEF-002 reuse existing functional
+requirements instead of introducing separate
+business requirements solely for defective behavior.
+
+### 9.33 Framework Implementation
+
+| File | Responsibility |
+|---|---|
+| components/Menu.ts | Reusable menu locators and actions |
+| tests/menu/menu.spec.ts | Five standard menu and navigation scenarios |
+| tests/defects/defects.spec.ts | Two dedicated known-defect scenarios |
+| fixtures/testFixtures.ts | Reused existing custom fixtures |
+| test-data/users.json | Reused existing demonstration user data |
+| test-data/products.json | Reused expected product information |
+| pages/LoginPage.ts | Reused direct login and login error validation |
+| pages/InventoryPage.ts | Reused product identification and cart actions |
+| pages/CartPage.ts | Reused actual cart content validation |
+| components/ShoppingCart.ts | Reused shopping cart navigation and badge |
+
+### 9.34 Menu Component Methods
+
+| Method | Responsibility |
+|---|---|
+| open() | Open the application menu |
+| close() | Close the application menu |
+| goToAllItems() | Navigate to complete inventory |
+| goToAbout() | Follow the About link |
+| resetAppState() | Reset shopping cart state |
+| logout() | End the current authenticated session |
+
+The About test validates href without calling
+goToAbout() to load the external website.
+
+Existing menuButton, logoutLink, open(), and logout()
+interfaces are preserved for authentication tests.
+
+### 9.35 Reusable Menu Assertion Helpers
+
+| Helper Function | Responsibility |
+|---|---|
+| getProductById() | Retrieve expected product information |
+| verifyInventoryPage() | Validate inventory readiness |
+| verifyCartBadge() | Validate cart badge state |
+| verifyMenuOptions() | Validate all four menu options |
+| verifyMenuClosed() | Validate closed menu state |
+| addSelectedProducts() | Prepare two-product cart |
+| verifyCartContents() | Validate expected cart products |
+| verifyInventoryProductStates() | Validate product-specific button states |
+
+### 9.36 Refactoring and Optimization
+
+- Extended the reusable Menu component.
+- Preserved existing authentication compatibility.
+- Added five menu and navigation tests.
+- Added two dedicated defect detection tests.
+- Separated standard and defective user accounts.
+- Reused existing Page Objects and fixtures.
+- Reused centralized JSON datasets.
+- Used explicit empty storage state for defect tests.
+- Used conditional expected failure annotations.
+- Preserved correct business assertions.
+- Added expected versus actual evidence attachments.
+- Added product image source comparison.
+- Added screenshot evidence collection.
+- Added defect environment information.
+- Added defect-specific test tagging.
+- Preserved all previous 38 business scenarios.
+- Completed all 45 planned scenarios.
+
+### 9.37 Scope Limitations
+
+- Actual external website availability is not tested.
+- Full external About navigation is not independently tested.
+- Immediate inventory button restoration after Reset App State
+  is observational rather than an asserted requirement.
+- Special-user defect detection covers two selected defects.
+- All possible defects associated with problem_user are not tested.
+- Other special SauceDemo accounts are outside the selected scope.
+- Defect reproduction is not claimed across every OS or device.
+- No additional application defect is included in the final register.
+
+The defined Phase 7 scope contains five menu scenarios
+and two defect detection scenarios.
+
+---
+
+## 10. Confirmed Application Defects
+
+### 10.1 Defect Register
+
+| Bug ID | Title | Module | Severity | Priority | Linked Test | Status |
+|---|---|---|---|---|---|---|
+| BUG-001 | All six inventory products display the same incorrect dog image for problem user | Inventory | Medium | High | DEF-001 | Open - Confirmed |
+| BUG-002 | Clicking Add to cart for Sauce Labs Bolt T-Shirt does not add the product for problem user | Shopping Cart | High | High | DEF-002 | Open - Confirmed |
+
+Total confirmed unique application defects:
+
+`2`
+
+Both defects are intentionally introduced demonstration
+defects associated with the SauceDemo problem_user account.
+
+They are documented as reproduced application behavior
+for software testing practice and portfolio purposes.
+
+### 10.2 Severity Distribution
+
+| Severity | Count |
+|---|---:|
+| Critical | 0 |
+| High | 1 |
+| Medium | 1 |
+| Low | 0 |
+| **Total** | **2** |
+
+### 10.3 Priority Distribution
+
+| Priority | Count |
+|---|---:|
+| High | 2 |
+| Medium | 0 |
+| Low | 0 |
+| **Total** | **2** |
+
+Severity and priority are portfolio-project assessments
+based on the observed functional and business impact.
+
+### 10.4 Defect Cross-Browser Reproduction Matrix
+
+| Bug ID | Chromium | Firefox | WebKit | Affected Browser Engines |
+|---|---|---|---|---:|
+| BUG-001 | Reproduced | Reproduced | Reproduced | 3 |
+| BUG-002 | Reproduced | Reproduced | Reproduced | 3 |
+
+Chromium assertion and execution evidence was reviewed.
+
+Firefox and WebKit reproduction was confirmed by
+the project owner.
+
+### 10.5 Unique Defects Versus Defect Executions
+
+| Metric | Count |
+|---|---:|
+| Unique Defect IDs | 2 |
+| Browser Engines | 3 |
+| Defect Detection Executions | 6 |
+| Confirmed Defect Reproductions | 6 |
+| Unexpected Defect Test Failures | 0 |
+
+Calculation:
+
+`2 unique defects x 3 browser engines = 6 defect executions`
+
+The six reproductions represent two unique defects,
+not six different application defects.
+
+### 10.6 BUG-001 - Inventory Image Mapping
+
+| Field | Details |
+|---|---|
+| Bug ID | BUG-001 |
+| User | problem_user |
+| Affected Page | /inventory.html |
+| Linked Test | DEF-001 |
+| Related Requirement | REQ-INV-003 |
+| Severity | Medium |
+| Priority | High |
+| Products Inspected | 6 |
+| Incorrect Product Images | 6 |
+| Unique Actual Images | 1 |
+| Affected Product Percentage | 100% |
+| Status | Open - Confirmed |
+
+Expected behavior:
+
+Every inventory product displays its own corresponding
+product image.
+
+Actual behavior:
+
+All six inventory products display the same incorrect
+dog image.
+
+Business impact:
+
+- Incorrect product identification.
+- Misleading product presentation.
+- Reduced catalog reliability.
+- Potential customer confusion.
+
+Detailed bug report:
+
+[BUG-001](bug-reports/BUG-001.md)
+
+### 10.7 BUG-002 - Product Addition Failure
+
+| Field | Details |
+|---|---|
+| Bug ID | BUG-002 |
+| User | problem_user |
+| Affected Pages | /inventory.html, /cart.html |
+| Linked Test | DEF-002 |
+| Related Requirement | REQ-CART-001 |
+| Product | Sauce Labs Bolt T-Shirt |
+| Product ID | 1 |
+| Severity | High |
+| Priority | High |
+| Expected Cart Item Count | 1 |
+| Actual Cart Item Count | 0 |
+| Status | Open - Confirmed |
+
+Expected behavior:
+
+Clicking Add to cart adds the selected product,
+changes the button to Remove, and displays cart badge 1.
+
+Actual behavior:
+
+The Add to cart button remains visible, the Remove
+button does not appear, the badge is absent, and
+the shopping cart remains empty.
+
+Business impact:
+
+- Prevents purchasing the affected product.
+- Interrupts an essential e-commerce workflow.
+- Creates a misleading interactive button state.
+- May result in lost sales.
+
+Detailed bug report:
+
+[BUG-002](bug-reports/BUG-002.md)
+
+### 10.8 Defect Evidence Status
+
+| Evidence | BUG-001 | BUG-002 |
+|---|---|---|
+| Chromium expected failure annotation | Reviewed | Reviewed |
+| Chromium assertion failure details | Reviewed | Reviewed |
+| Chromium execution steps | Reviewed | Reviewed |
+| Original application screenshot | Reviewed | Not visually reviewed |
+| Firefox reproduction | Owner-confirmed | Owner-confirmed |
+| WebKit reproduction | Owner-confirmed | Owner-confirmed |
+| Detailed Markdown bug report | Prepared | Prepared |
+| Resolution verified | No | No |
+
+Original evidence files should be retained separately
+from the generated Playwright report.
+
+Repository screenshot storage is not confirmed by
+this document.
+
+### 10.9 Defect Lifecycle Status
+
+Both defects have been:
+
+- Identified through automated testing.
+- Reproduced.
+- Compared against correct business requirements.
+- Classified by severity and priority.
+- Linked to automated test IDs.
+- Documented in professional defect reports.
+
+Neither defect has been verified as resolved.
+
+The project does not modify the external SauceDemo
+application to fix intentionally introduced defects.
+
+### 10.10 Defect Retesting Strategy
+
+After an application fix:
+
+1. Execute the affected defect scenario.
+2. Verify correct business behavior.
+3. Review the unexpected pass outcome.
+4. Confirm the original defect no longer reproduces.
+5. Remove the expected failure annotation.
+6. Execute the scenario again.
+7. Execute related standard-user regression tests.
+8. Perform cross-browser retesting.
+9. Update the defect register.
+10. Close the defect only after verified resolution.
+
+---
+
+## 11. Dependency Security and Faker.js Integration
+
+### 11.1 Dependency Configuration
 
 | Property | Value |
 |---|---|
 | Package | @faker-js/faker |
-| Initial Version | 9.9.0 |
-| Installed Version | 10.6.0 |
+| Initial Installed Version | 9.9.0 |
+| Current Installed Version | 10.6.0 |
 | Dependency Type | Development Dependency |
 | Version Strategy | Exact Version Pinning |
 | Security Verification | npm audit |
 
-### 9.3 Identified Vulnerability
+### 11.2 Identified Dependency Vulnerability
 
 | Field | Details |
 |---|---|
 | Issue ID | TECH-DEP-001 |
 | Affected Package | @faker-js/faker |
-| Initial Installed Version | 9.9.0 |
+| Initial Version | 9.9.0 |
 | Affected Range Reported by npm | 10.4.0 and earlier |
 | Severity | High |
 | Vulnerability Category | Arbitrary code execution |
 | Affected Function | helpers.fake |
 | Advisory ID | GHSA-qxc2-j82w-r537 |
-| Resolution | Upgrade to Faker.js 10.6.0 |
+| Resolution | Upgrade Faker.js to 10.6.0 |
 | Status | Resolved at recorded audit |
 
-Advisory reference:
+Advisory:
 
 https://github.com/advisories/GHSA-qxc2-j82w-r537
 
-The framework does not currently use helpers.fake().
+The automation framework does not currently use
+helpers.fake().
 
-No exploitation of the vulnerability was attempted.
+No exploitation was attempted.
 
-This was an automation framework dependency issue,
-not a confirmed SauceDemo application defect.
+This dependency security issue is separate from the
+two confirmed SauceDemo application defects.
 
-### 9.4 Initial Installation
+### 11.3 Initial Installation
 
 ```powershell
 npm install --save-dev --save-exact @faker-js/faker@9.9.0
@@ -2183,21 +3015,19 @@ npm install --save-dev --save-exact @faker-js/faker@9.9.0
 Observed result:
 
 ```text
-added 1 package, and audited 8 packages in 4s
-
 1 high severity vulnerability
 ```
 
-### 9.5 Vulnerability Investigation
+### 11.4 Vulnerability Investigation
 
 ```powershell
 npm audit
 ```
 
-Observed audit details:
+Recorded audit details:
 
 ```text
-@faker-js/faker  <=10.4.0
+@faker-js/faker <=10.4.0
 Severity: high
 
 Faker: helpers.fake exploitable into arbritary code execution
@@ -2210,26 +3040,26 @@ which is a breaking change
 1 high severity vulnerability
 ```
 
-### 9.6 Resolution
+### 11.5 Resolution Strategy
 
-The affected package was explicitly upgraded:
+Executed targeted upgrade:
 
 ```powershell
 npm install --save-dev --save-exact @faker-js/faker@10.6.0
 ```
 
-Reasons for the targeted upgrade:
+Reasons for selecting a targeted upgrade:
 
 - Address the identified vulnerable dependency.
 - Avoid unnecessary unrelated dependency changes.
-- Make the upgraded package version explicit.
-- Preserve reproducible installations.
-- Review compatibility after the major-version upgrade.
+- Make the upgraded version explicit.
+- Maintain reproducible dependency installation.
+- Verify compatibility after the major-version upgrade.
 - Preserve existing automation functionality.
 
 The unrestricted forced audit fix was not used.
 
-### 9.7 Observed Security Result
+### 11.6 Observed Security Result
 
 ```text
 changed 1 package, and audited 8 packages in 1s
@@ -2244,12 +3074,12 @@ found 0 vulnerabilities
 | Faker.js Version | 9.9.0 | 10.6.0 |
 
 The zero-vulnerability result reflects the recorded
-dependency tree and advisory database at the time.
+dependency tree and advisory database at that time.
 
 It does not guarantee that future vulnerabilities
 will not be discovered.
 
-### 9.8 Compatibility Verification
+### 11.7 Compatibility Verification
 
 | Verification | Method | Result |
 |---|---|---|
@@ -2257,61 +3087,46 @@ will not be discovered.
 | Dependency security | npm audit | 0 reported at recorded audit |
 | TypeScript compatibility | npx tsc --noEmit | Completion confirmed |
 | Runtime compatibility | Node.js smoke check | Completion confirmed |
-| First name generation | faker.person.firstName() | Completion confirmed |
-| Last name generation | faker.person.lastName() | Completion confirmed |
-| Postal code generation | faker.location.zipCode() | Completion confirmed |
-| Framework regression | npx playwright test | Completion confirmed |
+| Dynamic name generation | Faker person methods | Confirmed |
+| Postal code generation | Faker location method | Confirmed |
+| Framework regression | npx playwright test | Successful execution recorded |
 
-The security result was directly observed in shared
-terminal output.
-
-Other compatibility and regression results are based
-on local completion confirmations.
-
-### 9.9 Runtime Verification Command
+### 11.8 Runtime Verification Command
 
 ```powershell
 node -e "const { faker } = require('@faker-js/faker'); console.log({ firstName: faker.person.firstName(), lastName: faker.person.lastName(), postalCode: faker.location.zipCode('#####') });"
 ```
 
-Illustrative result:
+Actual synthetic values vary between executions.
 
-```text
-{
-  firstName: 'James',
-  lastName: 'Smith',
-  postalCode: '58321'
-}
-```
-
-Actual synthetic values vary across executions.
-
-### 9.10 Dependency Maintenance Policy
+### 11.9 Dependency Maintenance Policy
 
 - Maintain explicit dependency versions where appropriate.
 - Commit package.json and package-lock.json together.
 - Review dependency upgrade release notes.
 - Execute npm audit periodically.
-- Investigate reported vulnerabilities.
+- Investigate identified vulnerabilities.
 - Avoid blindly using npm audit fix --force.
-- Validate TypeScript compilation after dependency changes.
-- Verify runtime compatibility after major-version upgrades.
-- Execute regression tests.
+- Verify TypeScript after dependency changes.
+- Verify runtime compatibility after major upgrades.
+- Execute cross-browser regression.
 - Use npm ci for reproducible CI and Docker installations.
 
-No additional dependency was required during Phase 6.
+No additional package was required during Phase 6
+or Phase 7.
 
-A fresh Phase 6 audit output has not been attached to
-this document. The last directly observed audit result
-remains zero reported vulnerabilities.
+A fresh Phase 7 audit output has not been supplied.
+
+The last directly observed audit result remains
+zero reported vulnerabilities.
 
 ---
 
-## 10. Consolidated Execution Summary
+## 12. Consolidated Execution Summary
 
-### 10.1 Module Execution Results
+### 12.1 Module Execution Results
 
-| Module | Business Scenarios | Chromium | Firefox | WebKit | Total Executions |
+| Module | Scenarios | Chromium | Firefox | WebKit | Executions |
 |---|---:|---:|---:|---:|---:|
 | Authentication | 8 | 8 | 8 | 8 | 24 |
 | Inventory and Sorting | 7 | 7 | 7 | 7 | 21 |
@@ -2319,46 +3134,89 @@ remains zero reported vulnerabilities.
 | Shopping Cart | 6 | 6 | 6 | 6 | 18 |
 | Checkout Information | 6 | 6 | 6 | 6 | 18 |
 | Checkout Overview and Completion | 6 | 6 | 6 | 6 | 18 |
-| **Total** | **38** | **38** | **38** | **38** | **114** |
+| Menu and Navigation | 5 | 5 | 5 | 5 | 15 |
+| Defect Detection | 2 | 2 | 2 | 2 | 6 |
+| **Total Business Executions** | **45** | **45** | **45** | **45** | **135** |
 
-### 10.2 Overall Regression Results
+Authentication setup:
 
-| Metric | Result |
+`1 additional execution`
+
+Final execution count:
+
+`135 + 1 = 136`
+
+### 12.2 Actual Final Terminal Output
+
+Execution command:
+
+```powershell
+npx playwright test
+```
+
+Recorded terminal result:
+
+```text
+Running 136 tests using 6 workers
+  136 passed (2.6m)
+
+To open last HTML report run:
+
+  npx playwright show-report
+```
+
+The terminal result was provided after completing
+Phase 7 implementation.
+
+### 12.3 Browser-Specific Execution Summary
+
+| Browser Engine | Normal Business Passes | Expected Failures | Unexpected Failures | Total Business Executions |
+|---|---:|---:|---:|---:|
+| Chromium | 43 | 2 | 0 | 45 |
+| Firefox | 43 | 2 | 0 | 45 |
+| WebKit | 43 | 2 | 0 | 45 |
+| **Total** | **129** | **6** | **0** | **135** |
+
+The authentication setup execution is counted separately.
+
+### 12.4 Final Regression Outcome Classification
+
+| Outcome | Count |
 |---|---:|
-| Planned Business Scenarios | 45 |
-| Automated Business Scenarios | 38 |
-| Remaining Business Scenarios | 7 |
-| Overall Scenario Automation Coverage | 84.44% |
-| Completed Functional Modules | 6 |
-| Browser Engines | 3 |
-| Business Test Executions | 114 |
-| Authentication Setup Executions | 1 |
-| Total Reported Executions | 115 |
-| Reported Passed Executions | 115 |
-| Reported Failed Executions | 0 |
-| Reported Pass Rate | 100% |
+| Normal Business Passed Executions | 129 |
+| Authentication Setup Passed Execution | 1 |
+| Total Normal Passed Executions | 130 |
+| Expected Defect Failures | 6 |
+| Unexpected Failures | 0 |
+| Successful Playwright Outcomes | 136 |
+| Total Executions | 136 |
 
-### 10.3 Execution Count Calculation
+Playwright includes expected failures in successful
+test outcomes when the expected failure condition
+is satisfied.
 
-- Authentication: 8 x 3 = 24.
-- Inventory and Sorting: 7 x 3 = 21.
-- Product Details: 5 x 3 = 15.
-- Shopping Cart: 6 x 3 = 18.
-- Checkout Information: 6 x 3 = 18.
-- Checkout Overview and Completion: 6 x 3 = 18.
+Therefore:
 
-Total business executions:
+`136 successful test outcomes != 136 correct application behaviors`
 
-`24 + 21 + 15 + 18 + 18 + 18 = 114`
+### 12.5 Execution Outcome Metrics
 
-Total executions including authentication setup:
+| Metric | Calculation | Result |
+|---|---|---:|
+| Planned Scenario Automation Coverage | 45 / 45 x 100 | 100% |
+| Successful Playwright Outcome Rate | 136 / 136 x 100 | 100% |
+| Standard Functional Pass Rate | 129 / 129 x 100 | 100% |
+| Business Assertion Pass Rate Across All Executions | 129 / 135 x 100 | 95.56% |
+| Known Defect Failure Share | 6 / 135 x 100 | 4.44% |
+| Unexpected Failure Rate | 0 / 136 x 100 | 0% |
 
-`114 + 1 = 115`
+Authentication setup is excluded from business
+assertion metrics.
 
-Authentication setup is a framework prerequisite,
-not a separate business test scenario.
+These metrics must not be interpreted as evidence
+that the entire application is defect-free.
 
-### 10.4 Execution Growth by Phase
+### 12.6 Execution Growth by Phase
 
 | Phase | Automated Scenarios | Business Executions | Setup | Total Executions |
 |---|---:|---:|---:|---:|
@@ -2368,81 +3226,96 @@ not a separate business test scenario.
 | Phase 4 | 26 | 78 | 1 | 79 |
 | Phase 5 | 32 | 96 | 1 | 97 |
 | Phase 6 | 38 | 114 | 1 | 115 |
+| Phase 7 | 45 | 135 | 1 | 136 |
 
-The setup-inclusive counts use the current
+Historical setup-inclusive counts use the current
 authentication setup execution model.
 
-### 10.5 Execution Evidence
+### 12.7 Execution Evidence
 
-Execution status is based on local completion confirmations.
+Evidence reviewed:
 
-The complete final regression terminal output and
-browser-specific HTML report have not been independently
-reviewed for this documentation update.
+- Final terminal regression output.
+- Full HTML report test listing.
+- Registered test IDs and browser projects.
+- Browser-specific scenario execution durations.
+- Chromium DEF-001 expected failure annotation.
+- Chromium DEF-001 assertion mismatch details.
+- Chromium DEF-001 execution steps.
+- Full inventory screenshot showing incorrect images.
+- Chromium DEF-002 expected failure annotation.
+- Chromium DEF-002 expected versus actual assertion data.
+- Chromium DEF-002 execution steps.
 
-Execution artifacts to retain:
+Firefox and WebKit individual defect reproduction
+was additionally confirmed by the project owner.
 
-- Playwright HTML reports.
-- Terminal execution logs.
-- Failure screenshots.
-- Failure videos.
-- Playwright traces.
-- Generated customer data attachments.
-- Submitted invalid customer data attachments.
-- Expected order summary attachments.
-- npm audit output.
-- Git commit history.
-- Future CI execution artifacts.
+### 12.8 Execution Performance Context
 
-Reported pass rates do not guarantee future execution success.
+| Metric | Recorded Result |
+|---|---|
+| Total Executions | 136 |
+| Parallel Workers | 6 |
+| Browser Engines | 3 |
+| Overall Duration | 2.6 minutes |
+| Unexpected Failures | 0 |
+
+Execution duration depends on:
+
+- Hardware resources.
+- Browser engine.
+- Network conditions.
+- Application response time.
+- Worker allocation.
+- Test complexity.
+- Reporting overhead.
+
+A single regression duration is not sufficient
+to establish a performance benchmark or long-term
+test stability metric.
 
 ---
 
-## 11. Test Execution Strategy
+## 13. Test Execution Strategy
 
-### 11.1 Browser Coverage
-
-| Browser | Authentication | Inventory | Details | Cart | Checkout Info | Checkout Overview |
-|---|---|---|---|---|---|---|
-| Chromium | Covered | Covered | Covered | Covered | Covered | Covered |
-| Firefox | Covered | Covered | Covered | Covered | Covered | Covered |
-| WebKit | Covered | Covered | Covered | Covered | Covered | Covered |
-
-### 11.2 Playwright Project Configuration
+### 13.1 Playwright Project Configuration
 
 | Project | Responsibility |
 |---|---|
 | setup | Generate authenticated storage state |
-| chromium | Execute isolated authentication tests |
-| firefox | Execute isolated authentication tests |
-| webkit | Execute isolated authentication tests |
-| chromium-authenticated | Execute authenticated business tests |
-| firefox-authenticated | Execute authenticated business tests |
-| webkit-authenticated | Execute authenticated business tests |
+| chromium | Isolated authentication and defect tests |
+| firefox | Isolated authentication and defect tests |
+| webkit | Isolated authentication and defect tests |
+| chromium-authenticated | Authenticated standard business tests |
+| firefox-authenticated | Authenticated standard business tests |
+| webkit-authenticated | Authenticated standard business tests |
 
-Authenticated browser projects depend on the setup project.
+Authenticated browser projects depend on the
+authentication setup project.
 
-Authentication storage state:
+Storage state location:
 
 `playwright/.auth/standard-user.json`
 
-Authentication state files must remain excluded
+Generated authentication state must remain excluded
 from version control.
 
-### 11.3 Test Isolation Strategy
+### 13.2 Test Isolation Strategy
 
 - Authentication tests use fresh browser contexts.
-- Authenticated tests reuse generated storage state.
+- Standard business tests reuse authenticated storage state.
+- Defect tests use explicitly empty storage state.
+- Defect tests log in using problem_user.
 - Every business test receives an independent context.
-- Tests do not share cart contents.
-- Every cart and checkout test establishes its own preconditions.
-- Empty initial cart state is validated before adding products.
-- Customer data is generated through a test-scoped fixture.
-- Negative data does not mutate the original valid data.
-- Expected order totals are derived from static expected data.
-- Test execution does not require a fixed business test order.
+- Tests do not share shopping cart mutations.
+- Cart and checkout tests establish their own preconditions.
+- Empty initial cart state is verified before additions.
+- Customer data is generated per test fixture instance.
+- Negative data does not mutate original valid data.
+- Expected financial results come from static expected data.
+- No fixed business test execution order is required.
 
-### 11.4 Test Classification
+### 13.3 Test Classification
 
 | Classification | Status |
 |---|---|
@@ -2453,7 +3326,7 @@ from version control.
 | Regression Testing | Implemented |
 | Cross-Browser Testing | Implemented |
 | JSON Data-Driven Testing | Implemented |
-| Dynamic Data Generation | Implemented |
+| Dynamic Test Data Generation | Implemented |
 | Image Integrity Testing | Implemented |
 | Navigation Testing | Implemented |
 | State Transition Testing | Implemented |
@@ -2466,121 +3339,159 @@ from version control.
 | Order Confirmation Testing | Implemented |
 | Post-Purchase State Validation | Implemented |
 | Authenticated Purchase E2E Testing | Implemented |
+| Menu and Navigation Testing | Implemented |
+| Authorization After Logout | Implemented |
+| Dedicated Defect Detection | Implemented |
+| Expected Failure Testing | Implemented |
 | Dependency Security Verification | Performed |
-| Dedicated Defect Detection | Planned |
 | API Testing | Outside Current Scope |
 | Performance Testing | Outside Current Scope |
 | Application Security Testing | Outside Current Scope |
 
-### 11.5 Test Design Techniques
+### 13.4 Test Design Techniques
 
 | Technique | Application |
 |---|---|
-| Positive Testing | Valid login and purchase progression |
-| Negative Testing | Invalid credentials and missing required fields |
-| State Transition Testing | Cart additions, removals, cancellation, and reset |
-| JSON Data-Driven Testing | Product and authentication baselines |
+| Positive Testing | Valid authentication and successful purchase |
+| Negative Testing | Invalid credentials and missing checkout fields |
+| State Transition Testing | Cart changes, menu opening, cancellation, and reset |
+| JSON Data-Driven Testing | Product and authentication data |
 | Dynamic Data Generation | Faker-generated customer information |
 | Equivalence Partitioning | Empty and non-empty required inputs |
-| Boundary-Oriented Checks | Empty, single-item, and full catalog carts |
+| Boundary-Oriented Checks | Empty, single-item, and full-catalog cart states |
 | Requirement-Based Testing | Requirement-to-test traceability |
 | Recovery Testing | Correcting invalid checkout information |
-| Independent Expected Result Calculation | Subtotal, tax, and total verification |
-| End-to-End Workflow Testing | Authenticated inventory-to-order-completion flow |
-| Regression Testing | Re-execution following framework changes |
+| Independent Expected Result Calculation | Financial verification |
+| End-to-End Workflow Testing | Authenticated purchase workflow |
+| Defect-Oriented Testing | Known problem_user behaviors |
+| Expected vs Actual Comparison | Product image and cart addition defects |
+| Regression Testing | Re-execution after framework changes |
 
-Complete boundary value analysis for checkout field
-lengths and tax rounding is not claimed.
+Complete boundary value analysis for input length
+or tax rounding is not claimed.
+
+### 13.5 Test Tag Strategy
+
+| Tag | Purpose |
+|---|---|
+| @smoke | Selected critical business functionality |
+| @regression | Standard functional regression coverage |
+| @negative | Selected negative authentication scenarios |
+| @e2e | Complete authenticated purchase workflow |
+| @defect | Dedicated known-defect detection |
+
+Not every negative scenario currently uses the
+@negative tag.
+
+Tag consistency may be reviewed during global
+framework optimization.
+
+### 13.6 Defect Test Execution Policy
+
+- Known defects remain executable.
+- Correct business assertions are preserved.
+- Expected failure annotations are explicitly documented.
+- Unrelated failures remain investigation candidates.
+- Unexpected passes trigger defect retesting.
+- Defect detection is separated from standard-user execution.
+- Unique defects are counted separately from browser executions.
 
 ---
 
-## 12. Framework Structure and Components
+## 14. Framework Structure and Components
 
-### 12.1 Page Objects
+### 14.1 Page Objects
 
 | File | Responsibility | Status |
 |---|---|---|
 | pages/LoginPage.ts | Authentication locators and actions | Implemented |
-| pages/InventoryPage.ts | Inventory, sorting, navigation, and cart actions | Implemented |
+| pages/InventoryPage.ts | Inventory, sorting, navigation, and product actions | Implemented |
 | pages/ProductDetailsPage.ts | Product details and cart actions | Implemented |
-| pages/CartPage.ts | Cart item management and checkout navigation | Implemented |
-| pages/CheckoutInformationPage.ts | Checkout form and error interactions | Implemented |
-| pages/CheckoutOverviewPage.ts | Order summary and checkout completion actions | Implemented |
+| pages/CartPage.ts | Cart item management and navigation | Implemented |
+| pages/CheckoutInformationPage.ts | Checkout form and validation actions | Implemented |
+| pages/CheckoutOverviewPage.ts | Order summary and purchase completion actions | Implemented |
 | pages/CheckoutCompletePage.ts | Confirmation and Back Home navigation | Implemented |
 
 Total Page Objects:
 
 `7`
 
-### 12.2 Reusable Components
+### 14.2 Reusable Components
 
 | File | Responsibility |
 |---|---|
-| components/Menu.ts | Reusable menu interactions |
-| components/ShoppingCart.ts | Shared cart link, badge, and navigation |
+| components/Menu.ts | Application menu interactions |
+| components/ShoppingCart.ts | Cart link, badge, and navigation |
 
 Total reusable components:
 
 `2`
 
-### 12.3 Test Data
+### 14.3 Test Data
 
 | File | Responsibility |
 |---|---|
-| test-data/users.json | Authentication test data |
-| test-data/products.json | Expected product catalog |
+| test-data/users.json | Demonstration user credentials and authentication test data |
+| test-data/products.json | Independent expected product catalog |
 | test-data/customerFactory.ts | Synthetic customer data generation |
+
+Total test data files:
+
+`3`
 
 Static data provides expected application baselines.
 
-Dynamic data provides synthetic customer form inputs.
+Dynamic data provides synthetic customer inputs.
 
-### 12.4 Utility Functions
+### 14.4 Utility Functions
 
 | File | Responsibility |
 |---|---|
-| utils/priceCalculator.ts | Expected financial calculations and currency formatting |
+| utils/priceCalculator.ts | Financial calculations and currency formatting |
 
-### 12.5 Custom Fixtures
+### 14.5 Custom Fixtures
 
 | Fixture | Responsibility |
 |---|---|
-| loginPage | Provide LoginPage |
-| menu | Provide Menu component |
-| inventoryPage | Provide InventoryPage |
-| productDetailsPage | Provide ProductDetailsPage |
-| shoppingCart | Provide ShoppingCart component |
-| cartPage | Provide CartPage |
-| checkoutInformationPage | Provide CheckoutInformationPage |
-| checkoutOverviewPage | Provide CheckoutOverviewPage |
-| checkoutCompletePage | Provide CheckoutCompletePage |
-| customerData | Provide generated customer information |
+| loginPage | Provide LoginPage instance |
+| menu | Provide Menu component instance |
+| inventoryPage | Provide InventoryPage instance |
+| productDetailsPage | Provide ProductDetailsPage instance |
+| shoppingCart | Provide ShoppingCart component instance |
+| cartPage | Provide CartPage instance |
+| checkoutInformationPage | Provide CheckoutInformationPage instance |
+| checkoutOverviewPage | Provide CheckoutOverviewPage instance |
+| checkoutCompletePage | Provide CheckoutCompletePage instance |
+| customerData | Provide generated synthetic customer information |
 
 Total custom fixtures:
 
 `10`
 
-Fixture definition file:
+Fixture definitions:
 
 `fixtures/testFixtures.ts`
 
-### 12.6 Current Test Suites
+### 14.6 Current Test Suites
 
-| Test Suite | Business Scenarios |
+| Test File | Business Scenarios |
 |---|---:|
-| Authentication | 8 |
+| tests/auth/login.spec.ts | 8 |
 | tests/inventory/inventory.spec.ts | 7 |
 | tests/product-details/product-details.spec.ts | 5 |
 | tests/cart/cart.spec.ts | 6 |
 | tests/checkout-information/checkout-information.spec.ts | 6 |
 | tests/checkout-overview/checkout-overview.spec.ts | 6 |
+| tests/menu/menu.spec.ts | 5 |
+| tests/defects/defects.spec.ts | 2 |
 | tests/setup/auth.setup.ts | Authentication prerequisite |
-| **Total Business Scenarios** | **38** |
+| **Total Business Scenarios** | **45** |
 
-Temporary inspection scripts are excluded from
-permanent regression coverage.
+Total registered test files including setup:
 
-### 12.7 Framework Directory Structure
+`9`
+
+### 14.7 Framework Directory Structure
 
 ```text
 saucedemo-playwright-automation/
@@ -2611,6 +3522,7 @@ saucedemo-playwright-automation/
 |
 |-- tests/
 |   |-- auth/
+|   |   |-- login.spec.ts
 |   |-- inventory/
 |   |   |-- inventory.spec.ts
 |   |-- product-details/
@@ -2621,15 +3533,25 @@ saucedemo-playwright-automation/
 |   |   |-- checkout-information.spec.ts
 |   |-- checkout-overview/
 |   |   |-- checkout-overview.spec.ts
+|   |-- menu/
+|   |   |-- menu.spec.ts
+|   |-- defects/
+|   |   |-- defects.spec.ts
 |   |-- setup/
 |       |-- auth.setup.ts
 |
 |-- docs/
 |   |-- test-coverage.md
+|   |-- bug-reports/
+|       |-- BUG-001.md
+|       |-- BUG-002.md
 |
 |-- playwright/
 |   |-- .auth/
 |       |-- standard-user.json
+|
+|-- .github/
+|   |-- workflows/
 |
 |-- playwright.config.ts
 |-- tsconfig.json
@@ -2639,19 +3561,41 @@ saucedemo-playwright-automation/
 |-- README.md
 ```
 
-The generated authentication state must not be
-committed to version control.
+Generated authentication state, test results, and
+report artifacts are not permanent source files.
 
-The structure represents primary framework files,
-not every generated execution artifact.
+The directory structure represents the primary
+framework files and planned documentation locations.
+
+### 14.8 Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Playwright Test Runner] --> B[Business Test Suites]
+    B --> C[Custom Fixtures]
+    C --> D[Page Objects]
+    C --> E[Reusable Components]
+    C --> F[Customer Data Factory]
+    B --> G[JSON Test Data]
+    B --> H[Financial Utility]
+    F --> I[Faker.js]
+    D --> J[Application Under Test]
+    E --> J
+    A --> K[Authentication Setup]
+    K --> L[Storage State]
+    L --> C
+    A --> M[Playwright HTML Report]
+    B --> N[Defect Evidence]
+    N --> O[Professional Bug Reports]
+```
 
 ---
 
-## 13. Test Execution Commands
+## 15. Test Execution Commands
 
-Execute commands from the project root.
+Execute all commands from the project root.
 
-### 13.1 TypeScript Validation
+### 15.1 TypeScript Validation
 
 ```powershell
 npx tsc --noEmit
@@ -2661,7 +3605,7 @@ Expected result:
 
 No TypeScript compilation errors.
 
-### 13.2 Complete Test Discovery
+### 15.2 Complete Test Discovery
 
 ```powershell
 npx playwright test --list
@@ -2670,207 +3614,290 @@ npx playwright test --list
 Expected result:
 
 ```text
-Total: 115 tests in 7 files
+Total: 136 tests in 9 files
 ```
 
-### 13.3 Complete Regression Suite
+### 15.3 Complete Regression Suite
 
 ```powershell
 npx playwright test
 ```
 
-Expected successful execution:
+Recorded successful result:
 
 ```text
-115 passed
+Running 136 tests using 6 workers
+  136 passed (2.6m)
 ```
 
-### 13.4 Authentication Tests
+### 15.4 Authentication Tests
 
 ```powershell
 npx playwright test tests/auth --project=chromium --project=firefox --project=webkit
 ```
 
-Expected business executions: 24.
+Expected executions:
 
-### 13.5 Inventory Tests
+`24`
+
+### 15.5 Inventory Tests
 
 ```powershell
 npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-Expected executions: 22, including setup.
+Expected executions:
 
-### 13.6 Product Details Tests
+`22 including setup`
+
+### 15.6 Product Details Tests
 
 ```powershell
 npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-Expected executions: 16, including setup.
+Expected executions:
 
-### 13.7 Shopping Cart Tests
+`16 including setup`
+
+### 15.7 Shopping Cart Tests
 
 ```powershell
 npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-Expected executions: 19, including setup.
+Expected executions:
 
-### 13.8 Checkout Information Tests
+`19 including setup`
+
+### 15.8 Checkout Information Tests
 
 ```powershell
 npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-Expected executions: 19, including setup.
+Expected executions:
 
-### 13.9 Checkout Overview Chromium Tests
+`19 including setup`
 
-```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --headed
-```
-
-Expected executions: 7, including setup.
-
-### 13.10 Checkout Overview Cross-Browser Tests
+### 15.9 Checkout Overview Tests
 
 ```powershell
 npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-Expected executions: 19, including setup.
+Expected executions:
 
-### 13.11 Individual Checkout Overview Scenarios
+`19 including setup`
 
-CO-001:
-
-```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-001 --headed
-```
-
-CO-002:
+### 15.10 Menu and Navigation Tests
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-002 --headed
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --project=firefox-authenticated --project=webkit-authenticated
 ```
 
-CO-003:
+Expected executions:
+
+`16 including setup`
+
+### 15.11 Dedicated Defect Detection
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-003 --headed
+npx playwright test tests/defects/defects.spec.ts --project=chromium --project=firefox --project=webkit
 ```
 
-CO-004:
+Expected outcomes:
+
+`6 expected defect failure outcomes`
+
+### 15.12 Standard Regression Without Known Defects
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-004 --headed
+npx playwright test --grep-invert @defect
 ```
 
-CO-005:
+Expected executions:
+
+`130 including authentication setup`
+
+### 15.13 Execute Only Defect Tests
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-005 --headed
+npx playwright test --grep @defect
 ```
 
-CO-006:
+Expected executions:
 
-```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-006 --headed
-```
+`6`
 
-Expected executions for each individual scenario:
-2, including authentication setup.
-
-### 13.12 Individual Previous Module Scenarios
-
-Product details example:
-
-```powershell
-npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --grep PD-005 --headed
-```
-
-Shopping cart example:
-
-```powershell
-npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --grep CART-001 --headed
-```
-
-Checkout information example:
-
-```powershell
-npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-001 --headed
-```
-
-Change the grep test ID to execute another existing
-scenario in the corresponding module.
-
-### 13.13 Execute Smoke Tests
+### 15.14 Execute Smoke Tests
 
 ```powershell
 npx playwright test --grep @smoke
 ```
 
-### 13.14 Execute Regression Tests
+### 15.15 Execute Regression-Tagged Tests
 
 ```powershell
 npx playwright test --grep @regression
 ```
 
-### 13.15 Execute Complete Purchase E2E Tests
+### 15.16 Execute Complete Purchase E2E Workflow
 
 ```powershell
 npx playwright test --grep @e2e
 ```
 
-Expected executions: 4, including authentication setup,
-assuming CO-006 is the only @e2e-tagged scenario.
+Expected executions:
 
-### 13.16 Open HTML Report
+`4 including setup`
+
+This count assumes CO-006 remains the only
+@e2e-tagged scenario.
+
+### 15.17 Individual Authentication Scenario
+
+```powershell
+npx playwright test tests/auth/login.spec.ts --project=chromium --grep AUTH-001 --headed
+```
+
+### 15.18 Individual Inventory Scenario
+
+```powershell
+npx playwright test tests/inventory/inventory.spec.ts --project=chromium-authenticated --grep INV-003 --headed
+```
+
+### 15.19 Individual Product Details Scenario
+
+```powershell
+npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --grep PD-005 --headed
+```
+
+### 15.20 Individual Shopping Cart Scenario
+
+```powershell
+npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --grep CART-001 --headed
+```
+
+### 15.21 Individual Checkout Information Scenario
+
+```powershell
+npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --grep CI-001 --headed
+```
+
+### 15.22 Individual Checkout Overview Scenario
+
+```powershell
+npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-006 --headed
+```
+
+### 15.23 Individual Menu Scenarios
+
+MENU-001:
+
+```powershell
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --grep MENU-001 --headed
+```
+
+MENU-002:
+
+```powershell
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --grep MENU-002 --headed
+```
+
+MENU-003:
+
+```powershell
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --grep MENU-003 --headed
+```
+
+MENU-004:
+
+```powershell
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --grep MENU-004 --headed
+```
+
+MENU-005:
+
+```powershell
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --grep MENU-005 --headed
+```
+
+Each individual authenticated scenario is expected
+to execute with one authentication setup test.
+
+### 15.24 BUG-001 Reproduction
+
+Chromium:
+
+```powershell
+npx playwright test tests/defects/defects.spec.ts --project=chromium --grep DEF-001 --headed
+```
+
+Cross-browser:
+
+```powershell
+npx playwright test tests/defects/defects.spec.ts --grep DEF-001
+```
+
+### 15.25 BUG-002 Reproduction
+
+Chromium:
+
+```powershell
+npx playwright test tests/defects/defects.spec.ts --project=chromium --grep DEF-002 --headed
+```
+
+Cross-browser:
+
+```powershell
+npx playwright test tests/defects/defects.spec.ts --grep DEF-002
+```
+
+### 15.26 Open HTML Test Report
 
 ```powershell
 npx playwright show-report
 ```
 
-### 13.17 Debug Checkout Overview Tests
+The report provides:
+
+- Browser-specific results.
+- Test execution durations.
+- Structured test steps.
+- Expected failure annotations.
+- Assertion failure details.
+- Generated customer data attachments.
+- Invalid customer data attachments.
+- Expected financial data attachments.
+- Defect comparison attachments.
+- Captured screenshot evidence.
+
+### 15.27 Debug Menu Tests
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --debug
+npx playwright test tests/menu/menu.spec.ts --project=chromium-authenticated --debug
 ```
 
-### 13.18 Debug Complete Purchase Workflow
+### 15.28 Debug Defect Tests
 
 ```powershell
-npx playwright test tests/checkout-overview/checkout-overview.spec.ts --project=chromium-authenticated --grep CO-006 --debug
+npx playwright test tests/defects/defects.spec.ts --project=chromium --debug
 ```
 
-### 13.19 Debug Previous Modules
-
-```powershell
-npx playwright test tests/product-details/product-details.spec.ts --project=chromium-authenticated --debug
-```
-
-```powershell
-npx playwright test tests/cart/cart.spec.ts --project=chromium-authenticated --debug
-```
-
-```powershell
-npx playwright test tests/checkout-information/checkout-information.spec.ts --project=chromium-authenticated --debug
-```
-
-### 13.20 Run Tests in UI Mode
+### 15.29 Execute UI Mode
 
 ```powershell
 npx playwright test --ui
 ```
 
-### 13.21 Application Locator Inspection
+### 15.30 Application Locator Inspection
 
 ```powershell
 npx playwright codegen --browser=chromium --target=playwright-test --test-id-attribute=data-test https://www.saucedemo.com
 ```
 
-### 13.22 Verify Faker.js Installation
+### 15.31 Verify Faker.js Installation
 
 ```powershell
 npm ls @faker-js/faker
@@ -2878,11 +3905,9 @@ npm ls @faker-js/faker
 
 Expected installed version:
 
-```text
-@faker-js/faker@10.6.0
-```
+`@faker-js/faker@10.6.0`
 
-### 13.23 Dependency Security Audit
+### 15.32 Dependency Security Audit
 
 ```powershell
 npm audit
@@ -2894,47 +3919,32 @@ Last directly observed successful audit:
 found 0 vulnerabilities
 ```
 
-### 13.24 Faker.js Runtime Verification
-
-```powershell
-node -e "const { faker } = require('@faker-js/faker'); console.log({ firstName: faker.person.firstName(), lastName: faker.person.lastName(), postalCode: faker.location.zipCode('#####') });"
-```
-
-### 13.25 Git Verification
+### 15.33 Git Verification
 
 ```powershell
 git diff --check
 git status
+git log --oneline -5
 ```
 
-Expected execution counts assume the existing
+Expected execution counts assume that the existing
 Playwright configuration and test registration
 remain unchanged.
 
 ---
 
-## 14. Defect Tracking and Technical Issues
+## 16. Technical Issue Register
 
-### 14.1 Application Defects
-
-No confirmed application defect has been recorded
-within the completed standard-user scenario scope.
-
-Dedicated defect detection using special SauceDemo
-user accounts remains planned.
-
-Successful execution of the current scenarios does not
-establish that the entire application is defect-free.
-
-### 14.2 Resolved Automation and Dependency Issues
+### 16.1 Resolved Technical Issues
 
 | Issue ID | Module | Issue | Resolution | Status |
 |---|---|---|---|---|
-| TECH-INV-001 | Inventory | TypeScript compilation errors associated with incomplete test file content | Restore complete imports, data, and existing scenarios | Resolved |
-| TECH-PD-001 | Product Details | Strict mode violation caused by multiple matching product name elements | Verify destination URL, page readiness, and unique locator count | Resolved |
-| TECH-DEP-001 | Checkout Information | High-severity Faker.js dependency vulnerability | Upgrade from 9.9.0 to 10.6.0 and verify compatibility | Resolved at recorded audit |
+| TECH-INV-001 | Inventory | TypeScript compilation errors after incomplete file replacement | Restore complete imports, test data, and existing scenarios | Resolved |
+| TECH-PD-001 | Product Details | Strict mode violation caused by six matching product name elements | Verify destination URL, page readiness, and unique locator count | Resolved |
+| TECH-DEP-001 | Checkout Information | High-severity Faker.js dependency vulnerability | Upgrade to 10.6.0 and verify compatibility | Resolved at recorded audit |
+| TECH-GIT-001 | Defect Documentation | Git pathspec error while staging missing screenshot evidence | Stage existing files separately and retain screenshots when available | Resolution procedure provided |
 
-### 14.3 TECH-INV-001 - TypeScript Compilation Errors
+### 16.2 TECH-INV-001 - TypeScript Compilation Errors
 
 Observed symptoms:
 
@@ -2945,19 +3955,19 @@ Observed symptoms:
 
 Likely root cause:
 
-Incomplete test file content after a code replacement
-operation.
+Incomplete test file content following a code
+replacement operation.
 
 Resolution:
 
 - Restore the complete test file.
 - Restore required imports.
 - Restore expected test data.
-- Preserve previous scenarios.
+- Preserve existing scenarios.
 - Execute TypeScript validation.
 - Execute regression tests.
 
-### 14.4 TECH-PD-001 - Strict Mode Violation
+### 16.3 TECH-PD-001 - Strict Mode Violation
 
 Observed symptoms:
 
@@ -2967,123 +3977,236 @@ Observed symptoms:
 
 Likely root cause:
 
-The inspection attempted to access product details
-elements before the destination page was ready.
+The inspection accessed product details locators
+before the destination page was ready.
 
 Resolution:
 
 - Verify product details URL.
-- Verify Back to products button.
+- Verify Back to products button availability.
 - Verify unique product element counts.
 - Verify inventory readiness after back navigation.
 - Re-execute the inspection.
 
-Observed inspection result:
+Recorded inspection result after the fix:
 
 `2 passed (4.9s)`
 
-### 14.5 TECH-DEP-001 - Faker.js Dependency Vulnerability
+### 16.4 TECH-DEP-001 - Faker.js Vulnerability
 
 Observed symptoms:
 
 - Faker.js 9.9.0 installation succeeded.
 - npm reported one high-severity vulnerability.
-- npm audit identified Faker.js as the affected package.
-- The suggested automatic fix required a major-version upgrade.
+- npm audit identified the affected dependency.
+- Suggested automated resolution required a major upgrade.
 
 Resolution:
 
-- Investigate the vulnerability using npm audit.
+- Investigate npm audit output.
 - Identify the affected dependency.
-- Avoid unrestricted forced dependency changes.
-- Upgrade Faker.js explicitly to 10.6.0.
-- Verify installation and audit result.
-- Verify TypeScript and runtime compatibility.
+- Avoid unrestricted forced dependency updates.
+- Upgrade Faker.js explicitly to version 10.6.0.
+- Verify the security audit.
+- Verify TypeScript compilation.
+- Verify runtime compatibility.
 - Verify synthetic data generation.
-- Execute the regression suite.
+- Execute framework regression.
 
-Observed security result:
+Recorded security result:
 
 `found 0 vulnerabilities`
 
-Reference:
+### 16.5 TECH-GIT-001 - Evidence Pathspec Error
 
-https://github.com/advisories/GHSA-qxc2-j82w-r537
+Observed error:
 
-### 14.6 Shopping Cart Implementation Considerations
+```text
+fatal: pathspec 'docs/bug-reports/evidence/BUG-001'
+did not match any files
+```
 
-- Inventory and product details pages use different button test IDs.
+The subsequent commit reported that changes had
+not been staged.
+
+Likely cause:
+
+The specified evidence directory did not contain
+available tracked or untracked screenshot files,
+or the path did not exist.
+
+Git does not track empty directories independently.
+
+Resolution procedure:
+
+- Verify that the requested path exists.
+- Stage Phase 7 implementation files separately.
+- Commit the existing BUG-001 Markdown report separately.
+- Save evidence files before staging their directory.
+- Verify repository status.
+
+Suggested verification:
+
+```powershell
+Test-Path "docs/bug-reports/BUG-001.md"
+Test-Path "docs/bug-reports/evidence/BUG-001"
+git status
+```
+
+The Git error is a documentation workflow issue,
+not a SauceDemo application defect.
+
+Screenshot storage and the final repository commit
+state should be verified locally.
+
+### 16.6 Shopping Cart Implementation Considerations
+
+- Inventory and product details pages use different button IDs.
 - Inventory and cart Remove buttons use product-specific IDs.
 - Product details uses generic add-to-cart and remove IDs.
 - Empty cart state is represented by an absent badge.
-- Exact product name matching prevents ambiguous item selection.
-- Previous Product Details tests retain compatibility with
-  the reusable ShoppingCart component.
+- Exact product name matching reduces locator ambiguity.
+- Existing Product Details tests retain compatibility with
+  the ShoppingCart component.
 
-No additional Phase 4 implementation failure was reported.
+### 16.7 Checkout Information Considerations
 
-### 14.7 Checkout Information Implementation Considerations
-
-- Mandatory field validation differs from format validation.
-- Negative test data preserves unrelated valid fields.
-- Invalid data does not mutate the original valid data.
+- Required-field validation differs from format validation.
+- Negative data must preserve unrelated valid fields.
+- Invalid data must not mutate the original valid data.
 - Postal codes are represented as strings.
 - Random generation does not guarantee uniqueness.
 - Error recovery requires successful subsequent submission.
 - Checkout cancellation requires cart preservation.
 
-No additional Phase 5 checkout implementation failure
-was reported after the dependency issue was resolved.
+### 16.8 Checkout Overview Considerations
 
-### 14.8 Checkout Overview Implementation Considerations
-
-- Expected prices come from the static product dataset.
-- Expected subtotal must not be copied from actual UI values.
-- Integer cents reduce floating-point precision problems.
-- Tax is rounded before formatting the expected display.
-- Checkout Information and Checkout Overview have different
-  cancellation destinations.
-- Overview cancellation preserves selected products.
+- Expected prices come from the static JSON dataset.
+- Expected totals are calculated independently.
+- Integer cents reduce floating-point precision issues.
+- Tax is rounded before expected display formatting.
+- Checkout cancellation destinations differ by page.
+- Overview cancellation preserves cart products.
 - Successful purchase clears the cart.
-- Confirmation image loading is verified using expect.poll().
-- Back Home navigation must restore inventory availability.
-- Empty cart verification includes badge absence and zero items.
+- Confirmation image loading uses expect.poll().
+- Back Home restores inventory availability.
+- Empty cart validation uses badge absence and item count.
 
-No additional Phase 6 implementation failure was reported
-during local completion confirmation.
+### 16.9 Menu and Defect Detection Considerations
 
-Potential financial rounding, locator, and navigation
-failures are implementation risks rather than observed
-defects in the current regression.
+- Existing Menu interfaces are preserved for earlier tests.
+- The About test validates href without external navigation.
+- Cart reset validates actual empty cart contents.
+- Immediate reset button states are collected separately.
+- Authorization is tested after successful logout.
+- Defect tests use a fresh isolated account login.
+- Known failure annotations do not replace correct assertions.
+- Expected failure signatures are checked before annotation.
+- Defect reproduction is distinguished from automation errors.
+- Expected failures are distinguished from normal passes.
 
-### 14.9 Preventive Measures
+### 16.10 Preventive Measures
 
 - Verify application locators before implementation.
 - Verify destination URLs before page-specific assertions.
 - Use scoped and unique locators.
 - Avoid arbitrary hardcoded waits.
-- Preserve scenarios during refactoring.
+- Preserve existing scenarios during refactoring.
 - Validate TypeScript compilation.
-- Execute cross-browser regression.
-- Retain traces, screenshots, and videos.
+- Execute complete cross-browser regression.
+- Retain screenshots, traces, videos, and report attachments.
 - Centralize expected application data.
 - Establish independent test preconditions.
-- Avoid dependencies between business scenarios.
-- Attach dynamic test data for debugging.
-- Preserve valid data during negative testing.
-- Use independent expected financial calculations.
+- Avoid scenario execution dependencies.
+- Preserve original synthetic data during negative testing.
+- Use independent financial expectations.
 - Verify post-action application state.
-- Maintain package lockfile.
-- Review dependency security findings.
+- Maintain the dependency lockfile.
+- Review security audit findings.
 - Verify compatibility after major dependency upgrades.
+- Verify filesystem paths before staging files.
+- Retain evidence before overwriting generated reports.
 
-Automation implementation errors, dependency security
-issues, and confirmed application defects are tracked
-as separate issue categories.
+Technical framework issues and application defects
+are tracked as separate categories.
 
 ---
 
-## 15. Framework Implementation Status
+## 17. Reporting and Evidence Management
+
+### 17.1 Current Reporting Features
+
+| Feature | Status |
+|---|---|
+| Playwright HTML Report | Implemented |
+| Structured Test Steps | Implemented |
+| Browser-Specific Results | Implemented |
+| Execution Durations | Implemented |
+| Assertion Failure Details | Implemented |
+| Expected Failure Annotations | Implemented |
+| Failure Screenshots | Configured |
+| Failure Videos | Configured |
+| Failure Traces | Configured |
+| Generated Customer Data Attachments | Implemented |
+| Invalid Customer Data Attachments | Implemented |
+| Expected Financial Data Attachments | Implemented |
+| Defect Environment Attachments | Implemented |
+| Defect Comparison Attachments | Implemented |
+| Explicit Defect Screenshots | Implemented |
+| Allure Reporting | Planned |
+
+Automatic failure artifact availability depends on
+the existing Playwright configuration and execution
+outcome.
+
+### 17.2 Evidence Retention Policy
+
+Retain relevant evidence for:
+
+- Confirmed application defects.
+- Unexpected automation failures.
+- Final regression execution.
+- Dependency security verification.
+- CI execution history.
+- Framework architecture demonstrations.
+
+Generated test reports may be overwritten by
+subsequent executions.
+
+Important evidence should be copied or exported
+before rerunning tests.
+
+### 17.3 Proposed Repository Evidence Structure
+
+```text
+docs/
+|-- bug-reports/
+    |-- BUG-001.md
+    |-- BUG-002.md
+    |-- evidence/
+        |-- BUG-001/
+        |-- BUG-002/
+```
+
+Evidence directories should contain actual screenshot
+or comparison files before being staged with Git.
+
+Their existence and committed contents are not
+claimed by this document.
+
+### 17.4 Security Considerations
+
+- Do not commit generated authentication storage state.
+- Do not commit real credentials or access tokens.
+- Use synthetic customer information.
+- Review report attachments before publishing.
+- Retain package-lock.json for reproducible installation.
+- Keep generated artifacts separate from permanent source.
+- Review dependency vulnerability findings periodically.
+
+---
+
+## 18. Framework Implementation Status
 
 | Feature | Status |
 |---|---|
@@ -3095,108 +4218,105 @@ as separate issue categories.
 | Faker.js Integration | Implemented |
 | Customer Data Factory | Implemented |
 | Custom Fixtures | Implemented |
-| Dynamic Customer Data Fixture | Implemented |
 | Authentication Storage State | Implemented |
 | Cross-Browser Execution | Implemented |
-| Parallel Execution Configuration | Implemented |
+| Parallel Execution | Implemented |
 | Smoke and Regression Tags | Implemented |
+| Negative Test Tag | Implemented for selected scenarios |
 | E2E Test Tag | Implemented |
+| Defect Test Tag | Implemented |
 | Reusable Assertion Helpers | Implemented |
 | Dynamic Product Locators | Implemented |
 | Product Image Integrity Validation | Implemented |
+| Shopping Cart Automation | Implemented |
 | Cart State Transition Testing | Implemented |
 | Cart Persistence Testing | Implemented |
-| Shopping Cart Automation | Implemented |
 | Checkout Information Automation | Implemented |
-| Data-Driven Required-Field Validation | Implemented |
-| Checkout Error Recovery Testing | Implemented |
+| Required-Field Validation | Implemented |
+| Error Recovery Testing | Implemented |
 | Checkout Cancellation Testing | Implemented |
 | Checkout Overview Automation | Implemented |
 | Checkout Complete Page Object | Implemented |
 | Reusable Price Calculator | Implemented |
-| Integer-Based Financial Calculation | Implemented |
+| Integer-Based Financial Calculations | Implemented |
 | Subtotal Validation | Implemented |
 | Tax Validation | Implemented |
 | Final Order Total Validation | Implemented |
-| Payment and Shipping Information Validation | Implemented |
+| Payment and Shipping Validation | Implemented |
 | Order Confirmation Validation | Implemented |
-| Confirmation Image Integrity Validation | Implemented |
+| Confirmation Image Validation | Implemented |
 | Complete Authenticated Purchase Workflow | Implemented |
-| Post-Purchase Cart Reset Validation | Implemented |
-| Back Home Navigation Validation | Implemented |
+| Post-Purchase Cart Reset | Implemented |
+| Back Home Navigation | Implemented |
+| Menu and Navigation Testing | Implemented |
+| Reset App State Validation | Implemented |
+| Authorization After Logout | Implemented |
+| Dedicated Problem User Testing | Implemented |
+| Conditional Expected Failure Handling | Implemented |
+| Expected vs Actual Defect Evidence | Implemented |
+| Professional Application Bug Reports | Prepared |
 | Generated Customer Data Attachments | Implemented |
 | Expected Order Summary Attachments | Implemented |
 | Dependency Version Pinning | Implemented for Faker.js |
 | Dependency Security Audit | Performed |
 | Playwright HTML Reporting | Implemented |
-| Failure Screenshots | Implemented |
-| Failure Videos | Implemented |
-| Failure Traces | Implemented |
+| Failure Screenshots | Configured |
+| Failure Videos | Configured |
+| Failure Traces | Configured |
 | Git Version Control | Implemented |
-| Test Coverage Documentation | Implemented and maintained |
+| Test Coverage Documentation | Implemented |
 | Requirement Traceability Matrix | Implemented |
-| Complete Menu and Navigation Coverage | Planned |
-| Dedicated Defect Detection Suite | Planned |
-| Professional Application Bug Reports | Planned |
+| Global Framework Optimization | Planned |
 | Allure Reporting | Planned |
 | GitHub Actions CI/CD Customization | Planned |
 | GitHub Pages Report Publishing | Planned |
 | Docker Integration | Planned |
-| Global Framework Optimization | Planned |
-| Final Portfolio Documentation | Planned |
+| Final Regression and Security Verification | Planned |
+| Final Professional README | Planned |
+| GitHub Portfolio Preparation | Planned |
 
 ---
 
-## 16. Remaining Scope and Next Milestone
+## 19. Project Milestones
 
-### 16.1 Remaining Functional Modules
-
-| Module | Remaining Scenarios | Status |
-|---|---:|---|
-| Menu, Navigation and Defect Detection | 7 | Planned |
-| **Total Remaining** | **7** | **Planned** |
-
-### 16.2 Completed Milestones
+### 19.1 Completed Functional Modules
 
 | Phase | Module | Completed Scenarios | Status |
-|---|---|---|---|
+|---|---|---:|---|
 | Phase 1 | Authentication | 8/8 | Completed |
 | Phase 2 | Inventory and Sorting | 7/7 | Completed |
 | Phase 3 | Product Details | 5/5 | Completed |
 | Phase 4 | Shopping Cart | 6/6 | Completed |
 | Phase 5 | Checkout Information | 6/6 | Completed |
 | Phase 6 | Checkout Overview and Completion | 6/6 | Completed |
+| Phase 7 | Menu, Navigation and Defect Detection | 7/7 | Completed |
+| **Total** | **Seven Modules** | **45/45** | **Completed** |
 
-### 16.3 Current Milestone
+### 19.2 Phase 7 Achievements
 
-Phase 6 - Checkout Overview and Order Completion
+- Extended the reusable Menu component.
+- Preserved previous authentication compatibility.
+- Implemented five menu and navigation scenarios.
+- Implemented two dedicated defect detection scenarios.
+- Verified menu opening and closing.
+- Verified All Items navigation.
+- Verified the About link destination.
+- Verified shopping cart reset behavior.
+- Verified protected inventory access after logout.
+- Separated standard and defective user authentication.
+- Implemented conditional expected failure handling.
+- Preserved correct business assertions.
+- Detected two unique application defects.
+- Confirmed defect reproduction across three browsers.
+- Captured expected versus actual evidence.
+- Prepared professional defect reports.
+- Preserved all previous 38 scenarios.
+- Completed all 45 planned business scenarios.
+- Executed the complete 136-test regression.
+- Recorded zero unexpected failures.
+- Updated test coverage and requirement traceability.
 
-- All six planned business scenarios implemented.
-- CheckoutOverviewPage implemented.
-- CheckoutCompletePage implemented.
-- Reusable price calculator implemented.
-- Integer-based monetary calculation implemented.
-- Independent expected subtotal calculation implemented.
-- Tax and final total validation implemented.
-- Payment and shipping information validated.
-- Order product names, descriptions, prices, and quantities validated.
-- Checkout overview cancellation validated.
-- Cart preservation after cancellation validated.
-- Complete authenticated purchase workflow implemented.
-- Exact order confirmation text validated.
-- Confirmation image loading validated.
-- Post-purchase cart reset validated.
-- Back Home navigation validated.
-- Inventory product buttons restored after purchase.
-- Expected order summary attachments implemented.
-- Existing Faker.js factory reused.
-- Custom fixtures extended to ten.
-- Previous 32 business scenarios preserved.
-- Cross-browser regression completion reported.
-- Requirement traceability updated.
-- Phase 6 Learning Handbook pending.
-
-### 16.4 Learning Documentation
+### 19.3 Learning Documentation
 
 | Handbook | Status |
 |---|---|
@@ -3205,76 +4325,140 @@ Phase 6 - Checkout Overview and Order Completion
 | Phase 3 - Product Details | Completed |
 | Phase 4 - Shopping Cart | Completed |
 | Phase 5 - Checkout Information | Completed |
-| Phase 6 - Checkout Overview and Completion | Pending |
-| Phase 7 - Menu, Navigation and Defect Detection | Planned |
+| Phase 6 - Checkout Overview and Completion | Completed |
+| Phase 7 - Menu, Navigation and Defect Detection | Pending |
 
-### 16.5 Next Milestone
+### 19.4 Remaining Framework Roadmap
 
-Phase 7 - Menu, Navigation and Defect Detection
+| Phase | Milestone | Status |
+|---|---|---|
+| Phase 8 | Global Framework Refactoring and Optimization | Planned |
+| Phase 9 | Allure Reporting Integration | Planned |
+| Phase 10 | GitHub Actions CI/CD | Planned |
+| Phase 11 | GitHub Pages Report Publishing | Planned |
+| Phase 12 | Docker Integration | Planned |
+| Phase 13 | Final Regression and Professional Documentation | Planned |
+| Phase 14 | GitHub Portfolio Preparation | Planned |
 
-Planned implementation areas:
+### 19.5 Next Milestone - Global Framework Refactoring
 
-- Menu opening and closing.
-- Menu navigation behavior.
-- All Items navigation.
-- About navigation.
-- Reset App State behavior.
-- Additional relevant navigation and state validation.
-- Special SauceDemo user account investigation.
-- Reproducible application defect detection.
-- Professional defect reports.
-- Cross-browser regression verification.
+Planned improvement areas:
 
-Seven business scenarios remain within the current
-45-scenario project plan.
+- Review the complete existing repository.
+- Identify duplicated assertion helpers.
+- Centralize shared product data access.
+- Consolidate reusable cart state assertions.
+- Consolidate reusable inventory assertions.
+- Consolidate shared checkout preparation where appropriate.
+- Review Page Object responsibility boundaries.
+- Review fixture architecture.
+- Review TypeScript type reuse.
+- Review expected failure handling.
+- Review locator consistency.
+- Review test tagging consistency.
+- Review test reporting attachments.
+- Review test isolation.
+- Review unnecessary duplicated setup logic.
+- Preserve all existing 45 business scenarios.
+- Preserve both known-defect detection scenarios.
+- Re-execute the complete cross-browser regression.
 
-Exact scenario allocation, expected behavior, locators,
-and defect reproducibility will be verified before
-permanent automation implementation.
+Refactoring must improve maintainability without
+reducing existing test coverage or accepting
+incorrect application behavior.
 
-Observed defects must be distinguished from automation
-failures and intentionally unsupported functionality.
+### 19.6 Functional Completion Versus Framework Completion
 
-### 16.6 Final Framework Milestones
+All planned functional automation scenarios are
+implemented.
 
-After functional automation is complete:
-
-- Integrate Allure reporting.
-- Customize GitHub Actions CI/CD workflows.
-- Publish reports using GitHub Pages.
-- Integrate Docker execution.
-- Consolidate duplicated cross-module helper functions.
-- Review framework architecture and maintainability.
-- Complete professional application defect documentation.
-- Execute final dependency security verification.
-- Execute complete cross-browser regression.
-- Complete professional README documentation.
-- Prepare the final portfolio presentation.
+The project is not yet considered fully portfolio-ready
+until the remaining framework engineering milestones,
+reporting integrations, CI/CD, Docker support, and
+final documentation are completed.
 
 ---
 
-**Document Status:** In Progress
+## 20. Final Functional Automation Summary
 
-**Latest Completed Functional Phase:** Phase 6 - Checkout Overview and Order Completion
+| Metric | Final Result |
+|---|---:|
+| Completed Functional Modules | 7/7 |
+| Planned Business Scenarios | 45 |
+| Automated Business Scenarios | 45 |
+| Standard Functional Scenarios | 43 |
+| Dedicated Defect Scenarios | 2 |
+| Remaining Planned Functional Scenarios | 0 |
+| Planned Scenario Automation Coverage | 100% |
+| Page Objects | 7 |
+| Reusable Components | 2 |
+| Custom Fixtures | 10 |
+| Test Data Files | 3 |
+| Financial Utility Modules | 1 |
+| Business Test Suite Files | 8 |
+| Authentication Setup Files | 1 |
+| Browser Engines | 3 |
+| Parallel Workers | 6 |
+| Standard Business Passed Executions | 129 |
+| Authentication Setup Passed Executions | 1 |
+| Expected Defect Failure Executions | 6 |
+| Total Successful Playwright Outcomes | 136 |
+| Total Executions | 136 |
+| Unexpected Failures | 0 |
+| Unique Confirmed Application Defects | 2 |
+| High Severity Application Defects | 1 |
+| Medium Severity Application Defects | 1 |
+| Recorded Regression Duration | 2.6 minutes |
+| Last Directly Observed Dependency Vulnerabilities | 0 |
 
-**Completed Functional Modules:** 6 out of 7
+### 20.1 Final Test Outcome Statement
 
-**Completed Business Scenarios:** 38 out of 45
+All 45 planned business scenarios have been automated
+and executed across Chromium, Firefox, and WebKit.
 
-**Remaining Business Scenarios:** 7
+The final functional regression completed 136 test
+executions using six parallel workers in 2.6 minutes.
 
-**Overall Planned Scenario Automation Coverage:** 84.44%
+The result included 130 normal passes, including the
+authentication setup, and six expected defect failures.
 
-**Reported Full Regression Executions:** 115
+No unexpected failures were reported.
 
-**Implemented Page Objects:** 7
+Two unique application defects were confirmed and
+documented through dedicated automated defect tests.
 
-**Reusable Components:** 2
+The successful regression result demonstrates that
+the automation framework produced its expected
+outcomes for the defined project scope.
 
-**Custom Fixtures:** 10
+It does not establish that SauceDemo is defect-free.
 
-**Installed Faker.js Version:** 10.6.0
+---
 
-**Last Directly Observed npm Audit Vulnerabilities:** 0
+**Document Status:** Functional Scope Completed
 
-**Maintenance Policy:** Update this document after every completed functional module and major framework enhancement.
+**Overall Framework Status:** In Progress
+
+**Latest Completed Functional Phase:** Phase 7 - Menu, Navigation and Defect Detection
+
+**Completed Functional Modules:** 7 out of 7
+
+**Automated Business Scenarios:** 45 out of 45
+
+**Planned Scenario Automation Coverage:** 100%
+
+**Successful Playwright Outcomes:** 136 out of 136
+
+**Normal Passed Executions Including Setup:** 130
+
+**Expected Defect Failure Executions:** 6
+
+**Unexpected Failures:** 0
+
+**Confirmed Unique Application Defects:** 2
+
+**Defect Resolution Status:** Open
+
+**Next Milestone:** Phase 8 - Global Framework Refactoring and Optimization
+
+**Maintenance Policy:** Update this document after every major framework enhancement, architecture change, or final regression execution.
