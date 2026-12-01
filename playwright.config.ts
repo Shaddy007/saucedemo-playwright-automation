@@ -1,5 +1,5 @@
-
 import { defineConfig, devices } from '@playwright/test';
+import * as os from 'node:os';
 
 const authFile = 'playwright/.auth/standard-user.json';
 
@@ -26,11 +26,58 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   reporter: [
+    // Terminal execution summary
+    ['line'],
+
+    // Built-in Playwright HTML report
     [
       'html',
       {
         outputFolder: 'playwright-report',
         open: 'never',
+      },
+    ],
+
+    // Machine-readable execution results
+    [
+      'json',
+      {
+        outputFile: 'test-results/run-summary.json',
+      },
+    ],
+
+    // Allure reporting integration
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+
+        detail: false,
+
+        suiteTitle: true,
+
+        environmentInfo: {
+          application: 'SauceDemo',
+          base_url: 'https://www.saucedemo.com',
+          operating_system: os.platform(),
+          os_release: os.release(),
+          architecture: os.arch(),
+          node_version: process.version,
+          execution_environment: process.env.CI
+            ? 'CI'
+            : 'Local',
+        },
+
+        globalLabels: [
+          {
+            name: 'epic',
+            value: 'SauceDemo E-commerce',
+          },
+          {
+            name: 'layer',
+            value: 'UI',
+          },
+        ],
       },
     ],
   ],

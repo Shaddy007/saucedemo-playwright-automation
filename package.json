@@ -15,7 +15,13 @@
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "audit:deps": "npm audit"
+    "audit:deps": "npm audit",
+    "allure:clean": "node scripts/clean-allure.cjs",
+    "test:allure": "npm run allure:clean && playwright test",
+    "allure:generate": "allure generate ./allure-results",
+    "allure:open": "allure open",
+    "allure:verify": "node scripts/verify-allure.cjs",
+    "allure:report": "npm run allure:generate && npm run allure:open"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +30,9 @@
     "@faker-js/faker": "10.6.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "22.20.7",
+    "allure": "3.33.0",
+    "allure-js-commons": "3.15.0",
+    "allure-playwright": "3.15.0",
     "typescript": "5.9.3"
   }
 }

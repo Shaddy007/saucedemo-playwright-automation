@@ -1,8 +1,22 @@
-
-# Playwright
+# Dependencies
 node_modules/
+
+# Playwright generated artifacts
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Allure generated artifacts
+/allure-results/
+/allure-report/
+/allure-history.jsonl
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
