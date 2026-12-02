@@ -21,7 +21,8 @@
     "allure:generate": "allure generate ./allure-results",
     "allure:open": "allure open",
     "allure:verify": "node scripts/verify-allure.cjs",
-    "allure:report": "npm run allure:generate && npm run allure:open"
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "ci:verify": "node scripts/verify-ci.cjs"
   },
   "keywords": [],
   "author": "",

@@ -1,27 +1,150 @@
-name: Playwright Tests
+name: SauceDemo E2E CI
+
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saucedemo-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  NODE_VERSION: "22.22.2"
+
 jobs:
-  test:
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
+  e2e:
+    name: Cross-Browser E2E Regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      # Retrieve repository source code.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Configure Node.js and cache npm downloads.
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      # Display the execution environment.
+      - name: Verify execution environment
+        run: |
+          node --version
+          npm --version
+
+      # Install exact locked dependencies.
+      - name: Install dependencies
+        run: npm ci
+
+      # Stop invalid TypeScript code before browser execution.
+      - name: TypeScript compilation
+        run: npm run typecheck
+
+      # Install browser binaries and Linux system dependencies.
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      # Discover the configured test scenarios.
+      - name: Discover test scenarios
+        run: npm run test:list
+
+      # Execute the complete regression with all reporters.
+      - name: Execute cross-browser regression
+        id: regression
+        run: npm run test:allure
+
+      # Validate normal passes, known defects and retry outcomes.
+      - name: Verify CI execution results
+        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
+        run: npm run ci:verify
+
+      # Generate reports even when regression tests fail.
+      - name: Generate Allure report
+        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
+        run: npm run allure:generate
+
+      # Preserve the native Playwright report.
+      - name: Upload Playwright HTML report
+        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: error
+
+      # Preserve the generated Allure report.
+      - name: Upload Allure report
+        if: ${{ !cancelled() && hashFiles('allure-report/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 14
+          if-no-files-found: error
+
+      # Preserve raw Allure execution data.
+      - name: Upload Allure raw results
+        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: allure-raw-results
+          path: allure-results/
+          retention-days: 14
+          if-no-files-found: error
+
+      # Preserve execution history for future integration.
+      - name: Upload Allure history
+        if: ${{ !cancelled() && hashFiles('allure-history.jsonl') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: allure-history
+          path: allure-history.jsonl
+          retention-days: 14
+
+      # Preserve execution results, screenshots, videos and traces.
+      - name: Upload test execution evidence
+        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-execution-evidence
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
+      # Display final pipeline information.
+      - name: Publish workflow summary
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "## Pipeline Information"
+            echo ""
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Repository | $GITHUB_REPOSITORY |"
+            echo "| Run number | $GITHUB_RUN_NUMBER |"
+            echo "| Run attempt | $GITHUB_RUN_ATTEMPT |"
+            echo "| Trigger | $GITHUB_EVENT_NAME |"
+            echo "| Runner | $RUNNER_OS |"
+            echo "| Job status | ${{ job.status }} |"
+            echo "| Regression step | ${{ steps.regression.outcome }} |"
+            echo ""
+            echo "Reports and execution evidence are available in the workflow artifacts when generated."
+          } >> "$GITHUB_STEP_SUMMARY"
