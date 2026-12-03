@@ -4,42 +4,39 @@
 
 | Field | Details |
 |---|---|
-| Project | SauceDemo E-commerce E2E Test Automation |
+| Project | SauceDemo E-commerce E2E Automation |
 | Automation Framework | Playwright |
-| Programming Language | TypeScript |
+| Language | TypeScript |
 | CI Provider | GitHub Actions |
-| Workflow Name | SauceDemo E2E CI |
+| Report Hosting | GitHub Pages |
+| Workflow | SauceDemo E2E CI |
 | Runner | Ubuntu 24.04 |
 | Node.js | 22.22.2 |
-| Current Milestone | Phase 10 |
-| Target Release | v1.3.0 |
-| Implementation Status | Completed |
-| Remote Verification | User-confirmed |
+| Current Milestone | Phase 11 |
+| Target Release | v1.4.0 |
 
 ## 2. Objectives
 
-- Automate cross-browser regression execution.
-- Detect invalid TypeScript code before execution.
+- Automate cross-browser regression.
 - Ensure reproducible dependency installation.
-- Preserve authentication and test isolation.
+- Validate TypeScript before execution.
+- Maintain independent test execution.
 - Detect unexpected failures and flaky tests.
-- Maintain known application defect traceability.
-- Generate professional test execution reports.
-- Preserve screenshots, videos and traces when available.
-- Publish meaningful CI execution summaries.
-- Prepare the framework for automated report delivery.
+- Preserve confirmed defect traceability.
+- Generate professional execution reports.
+- Preserve private debugging evidence.
+- Publish sanitized public reports.
+- Maintain persistent reporting history.
 
 ## 3. Workflow Configuration
 
-Source file:
+Source:
 
 `.github/workflows/playwright.yml`
 
-Workflow name:
+The original Playwright starter workflow was replaced during Phase 10.
 
-`SauceDemo E2E CI`
-
-The original Playwright starter workflow has been replaced with a dedicated continuous integration pipeline.
+Phase 11 extends the existing workflow with persistent Allure history and GitHub Pages deployment.
 
 ## 4. Workflow Triggers
 
@@ -47,30 +44,33 @@ The original Playwright starter workflow has been replaced with a dedicated cont
 |---|---|
 | Push to main | Validate committed changes |
 | Pull request targeting main | Validate proposed changes |
-| workflow_dispatch | Execute regression manually |
+| workflow_dispatch | Manual regression execution |
 
-Automatic push and manual execution triggers were observed during Phase 10.
+Push and manual workflow triggers were verified.
 
-Pull request execution is configured but was not independently verified during this milestone.
+Pull request execution is configured but was not independently verified during Phase 11.
 
 ## 5. CI Architecture
 
 ```mermaid
 flowchart TD
-    A[GitHub Repository] --> B[Workflow Trigger]
-    B --> C[Ubuntu Runner]
-    C --> D[Repository Checkout]
-    D --> E[Node.js Setup]
-    E --> F[npm ci]
-    F --> G[TypeScript Compilation]
-    G --> H[Install Playwright Browsers]
-    H --> I[Test Discovery]
-    I --> J[Cross-Browser Regression]
-    J --> K[CI Quality Gate]
-    J --> L[Allure Report Generation]
-    K --> M[GitHub Job Summary]
-    L --> N[Report Artifacts]
-    J --> O[Execution Evidence]
+    A[Repository Event] --> B[Ubuntu Runner]
+    B --> C[Checkout Repository]
+    C --> D[Setup Node.js]
+    D --> E[npm ci]
+    E --> F[TypeScript Compilation]
+    F --> G[Install Playwright Browsers]
+    G --> H[Test Discovery]
+    H --> I[Cross-Browser Regression]
+    I --> J[CI Quality Gate]
+    J --> K[Restore Previous History]
+    K --> L[Private Allure Report]
+    L --> M[Private Artifacts]
+    L --> N[Sanitized Public Report]
+    N --> O[Save Persistent History]
+    N --> P[Public Preview]
+    O --> Q[Pages Artifact]
+    Q --> R[GitHub Pages Deployment]
 ```
 
 ## 6. Execution Environment
@@ -82,77 +82,92 @@ flowchart TD
 | Workers | Automatic | 1 |
 | Retries | 0 | 2 |
 | Browser Engines | 3 | 3 |
-| Job Timeout | Not applicable | 45 minutes |
+| Regression Job Timeout | Not applicable | 45 minutes |
 
-The CI environment uses a single worker to prioritize predictable execution.
-
-The local environment supports parallel execution.
+The deployment job uses a separate 10-minute timeout.
 
 ## 7. Dependency Management
 
-Dependencies are installed using:
+Locked dependency installation:
 
 ```bash
 npm ci
 ```
 
-The command uses the committed package-lock.json file.
+The workflow uses the committed package-lock.json.
 
-The workflow configures npm dependency caching through the Node.js setup action.
+The Node.js setup action caches npm downloads.
 
-Browser binaries and Linux dependencies are installed using:
+Browser installation:
 
 ```bash
 npx playwright install --with-deps
 ```
 
-No additional runtime package was introduced during Phase 10.
+No additional npm dependency was introduced specifically for Phase 11.
 
-## 8. Workflow Stages
+## 8. Workflow Jobs
+
+| Job ID | Job Name | Responsibility |
+|---|---|---|
+| e2e | Cross-Browser E2E Regression | Testing, verification, reporting and artifact preparation |
+| deploy | Deploy Public Allure Report | GitHub Pages deployment |
+
+The deployment job depends on successful completion of the regression job.
+
+## 9. Regression Pipeline Stages
 
 | Stage | Responsibility |
 |---|---|
-| Checkout repository | Retrieve source code |
-| Setup Node.js | Configure runtime and npm cache |
-| Verify execution environment | Display Node.js and npm versions |
+| Checkout repository | Retrieve committed source |
+| Setup Node.js | Configure Node runtime |
+| Verify execution environment | Display runtime versions |
 | Install dependencies | Install locked dependencies |
-| TypeScript compilation | Validate type safety |
-| Install Playwright browsers | Install browser engines |
+| TypeScript compilation | Validate source types |
+| Install Playwright browsers | Prepare browser engines |
 | Discover test scenarios | Discover configured tests |
-| Execute regression | Run all configured test projects |
-| Verify CI results | Apply execution quality gates |
-| Generate Allure report | Process raw execution results |
-| Upload HTML report | Preserve native Playwright report |
-| Upload Allure report | Preserve generated report |
-| Upload raw results | Preserve Allure execution data |
-| Upload history | Preserve current history file |
-| Upload execution evidence | Preserve available debugging artifacts |
-| Publish summary | Display pipeline information |
+| Execute cross-browser regression | Execute complete regression |
+| Verify CI execution results | Apply acceptance criteria |
+| Restore previous Allure history | Restore eligible history |
+| Generate Allure report | Generate private report |
+| Upload Playwright HTML report | Preserve native report |
+| Upload Allure report | Preserve private report |
+| Upload Allure raw results | Preserve raw results |
+| Upload Allure history | Preserve private history |
+| Upload test execution evidence | Preserve debugging evidence |
+| Verify current main commit | Prevent outdated publication |
+| Generate sanitized public report | Build approved public results |
+| Verify public report files | Validate publication directory |
+| Upload public report preview | Preserve reviewable HTML |
+| Prepare persistent history | Collect both history files |
+| Save persistent Allure history | Upload history state |
+| Upload GitHub Pages artifact | Package public website |
+| Publish workflow summary | Publish execution information |
 
-## 9. CI Verification Utility
+## 10. CI Verification Utility
 
-Source file:
+File:
 
 `scripts/verify-ci.cjs`
 
-Execution command:
+Command:
 
 ```bash
 npm run ci:verify
 ```
 
-Input files:
+Input:
 
 - test-results/run-summary.json
 - allure-results/*-result.json
 
-The utility validates exact scenario and browser identities rather than relying only on aggregate test counts.
+The verifier distinguishes unique configured execution identities from individual retry attempts.
 
-It distinguishes configured executions from individual retry attempts.
+It validates execution results without modifying test outcomes.
 
-## 10. Expected Execution Identity
+## 11. Expected Execution Identity
 
-Execution identities combine the scenario ID with the Playwright project name.
+Execution identities combine scenario IDs with Playwright project names.
 
 Examples:
 
@@ -174,15 +189,15 @@ SETUP:setup
 
 Missing, unexpected or duplicate Playwright execution identities are rejected.
 
-## 11. Quality Gate Acceptance Criteria
+## 12. Quality Gate Acceptance Criteria
 
-| Metric | Required Baseline |
+| Metric | Required Result |
 |---|---:|
 | Business Scenarios | 45 |
 | Browser Engines | 3 |
 | Business Executions | 135 |
 | Authentication Setup | 1 |
-| Total Configured Executions | 136 |
+| Configured Executions | 136 |
 | Normal Passes Including Setup | 130 |
 | Expected Defect Failures | 6 |
 | Unexpected Outcomes | 0 |
@@ -190,58 +205,46 @@ Missing, unexpected or duplicate Playwright execution identities are rejected.
 | Unique Allure Execution Identities | 136 |
 | Confirmed Application Defects | 2 |
 
-These values represent configured acceptance criteria rather than independently measured Phase 10 execution statistics.
-
-## 12. Quality Gate Rules
+## 13. Quality Gate Rules
 
 | Execution Condition | Decision |
 |---|---|
-| Standard scenario passes normally | Accept |
-| Known defect produces expected failure | Accept |
-| Known defect unexpectedly passes | Reject |
-| Unexpected test failure | Reject |
+| Normal expected pass | Accept |
+| Confirmed expected defect failure | Accept |
+| Unexpected pass | Reject |
+| Unexpected failure | Reject |
 | Flaky outcome | Reject |
-| Missing test identity | Reject |
-| Duplicate Playwright execution | Reject |
-| Missing Allure identity | Reject |
+| Missing execution identity | Reject |
+| Duplicate Playwright identity | Reject |
+| Missing Allure execution identity | Reject |
 | Missing reporting metadata | Reject |
-| Incorrect known-defect label | Reject |
-| Global Playwright execution errors | Reject |
+| Incorrect defect label | Reject |
+| Global Playwright errors | Reject |
 
-The quality gate uses a strict regression policy.
-
-## 13. Retry and Flaky Test Strategy
+## 14. Retry Strategy
 
 Playwright permits up to two retries in CI.
 
-A retry can provide additional diagnostic information when a test fails unexpectedly.
+The CI verifier rejects flaky outcomes even when a later retry passes.
 
-The CI verifier rejects flaky outcomes even if a subsequent retry succeeds.
+Additional raw Allure result files may exist when retries occur.
 
-Additional Allure raw result files may be generated when retries occur.
+The local reporting verifier and CI verifier remain separate.
 
-The local Allure verifier remains separate because it expects the complete local regression without retries.
+## 15. Known Defects
 
-## 14. Known Defect Handling
-
-| Bug ID | Test ID | Description |
+| Bug ID | Scenario | Description |
 |---|---|---|
-| BUG-001 | DEF-001 | Incorrect inventory product images |
+| BUG-001 | DEF-001 | Incorrect product images |
 | BUG-002 | DEF-002 | Bolt T-Shirt cannot be added to cart |
 
-Known defect scenarios preserve their correct business assertions.
+Known defects retain correct business assertions.
 
-Conditional expected failures are used to track confirmed application defects.
+Conditional expected failures preserve defect detection.
 
-Expected defect failures are accepted by the quality gate.
+An unexpected pass requires investigation because it may indicate that a defect was fixed.
 
-An unexpected pass requires investigation because it may indicate a defect fix.
-
-A successful expected-failure outcome does not establish correct application behavior.
-
-## 15. Reporting Architecture
-
-Four reporters execute during the regression.
+## 16. Reporting Outputs
 
 | Reporter | Output |
 |---|---|
@@ -250,52 +253,33 @@ Four reporters execute during the regression.
 | JSON | test-results/run-summary.json |
 | Allure | allure-results/ |
 
-The Allure CLI generates the interactive report after execution.
+Generated reports:
 
-Report generation and artifact upload are configured to continue after regression failures when results are available.
+- allure-report/
+- test-results/public-allure-report/
 
-The original failing workflow status is not intentionally suppressed.
+The complete private report remains available separately from the public report.
 
-## 16. Workflow Artifacts
+Private report generation and evidence upload are configured to continue after regression failures when the required results exist.
 
-| Artifact | Content |
+Public report generation requires successful preceding execution stages.
+
+## 17. Workflow Artifacts
+
+| Artifact | Retention |
 |---|---|
-| playwright-html-report | Native HTML report |
-| allure-report | Generated Allure report |
-| allure-raw-results | Raw Allure results |
-| allure-history | Current execution history file |
-| test-execution-evidence | JSON results and available screenshots, videos and traces |
+| playwright-html-report | 14 days |
+| allure-report | 14 days |
+| allure-raw-results | 14 days |
+| allure-history | 14 days |
+| test-execution-evidence | 14 days |
+| public-allure-report-preview | 14 days |
+| allure-history-state-v1 | 90 days requested |
+| github-pages-N | Pages artifact retention policy |
 
-Configured artifact retention: 14 days.
-
-Generated files are not committed directly to source control.
-
-## 17. GitHub Actions Summary
-
-The verification utility publishes execution information using:
-
-`GITHUB_STEP_SUMMARY`
-
-The summary contains:
-
-- Quality gate status.
-- Unique business scenarios.
-- Configured test executions.
-- Total execution attempts.
-- Normal passes.
-- Expected defect failures.
-- Unexpected or unclassified outcomes.
-- Retried tests.
-- Flaky tests.
-- Allure result file count.
-- Allure execution identities.
-- Reporting metadata verification.
-- Known defect execution details.
-- Individual acceptance checks.
+Artifact retention is subject to repository and platform policies.
 
 ## 18. Concurrency Management
-
-The workflow uses the following configuration:
 
 ```yaml
 concurrency:
@@ -303,187 +287,315 @@ concurrency:
   cancel-in-progress: true
 ```
 
-Workflow executions in the same group are coordinated.
+Overlapping workflow requests in the same concurrency group are coordinated.
 
-A newer request can cancel an outdated running workflow.
+A newer request can cancel an outdated execution.
 
-This reduces unnecessary overlapping execution and resource consumption.
+This reduces unnecessary runner resource usage.
 
 ## 19. Technical Issue - Workflow Cancellation
 
 | Field | Details |
 |---|---|
 | Issue ID | TECH-CI-001 |
-| Category | CI infrastructure |
-| Workflow Run | 4 |
-| Observed Run Attempt | 2 |
+| Run | 4 |
+| Attempt | 2 |
 | Commit | 93fd62b |
-| Branch | main |
-| Observed Status | Cancelled |
-| Observed Duration | 5 minutes 14 seconds |
-| Artifacts | Not available in the observed cancelled attempt |
-
-### Observed Error
+| Status | Cancelled |
+| Duration | 5m 14s |
 
 GitHub reported that a higher-priority waiting request existed for the same concurrency group.
 
-### Cause
+The cancellation was caused by overlapping workflow requests under the configured concurrency policy.
 
-The workflow was configured with cancel-in-progress enabled.
+Resolution:
 
-Overlapping requests caused the observed running workflow to be cancelled.
+- Inspect active and queued workflows.
+- Execute one independent workflow.
+- Avoid repeatedly triggering manual executions.
+- Preserve concurrency control.
 
-This does not establish an application failure.
+This was a CI infrastructure event, not an application defect.
 
-### Resolution
+Phase 10 subsequent completion was confirmed by the project owner.
 
-- Inspect active and queued workflow executions.
-- Execute one workflow independently.
-- Avoid overlapping manual execution requests.
-- Preserve the existing concurrency configuration.
+## 20. GitHub Actions Summary
 
-### Rejected Alternatives
+The CI verifier writes Markdown to GITHUB_STEP_SUMMARY.
 
-- Removing concurrency without investigation.
-- Changing application assertions.
-- Increasing timeouts without execution evidence.
-- Repeatedly triggering additional workflows.
+Summary information includes:
 
-### Verification
+- Quality gate status.
+- Unique business scenarios.
+- Configured test executions.
+- Total execution attempts.
+- Normal passes.
+- Expected defect failures.
+- Unexpected outcomes.
+- Retried tests.
+- Flaky tests.
+- Allure result files.
+- Allure execution identities.
+- Complete metadata count.
+- Known defect outcomes.
+- Acceptance checks.
 
-The project owner subsequently confirmed completion of the remote workflow verification checklist.
+Phase 11 also publishes history counts and publication configuration.
 
-The successful run's exact attempt, duration, outcome statistics and individual artifact contents were not independently reviewed.
+## 21. Security and Permissions
 
-## 20. CI Status Badge
+Workflow-level permission:
 
-The repository README contains a GitHub Actions workflow status badge.
+```yaml
+permissions:
+  contents: read
+```
 
-The badge provides visibility into the relevant workflow status.
+Regression job permissions:
 
-External visibility depends on repository access permissions.
+```yaml
+permissions:
+  contents: read
+  actions: read
+```
 
-## 21. Security
+Deployment job permissions:
 
-- Repository permissions are read-only.
-- Checkout credentials are not persisted.
-- Authentication state is generated during execution.
-- Authentication state is excluded from configured artifact paths.
-- Generated reports remain outside source control.
-- Report evidence may contain execution metadata and synthetic customer data.
-- Public report publication requires a separate evidence review.
+```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+```
 
-No additional repository secret is required for the existing SauceDemo demonstration accounts.
+Checkout credentials are not persisted.
 
-## 22. Execution History
+Authentication state is excluded from configured artifact paths.
 
-The current Allure history file is uploaded as an artifact when available.
+Public reporting uses approved metadata rather than complete private evidence.
 
-GitHub-hosted runners use fresh execution environments.
-
-Uploading a history file does not automatically restore history during subsequent workflow runs.
-
-Persistent CI history management is planned for Phase 11.
-
-## 23. Local Verification Commands
+## 22. Local Verification Commands
 
 ```bash
 node --check scripts/verify-ci.cjs
+node --check scripts/build-public-report.cjs
 npm run typecheck
 npm run test:list
 npm run test:allure
 npm run allure:verify
 npm run ci:verify
+npm run allure:generate
+npm run report:public
 ```
 
-## 24. Manual Workflow Execution
+## 23. Manual Execution
 
-1. Open the GitHub repository.
-2. Select Actions.
-3. Select SauceDemo E2E CI.
-4. Select Run workflow.
-5. Choose the main branch.
-6. Trigger the workflow once.
-7. Inspect execution status and artifacts.
+1. Open the repository Actions tab.
+2. Select SauceDemo E2E CI.
+3. Select Run workflow.
+4. Choose main.
+5. Trigger the workflow once.
+6. Inspect the execution summary and artifacts.
 
-Avoid creating overlapping requests for the same concurrency group.
+Avoid overlapping manual workflow requests.
 
-## 25. Troubleshooting
+## 24. Troubleshooting
 
-| Issue | Recommended Investigation |
+| Issue | Investigation |
 |---|---|
-| Dependency installation failure | Inspect lockfile and npm logs |
-| TypeScript compilation failure | Inspect compiler errors |
-| Browser installation failure | Inspect installation and dependency logs |
+| Dependency installation failure | Inspect npm logs and lockfile |
+| Compilation error | Inspect TypeScript diagnostics |
+| Browser installation failure | Inspect browser setup logs |
 | Regression failure | Inspect Playwright report and trace |
-| Unexpected defect pass | Retest application behavior |
 | Flaky outcome | Inspect failed and successful attempts |
-| Missing Allure metadata | Inspect reporting fixture and raw results |
-| Quality gate failure | Inspect verification summary |
-| Workflow cancellation | Inspect concurrency and active requests |
-| Missing artifacts | Inspect generation and upload steps |
+| Quality gate failure | Inspect execution summary |
+| Metadata failure | Inspect raw result labels |
+| Cancellation | Inspect concurrency and active requests |
+| Missing history | Inspect history artifact availability |
+| Deployment skipped | Inspect branch and publication variable |
+| Deployment failure | Inspect Pages job logs |
 
-## 26. Architecture Decisions
+## 25. Architecture Decisions
 
 | Alternative | Decision |
 |---|---|
 | Starter workflow | Replaced |
-| Duplicate workflows | Rejected |
+| Duplicate regression workflows | Rejected |
 | npm install in CI | Not selected |
 | npm ci | Selected |
-| Single CI job | Selected |
+| Single regression job | Selected |
 | Browser matrix | Deferred |
-| Fixed raw result count in CI | Rejected |
+| Fixed CI raw result count | Rejected |
 | Retry-aware verification | Selected |
 | Silently accept flaky tests | Rejected |
 | Commit generated reports | Rejected |
-| Upload report artifacts | Selected |
+| Upload artifacts | Selected |
 | Concurrency control | Preserved |
 
-## 27. Verification Status
+## 26. Phase 10 Verification History
 
-The implementation commit and workflow triggering were observed in GitHub screenshots.
+The implementation commit and workflow triggering were observed.
 
 The initial concurrency cancellation was independently observed.
 
-The project owner subsequently confirmed remote verification.
+Subsequent Phase 10 remote verification and version release were confirmed by the project owner.
 
-The latest successful CI execution statistics and individual artifact contents are not independently recorded.
+Exact successful Phase 10 duration and complete artifact contents were not independently recorded.
 
-The established regression acceptance baseline remains 45 business scenarios and 136 configured executions.
+Phase 11 provides additional measured remote execution evidence.
 
-## 28. Limitations
+## 27. CI Status Badge
 
-- SauceDemo availability is an external dependency.
+The README includes a GitHub Actions status badge.
+
+The badge provides workflow status visibility subject to repository access permissions.
+
+The README also includes a separate public Allure report link.
+
+## 28. Current Limitations
+
+- SauceDemo availability is external to the framework.
 - Execution duration varies with runner conditions.
-- A successful CI run does not establish long-term stability.
-- Action major versions are not immutable commit pins.
-- Artifact retention is subject to repository policy.
-- The quality gate assumes the complete regression.
-- Persistent CI history is not yet implemented.
-- Public report delivery is not yet implemented.
-- This pipeline does not deploy the external SauceDemo application.
+- Successful runs do not establish long-term stability.
+- Workflow action major versions are not immutable commit pins.
+- The quality gate assumes complete regression.
+- Artifact history is subject to retention.
+- The workflow does not deploy the external SauceDemo application.
+- Docker execution remains a future enhancement.
 
-## 29. Future Improvements
+## 29. Phase 11 - Persistent History
 
-- Persistent Allure history.
-- GitHub Pages report publication.
-- Docker-based automation execution.
-- Final regression verification.
-- Portfolio-ready documentation.
+The workflow restores previous history before generating updated reports.
+
+History artifact:
+
+`allure-history-state-v1`
+
+Contents:
+
+```text
+private.jsonl
+public.jsonl
+```
+
+Requested retention:
+
+90 days.
+
+Eligible previous main-branch history is restored using the GitHub API.
+
+The current run is excluded from the restoration search.
+
+Private and public histories are maintained separately.
+
+## 30. Phase 11 - Public Report Deployment
+
+### Deployment Source
+
+GitHub Actions.
+
+### Deployment Environment
+
+`github-pages`
+
+### Publication Variable
+
+`PUBLISH_PUBLIC_REPORT`
+
+### Deployment Conditions
+
+- Successful regression.
+- Successful CI quality gate.
+- Successful sanitized report generation.
+- Successful public file verification.
+- Main-branch execution.
+- Non-pull-request event.
+- Current main commit verification.
+- Publication variable set to true.
+
+The public deployment job uses actions/deploy-pages@v4.
+
+The Pages artifact uses actions/upload-pages-artifact@v4.
+
+## 31. Measured Remote Execution Results
+
+| Metric | Run 9 | Run 10 |
+|---|---:|---:|
+| Commit | 661b2c8 | 661b2c8 |
+| Workflow Status | Success | Success |
+| Business Scenarios | 45 | 45 |
+| Configured Executions | 136 | 136 |
+| Total Execution Attempts | 136 | 136 |
+| Normal Passes | 130 | 130 |
+| Expected Defect Failures | 6 | 6 |
+| Unexpected Outcomes | 0 | 0 |
+| Retried Tests | 0 | 0 |
+| Flaky Tests | 0 | 0 |
+| Artifacts | 7 | 8 |
+| Duration | 6m 45s | 8m 21s |
+| Quality Gate | Passed | Passed |
+| Pages Deployment | Skipped | Success |
+
+Run 9 used attempt 3.
+
+Run 10 verified manual execution and public deployment.
+
+## 32. History Restoration Evidence
+
+| History | Run 9 | Run 10 |
+|---|---:|---:|
+| Private | 1 | 2 |
+| Public | 1 | 2 |
+
+Observed message:
+
+Previous history artifact restored successfully.
+
+Cross-run history persistence was verified.
+
+## 33. Reporting Status Distinction
+
+The custom CI quality gate passes when all configured acceptance criteria are satisfied.
+
+The public Allure report preserves six failed application executions corresponding to confirmed known defects.
+
+Allure therefore displays a Report failed banner.
+
+This does not indicate a failed CI pipeline or failed Pages deployment.
+
+Expected defect failures are not normal application passes.
+
+## 34. Live Report
+
+https://shaddy007.github.io/saucedemo-playwright-automation/
+
+Live report rendering was observed.
+
+Unauthenticated access requires separate confirmation.
+
+## 35. Documentation References
+
+- [Framework Architecture](framework-architecture.md)
+- [Reporting Architecture](reporting.md)
+- [Test Coverage](test-coverage.md)
+- [GitHub Pages Reporting](pages-reporting.md)
+
+## 36. Next Milestone
+
+Phase 12 - Docker Integration.
+
+The next milestone will focus on reproducible container-based automation execution.
 
 ---
 
-**Current Milestone:** Phase 10
+**Latest Milestone:** Phase 11
 
-**Implementation Status:** Completed
+**CI Quality Gate:** Passed
 
-**Remote Verification:** User-confirmed
+**Pages Deployment:** Verified
 
-**Planned Business Scenarios:** 45
+**Persistent History:** Verified
 
-**Confirmed Application Defects:** 2
+**Target Release:** v1.4.0
 
-**Target Release:** v1.3.0
-
-**Next Milestone:** Phase 11 - GitHub Pages Report Publishing
+**Next Milestone:** Docker Integration

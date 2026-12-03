@@ -1,30 +1,30 @@
 # Test Reporting Architecture
 
-## 1. Overview
+## 1. Project Overview
 
 | Field | Details |
 |---|---|
-| Project | SauceDemo E-commerce E2E Test Automation |
+| Project | SauceDemo E-commerce E2E Automation |
 | Automation Framework | Playwright |
-| Programming Language | TypeScript |
-| Reporting Framework | Allure Report 3 |
-| Milestone | Phase 9 - Reporting Integration |
-| Target Version | v1.2.0 |
-| Implementation Status | Completed |
-| Local Verification | User-confirmed |
+| Language | TypeScript |
+| Reporting Engine | Allure Report 3 |
+| Observed Allure Version | 3.33.0 |
+| CI Provider | GitHub Actions |
+| Public Hosting | GitHub Pages |
+| Current Milestone | Phase 11 |
+| Target Release | v1.4.0 |
 
 ## 2. Reporting Objectives
 
-- Provide professional automation execution reports.
-- Preserve Playwright's built-in debugging capabilities.
-- Organize tests by business features.
-- Display scenario identifiers and test severity.
-- Identify browser-specific executions.
-- Preserve screenshots, videos, steps and attachments.
-- Maintain known application defect traceability.
-- Support historical execution analysis.
-- Distinguish expected failures from normal passes.
-- Prepare the framework for CI/CD report publishing.
+- Provide clear execution feedback.
+- Preserve detailed debugging evidence.
+- Maintain requirement and scenario traceability.
+- Organize tests by business functionality.
+- Identify known application defects.
+- Verify execution results programmatically.
+- Detect unexpected outcomes and flaky tests.
+- Maintain historical execution data.
+- Publish sanitized public automation reports.
 
 ## 3. Reporting Architecture
 
@@ -36,99 +36,262 @@ flowchart TD
     C --> E[HTML Reporter]
     C --> F[JSON Reporter]
     C --> G[Allure Reporter]
-    F --> H[Execution Verification Utility]
-    G --> I[Allure Raw Results]
-    I --> J[Allure CLI]
-    J --> K[Interactive Allure Report]
-    J --> L[Execution History]
+    F --> H[Execution Verification]
+    G --> H
+    G --> I[Private Allure Report]
+    I --> J[Private History]
+    H --> K[Sanitized Result Builder]
+    K --> L[Public Allure Report]
+    L --> M[Public History]
+    L --> N[GitHub Pages]
 ```
 
-## 4. Configured Reporters
+## 4. Reporter Responsibilities
 
-| Reporter | Responsibility | Output |
-|---|---|---|
-| Line | Terminal execution feedback | Terminal |
-| HTML | Native Playwright debugging report | playwright-report/ |
-| JSON | Machine-readable execution results | test-results/run-summary.json |
-| Allure | Business-oriented test reporting | allure-results/ |
-
-Multiple reporters operate during the same execution.
-
-The Allure CLI processes raw results to generate
-the interactive report.
-
-## 5. Reporting Dependencies
-
-| Package | Responsibility |
+| Reporter | Responsibility |
 |---|---|
-| allure-playwright | Collect Playwright execution results |
-| allure-js-commons | Apply reporting metadata |
-| allure | Generate and serve Allure 3 reports |
+| Line | Real-time terminal feedback |
+| HTML | Native Playwright execution report |
+| JSON | Machine-readable execution data |
+| Allure | Business-oriented reporting and metadata |
 
-Exact installed package versions are maintained
-in package.json and package-lock.json.
+The framework retains Playwright HTML alongside Allure because the reports serve complementary purposes.
 
-Allure Report 3 uses a Node.js-based CLI and does
-not require a separate Java installation.
+## 5. Allure Dependencies
 
-## 6. Reporting File Structure
+The reporting integration uses:
 
-```text
-reporting/
-    allureMetadata.ts
+- allure-playwright
+- allure-js-commons
+- allure
 
-scripts/
-    clean-allure.cjs
-    verify-allure.cjs
+Installation command used during Phase 9:
 
-allurerc.mjs
-playwright.config.ts
-fixtures/testFixtures.ts
+```bash
+npm install --save-dev --save-exact allure-playwright@3 allure-js-commons@3 allure@3
 ```
 
-Generated artifacts:
+Installed package versions are recorded in package.json and package-lock.json.
 
-```text
-allure-results/
-allure-report/
-allure-history.jsonl
-playwright-report/
-test-results/
+Verify installed dependencies:
+
+```bash
+npm ls allure-playwright allure-js-commons allure
 ```
 
-Generated reporting artifacts are excluded
-from Git version control.
+Verify Allure CLI:
 
-## 7. Automatic Reporting Metadata
+```bash
+npx allure --version
+```
+
+## 6. Reporter Configuration
+
+Configuration source:
+
+`playwright.config.ts`
+
+Reporter configuration excerpt:
+
+```typescript
+reporter: [
+  ['line'],
+  [
+    'html',
+    {
+      outputFolder: 'playwright-report',
+      open: 'never',
+    },
+  ],
+  [
+    'json',
+    {
+      outputFile: 'test-results/run-summary.json',
+    },
+  ],
+  [
+    'allure-playwright',
+    {
+      resultsDir: 'allure-results',
+      detail: false,
+      suiteTitle: true,
+      globalLabels: [
+        {
+          name: 'epic',
+          value: 'SauceDemo E-commerce',
+        },
+        {
+          name: 'layer',
+          value: 'UI',
+        },
+      ],
+    },
+  ],
+],
+```
+
+The full configuration additionally provides runtime environment information.
+
+## 7. Private Allure Configuration
+
+File:
+
+`allurerc.mjs`
+
+```javascript
+export default {
+  name: 'SauceDemo E-commerce Automation Report',
+
+  output: './allure-report',
+
+  historyPath: './allure-history.jsonl',
+
+  appendHistory: true,
+
+  plugins: {
+    awesome: {
+      options: {
+        reportName: 'SauceDemo E-commerce E2E Test Automation',
+
+        reportLanguage: 'en',
+
+        singleFile: false,
+
+        groupBy: [
+          'epic',
+          'feature',
+          'story',
+        ],
+      },
+    },
+  },
+
+  categories: {
+    rules: [
+      {
+        name: 'Execution Timeouts',
+        matchers: {
+          statuses: ['failed', 'broken'],
+          message: /timeout|timed out/i,
+        },
+      },
+      {
+        name: 'Unexpected Test Failures',
+        matchers: {
+          statuses: ['failed'],
+        },
+      },
+      {
+        name: 'Broken Test Executions',
+        matchers: {
+          statuses: ['broken'],
+        },
+      },
+    ],
+  },
+};
+```
+
+## 8. Generated Reporting Files
+
+| Path | Responsibility |
+|---|---|
+| playwright-report/ | Native HTML report |
+| test-results/run-summary.json | JSON execution summary |
+| allure-results/ | Raw Allure results |
+| allure-report/ | Generated private Allure report |
+| allure-history.jsonl | Private execution history |
+
+Generated outputs are excluded from version control.
+
+## 9. Automatic Reporting Metadata
 
 File:
 
 `reporting/allureMetadata.ts`
 
-Main responsibilities:
+The metadata module extracts scenario identifiers from existing test titles.
 
-- Extract scenario identifiers from test titles.
-- Map scenario prefixes to business features.
-- Generate story names from test titles.
-- Assign test severity.
-- Record browser project labels.
-- Identify known application defects.
-- Link defect scenarios to bug documentation.
+It applies business grouping and reporting labels automatically.
 
-The framework uses centralized metadata mapping
-instead of repeating Allure API calls inside
-every business test.
+Reporting information includes:
 
-## 8. Automatic Fixture
+- Epic.
+- Feature.
+- Story.
+- Severity.
+- Scenario identifier.
+- Browser project.
+- Known defect identifier.
+- Known defect links.
+- Known defect tags.
 
-File:
+## 10. Business Feature Mapping
+
+| Prefix | Feature |
+|---|---|
+| AUTH | Authentication |
+| INV | Inventory and Sorting |
+| PD | Product Details |
+| CART | Shopping Cart |
+| CI | Checkout Information |
+| CO | Checkout Overview and Completion |
+| MENU | Menu and Navigation |
+| DEF | Known Defect Detection |
+| SETUP | Framework Setup |
+
+Existing scenario identifiers are preserved.
+
+## 11. Severity Mapping
+
+| Severity | Business Scenarios |
+|---|---:|
+| Blocker | 2 |
+| Critical | 39 |
+| Normal | 4 |
+| Total | 45 |
+
+Blocker scenarios:
+
+- AUTH-001
+- CO-006
+
+Normal scenarios:
+
+- AUTH-008
+- INV-003
+- MENU-001
+- MENU-003
+
+The remaining business scenarios are Critical.
+
+Authentication setup is classified separately as Critical.
+
+Test importance is not equivalent to application defect severity.
+
+## 12. Browser Metadata
+
+The browserProject label identifies the Playwright project associated with each execution.
+
+Configured projects:
+
+- setup
+- chromium
+- firefox
+- webkit
+- chromium-authenticated
+- firefox-authenticated
+- webkit-authenticated
+
+This metadata supports browser-specific execution analysis.
+
+## 13. Automatic Fixture
+
+Source:
 
 `fixtures/testFixtures.ts`
 
-The existing custom fixtures are preserved.
-
-An additional automatic fixture applies
-reporting metadata before business execution.
+The automatic metadata fixture applies reporting information before business test execution.
 
 ```typescript
 allureMetadata: [
@@ -142,432 +305,446 @@ allureMetadata: [
 ],
 ```
 
-The automatic fixture does not need to be
-explicitly requested by individual tests.
+The existing ten custom fixtures were preserved.
 
-Total custom fixtures: 11.
+The reporting fixture increased the total custom fixture count to eleven.
 
-## 9. Business Feature Mapping
+## 14. Known Defect Metadata
 
-| Prefix | Feature | Scenarios |
-|---|---|---:|
-| AUTH | Authentication | 8 |
-| INV | Inventory and Sorting | 7 |
-| PD | Product Details | 5 |
-| CART | Shopping Cart | 6 |
-| CI | Checkout Information | 6 |
-| CO | Checkout Overview and Completion | 6 |
-| MENU | Menu and Navigation | 5 |
-| DEF | Known Defect Detection | 2 |
-| Total | | 45 |
-
-Authentication storage-state setup is classified
-separately from business scenarios.
-
-## 10. Test Severity Strategy
-
-| Severity | Business Scenarios |
-|---|---:|
-| Blocker | 2 |
-| Critical | 39 |
-| Normal | 4 |
-| Total | 45 |
-
-### Blocker Scenarios
-
-- AUTH-001
-- CO-006
-
-### Normal Scenarios
-
-- AUTH-008
-- INV-003
-- MENU-001
-- MENU-003
-
-Remaining business scenarios are classified
-as Critical under the current mapping.
-
-This classification represents the current
-test importance policy.
-
-Test severity must not be confused with
-application defect severity.
-
-The mapping may be refined through future
-risk-based test planning.
-
-## 11. Reporting Labels
-
-| Label | Purpose |
-|---|---|
-| epic | Overall application grouping |
-| feature | Business module |
-| story | Individual business behavior |
-| severity | Test importance |
-| scenarioId | Existing scenario identifier |
-| browserProject | Playwright project |
-| bugId | Known application defect identifier |
-| tag | Test categorization |
-| layer | UI automation classification |
-
-Existing smoke, regression, negative, e2e
-and defect tags remain available.
-
-## 12. Cross-Browser Reporting
-
-| Browser | Standard Project | Authenticated Project |
-|---|---|---|
-| Chromium | chromium | chromium-authenticated |
-| Firefox | firefox | firefox-authenticated |
-| WebKit | webkit | webkit-authenticated |
-
-Browser project labels provide traceability
-between business scenarios and browser-specific
-execution results.
-
-## 13. Test Steps and Evidence
-
-Existing Playwright test steps are preserved.
-
-Supported evidence includes:
-
-- Business test steps.
-- Failure screenshots.
-- Failure videos.
-- Generated customer data.
-- Expected order summaries.
-- Product image comparisons.
-- Cart behavior comparisons.
-- Known defect screenshots.
-
-The native Playwright HTML report remains
-available for detailed debugging and trace access.
-
-The Allure reporter uses detail: false to reduce
-unnecessary low-level reporting noise.
-
-## 14. Known Defect Reporting
-
-| Bug ID | Test ID | Description |
+| Bug ID | Scenario | Description |
 |---|---|---|
 | BUG-001 | DEF-001 | Incorrect inventory product images |
 | BUG-002 | DEF-002 | Bolt T-Shirt cannot be added to cart |
 
 Known defect scenarios include:
 
-- A known-defect tag.
-- A bug identifier.
-- A defect documentation link.
-- A descriptive explanation.
-- Existing application comparison evidence.
+- known-defect tag.
+- bugId label.
+- Associated defect documentation link.
+- Expected-failure description.
 
-Defect documentation:
+Known defects retain correct business assertions.
 
-- [BUG-001](bug-reports/BUG-001.md)
-- [BUG-002](bug-reports/BUG-002.md)
+## 15. Evidence Attachments
 
-The existing expected-failure strategy remains
-unchanged.
+Private reporting preserves available intentional attachments.
 
-Known defects are not skipped or considered
-correct application behavior.
+Examples:
 
-## 15. Expected Failure Interpretation
+- Generated Customer Data.
+- Expected Order Summary.
+- Product Image Comparison.
+- Problem User Inventory Screenshot.
+- Add to Cart Defect Comparison.
+- Before and after add-to-cart screenshots.
+- Cart contents after the add attempt.
 
-A successful Playwright execution outcome does
-not always indicate correct application behavior.
+Playwright also preserves configured failure screenshots, traces and videos when available.
 
-The configured baseline includes standard
-functional tests and expected defect failures.
+## 16. Expected Failure Strategy
 
-| Execution Classification | Baseline Count |
-|---|---:|
-| Normal business passes | 129 |
-| Authentication setup | 1 |
-| Expected defect failures | 6 |
-| Total successful outcomes | 136 |
-| Confirmed unique application defects | 2 |
+Conditional expected failures represent confirmed application defects.
 
-Expected failures must remain distinguishable
-from normal application passes.
+The expected-failure strategy does not remove business assertions.
 
-Allure status presentation can differ from the
-underlying Playwright expected-failure semantics.
+The private reporting layer preserves defect metadata and evidence.
 
-The independent JSON verification utility
-provides additional outcome validation.
+The raw Playwright JSON report provides structured expected and actual execution statuses.
 
-## 16. Independent Reporting Verification
+A successful runner outcome does not establish that the application is defect-free.
+
+## 17. Local Reporting Verification
 
 File:
 
 `scripts/verify-allure.cjs`
 
-The script reads:
+Command:
 
-- Playwright JSON execution results.
-- Allure raw result files.
+```bash
+npm run allure:verify
+```
 
-It evaluates:
+The utility validates the complete local regression baseline.
 
-- Unique business scenario count.
-- Total test execution count.
-- Normal passes.
-- Expected failures.
-- Unexpected or unclassified outcomes.
-- Cross-browser defect execution coverage.
-- Allure result file count.
-- Metadata availability.
-- Known defect labels.
+It expects full scenario coverage without retries.
 
-Full local regression acceptance criteria:
+Expected baseline:
 
-| Metric | Required Baseline |
+| Metric | Required Result |
 |---|---:|
-| Unique business scenarios | 45 |
-| Total executions | 136 |
-| Normal passes including setup | 130 |
-| Expected defect failures | 6 |
-| Other outcomes | 0 |
-| Allure result files | 136 |
-| Results with required metadata | 136 |
-| Known defect results | 6 |
+| Business Scenarios | 45 |
+| Total Executions | 136 |
+| Normal Passes | 130 |
+| Expected Defect Failures | 6 |
+| Unexpected Outcomes | 0 |
+| Raw Allure Result Files | 136 |
+| Metadata-Complete Results | 136 |
 
-The verification script is designed for the
-complete local regression without retries.
-
-Filtered test runs and CI retries require
-different result-count expectations.
-
-## 17. Execution History
+## 18. CI Reporting Verification
 
 File:
 
-`allure-history.jsonl`
+`scripts/verify-ci.cjs`
 
-History configuration is maintained in:
+Command:
 
-`allurerc.mjs`
+```bash
+npm run ci:verify
+```
 
-The history file is preserved across independent
-report-producing executions.
+The CI utility validates scenario and browser execution identities.
 
-Old raw results are cleaned before each new
-Allure regression execution.
+It distinguishes configured executions from retry attempts.
 
-Repeated report generation from the same raw
-results should not be used to simulate history.
+Flaky outcomes and unexpected results are rejected.
 
-Meaningful trend analysis requires multiple
-independent execution cycles.
+Additional raw Allure result files are permitted when attributable to configured retry behavior and consistent with the acceptance policy.
 
-## 18. Report Cleanup Utility
+## 19. Cleanup Strategy
 
 File:
 
 `scripts/clean-allure.cjs`
+
+Command:
+
+```bash
+npm run allure:clean
+```
 
 The cleanup utility removes:
 
 - allure-results/
 - allure-report/
 
-The execution history file is preserved.
+The private Allure history file is preserved.
 
-The utility uses Node.js filesystem APIs
-to support cross-platform execution.
+The standard full reporting command runs cleanup before executing the complete regression.
 
-## 19. Reporting Commands
+## 20. Reporting Commands
 
 | Command | Purpose |
 |---|---|
-| npm run allure:clean | Clean generated report directories |
-| npm run test:allure | Execute a clean full regression |
-| npm run allure:generate | Generate the Allure report |
-| npm run allure:open | Open the Allure report |
-| npm run allure:verify | Verify complete regression outcomes |
-| npm run allure:report | Generate and open the report |
-| npm run report | Open the Playwright HTML report |
+| npm run report | Open native HTML report |
+| npm run allure:clean | Clean private generated reporting directories |
+| npm run test:allure | Execute regression with clean Allure results |
+| npm run allure:generate | Generate private report |
+| npm run allure:open | Open private report |
+| npm run allure:report | Generate and open private report |
+| npm run allure:verify | Validate local regression |
+| npm run ci:verify | Validate retry-aware CI results |
+| npm run report:public | Generate sanitized public report |
 
-## 20. Recommended Reporting Workflow
+## 21. Recommended Local Workflow
 
-### Step 1 - TypeScript Validation
-
-```powershell
+```bash
 npm run typecheck
-```
-
-### Step 2 - Test Discovery
-
-```powershell
-npm run test:list
-```
-
-### Step 3 - Complete Regression
-
-```powershell
 npm run test:allure
-```
-
-### Step 4 - Outcome Verification
-
-```powershell
 npm run allure:verify
-```
-
-### Step 5 - Report Generation
-
-```powershell
+npm run ci:verify
 npm run allure:generate
+npm run report:public
 ```
 
-### Step 6 - Open Report
+Open the private report:
 
-```powershell
+```bash
 npm run allure:open
 ```
 
-### Step 7 - Dependency Audit
+Open the public report on Windows:
 
 ```powershell
-npm run audit:deps
+Start-Process (Resolve-Path "test-results/pages-site/index.html").Path
 ```
 
-## 21. Technical Issue - TypeScript Enum Comparison
+## 22. Technical Issue - Reporting Metadata
 
 | Field | Details |
 |---|---|
 | Issue ID | TECH-REP-001 |
+| Error | TS2367 |
 | File | reporting/allureMetadata.ts |
-| Error Code | TS2367 |
-| Category | TypeScript compilation |
-| Status | Resolved, user-confirmed |
+| Cause | Comparison between distinct enum members |
+| Resolution | Return the intended severity directly |
 
-### Root Cause
+The correction did not use forced casts, any or TypeScript error suppression.
 
-The initial severity function compared two
-distinct enum values:
+This was an implementation issue rather than an application defect.
 
-```typescript
-Severity.CRITICAL === Severity.NORMAL
-```
+Phase 11 TypeScript verification completed successfully.
 
-The comparison could never evaluate to true.
+## 23. Generated File Security
 
-TypeScript identified the comparison as
-unintentional because the enum values did
-not overlap.
+Excluded generated paths include:
 
-### Resolution
-
-```typescript
-function getSeverity(scenarioId: string): Severity {
-  if (criticalScenarios.has(scenarioId)) {
-    return Severity.BLOCKER;
-  }
-
-  if (normalScenarios.has(scenarioId)) {
-    return Severity.NORMAL;
-  }
-
-  return Severity.CRITICAL;
-}
-```
-
-The unnecessary comparison was removed.
-
-No type-check suppression or unsafe type
-conversion was introduced.
-
-## 22. Reporting Security
-
-Generated reports may contain screenshots,
-execution metadata and synthetic customer data.
-
-The following artifacts must not be committed
-directly to the source repository:
-
+- node_modules/
+- playwright/.auth/
+- playwright-report/
+- test-results/
 - allure-results/
 - allure-report/
 - allure-history.jsonl
-- playwright-report/
-- test-results/
-- playwright/.auth/
-- node_modules/
+- Environment files.
 
-Authentication storage state must remain private.
+Authentication storage state is not committed.
 
-Defect links currently point to repository
-documentation and require repository access.
+Raw private reporting evidence requires security review before external exposure.
 
-Public report publishing requires a separate
-review of evidence and sensitive information.
+## 24. Phase 9 Reporting Verification
 
-## 23. Architecture Decisions
+Phase 9 introduced Allure reporting, automatic metadata and local result verification.
+
+The project owner confirmed reporting review, commit and release.
+
+The exact successful Phase 9 execution duration and complete raw result contents were not independently recorded.
+
+The previously established regression scope remained unchanged.
+
+## 25. Phase 10 Reporting Integration
+
+GitHub Actions introduced:
+
+- Automated regression.
+- Retry-aware quality gate.
+- Automatic Allure generation.
+- Private report artifacts.
+- Raw execution evidence.
+- GitHub Actions execution summary.
+- Current history artifact upload.
+
+Phase 10 remote verification was confirmed by the project owner.
+
+## 26. Reporting Architecture Decisions
 
 | Alternative | Decision |
 |---|---|
-| HTML reporting only | Retained but extended |
-| Replace HTML with Allure | Rejected |
-| Allure Report 2 | Not selected |
-| Global Allure installation | Rejected |
-| Manual metadata in every test | Rejected |
-| Automatic reporting fixture | Selected |
-| Centralized metadata mapping | Selected |
-| Independent JSON verification | Selected |
-| Commit generated report artifacts | Rejected |
+| Replace Playwright HTML completely | Rejected |
+| Retain both visual reports | Selected |
+| Manually add metadata to every test | Rejected |
+| Centralized automatic metadata | Selected |
+| Commit generated reports | Rejected |
+| Independent JSON result verification | Selected |
+| Retry-aware CI verification | Selected |
 
-## 24. Verification Status
+## 27. Phase 11 - Public Reporting
 
-The project owner confirmed completion of the
-reporting implementation, local verification
-and manual report inspection.
+A separate reporting configuration and public result builder were introduced.
 
-The previously verified Phase 8 baseline
-contained 45 business scenarios and 136
-successful Playwright execution outcomes.
+Files:
 
-Phase 9 retains the same planned functional scope.
+- allure.public.config.mjs
+- scripts/build-public-report.cjs
 
-Detailed Phase 9 terminal output and dashboard
-screenshots are not included in this document.
+The existing private Allure configuration remains unchanged.
 
-The result counts in Section 16 represent the
-configured full-regression acceptance criteria.
+## 28. Public Reporting Configuration
 
-## 25. Limitations
+File:
 
-- Individual Phase 9 result files were not independently reviewed.
-- Exact execution duration is not recorded here.
-- No new dependency vulnerability count is claimed without audit evidence.
-- Historical trends require multiple independent executions.
-- The verification utility assumes a full local regression.
-- Expected-failure reporting requires careful interpretation.
-- The current severity mapping is a project-specific policy.
-- Repository documentation links require appropriate access.
-- Automated report publishing remains a future milestone.
+`allure.public.config.mjs`
 
-## 26. Future Improvements
+```javascript
+export default {
+  name: 'SauceDemo Public Automation Report',
 
-- GitHub Actions automated execution.
-- CI-compatible result verification.
-- Report artifact upload.
-- Historical report persistence in CI.
-- GitHub Pages report publishing.
-- Docker-based execution.
-- Final portfolio documentation.
+  output: './test-results/public-allure-report',
+
+  historyPath: './test-results/public-allure-history.jsonl',
+
+  appendHistory: true,
+
+  plugins: {
+    awesome: {
+      options: {
+        reportName: 'SauceDemo E-commerce E2E Automation',
+
+        reportLanguage: 'en',
+
+        singleFile: true,
+
+        groupBy: [
+          'epic',
+          'feature',
+          'story',
+          'browserProject',
+        ],
+      },
+    },
+  },
+
+  categories: {
+    rules: [
+      {
+        name: 'Known Application Defects',
+        matchers: {
+          statuses: ['failed'],
+          message: /Expected failure: BUG-/i,
+        },
+      },
+      {
+        name: 'Unexpected Test Failures',
+        matchers: {
+          statuses: ['failed'],
+        },
+      },
+      {
+        name: 'Broken Test Executions',
+        matchers: {
+          statuses: ['broken'],
+        },
+      },
+    ],
+  },
+};
+```
+
+## 29. Private and Public Report Comparison
+
+| Configuration | Private Report | Public Report |
+|---|---|---|
+| Configuration | allurerc.mjs | allure.public.config.mjs |
+| Source | Raw Allure results | Sanitized execution results |
+| Raw Attachments | Available | Excluded |
+| Debugging Evidence | Available | Excluded |
+| History | Private JSONL | Public JSONL |
+| Output | Multi-file report | Single HTML report |
+| Distribution | Restricted artifacts | GitHub Pages |
+
+## 30. Public Result Builder
+
+The public result builder uses Playwright JSON execution data.
+
+It validates expected execution identities and final outcomes.
+
+Public result objects use approved scenario metadata.
+
+Stable history identifiers are generated from scenario IDs and browser project names.
+
+Original test titles, error stacks and attachments are not directly copied.
+
+## 31. Verified Public Report Metrics
+
+| Metric | Result |
+|---|---:|
+| Public Result Files | 136 |
+| Normal Passes | 130 |
+| Expected Defect Failures | 6 |
+| Unexpected Outcomes | 0 |
+| Raw Attachments Copied | 0 |
+| Raw Credentials Copied | 0 |
+| Pages Output Files | 2 |
+
+The public report contains 135 business executions and one authentication setup execution.
+
+## 32. Persistent Allure History
+
+Private history:
+
+`allure-history.jsonl`
+
+Public history:
+
+`test-results/public-allure-history.jsonl`
+
+Combined history artifact:
+
+`allure-history-state-v1`
+
+Requested retention:
+
+90 days.
+
+| History | Run 9 | Run 10 |
+|---|---:|---:|
+| Private | 1 | 2 |
+| Public | 1 | 2 |
+
+Previous history restoration was successfully verified between independent workflow runs.
+
+History continuity depends on artifact availability.
+
+## 33. Expected Failure Presentation
+
+The public report retains six failed application executions.
+
+BUG-001 and BUG-002 each appear across Chromium, Firefox and WebKit.
+
+The custom CI quality gate passes because these outcomes match the expected-failure strategy.
+
+Allure displays a Report failed banner because six raw test statuses remain failed.
+
+The report percentage indicator is not the normal application pass rate.
+
+No known application defect is artificially converted into a normal passed result.
+
+## 34. Public Reporting Security
+
+Public reports exclude source credentials, authentication state, customer inputs, original error stacks and raw attachments by construction.
+
+The generator uses approved scenario metadata.
+
+Selected build information may still be included by the reporting engine.
+
+Complete debugging evidence remains restricted while the repository is private.
+
+Security review is limited to the inspected output.
+
+## 35. Public Deployment
+
+GitHub Pages deployment is controlled using:
+
+`PUBLISH_PUBLIC_REPORT`
+
+The deployment job requires successful regression and reporting.
+
+Run 10 successfully deployed the public report.
+
+Live report:
+
+https://shaddy007.github.io/saucedemo-playwright-automation/
+
+## 36. Verified Remote Results
+
+| Metric | Run 9 | Run 10 |
+|---|---:|---:|
+| Total Executions | 136 | 136 |
+| Normal Passes | 130 | 130 |
+| Expected Defect Failures | 6 | 6 |
+| Unexpected Outcomes | 0 | 0 |
+| Flaky Tests | 0 | 0 |
+| Duration | 6m 45s | 8m 21s |
+| Quality Gate | Passed | Passed |
+| Pages Deployment | Skipped | Success |
+
+## 37. Limitations
+
+- Generated reports reflect the executed scenario scope.
+- A successful quality gate does not prove that the application is defect-free.
+- Expected failures remain visible in the public report.
+- Private and public history depend on artifact availability.
+- Reprocessing the same raw results is not an independent regression.
+- Public reporting intentionally excludes detailed debugging evidence.
+- Future reporting changes require renewed security review.
+
+## 38. Documentation References
+
+- [GitHub Pages Reporting](pages-reporting.md)
+- [CI/CD Architecture](ci-cd.md)
+- [Framework Architecture](framework-architecture.md)
+- [Test Coverage](test-coverage.md)
 
 ---
 
-**Milestone:** Phase 9 - Allure Reporting Integration
+**Latest Milestone:** Phase 11
 
-**Implementation Status:** Completed
+**Reporting Engine:** Allure Report 3.33.0
 
-**Local Verification:** User-confirmed
+**Public Report Deployment:** Verified
 
-**Business Scenarios:** 45
+**Persistent History:** Verified
 
-**Target Release:** v1.2.0
+**Target Release:** v1.4.0
 
-**Next Milestone:** Phase 10 - GitHub Actions CI/CD
+**Next Milestone:** Docker Integration
