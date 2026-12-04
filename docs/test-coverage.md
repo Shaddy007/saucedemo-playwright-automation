@@ -1,6 +1,6 @@
 # Test Coverage and Requirement Traceability
 
-> Current milestone: Phase 12 — Docker Integration. Sections 1–20 preserve the Phase 7 baseline; sections 21–25 record subsequent milestones. The current Docker acceptance results are in Section 25. See [Framework Architecture](framework-architecture.md), [Reporting Architecture](reporting.md), [CI/CD Architecture](ci-cd.md), [Pages Reporting](pages-reporting.md), and [Docker Integration](docker.md). Local container execution is verified; Phase 12 remote CI and release finalization are pending.
+> Current milestone: Phase 13–14. Release candidate; public verification pending. Sections 1–25 preserve historical results. Section 26 records the final native run; Section 27 records public release controls.
 
 ## 1. Project Overview
 
@@ -4988,3 +4988,33 @@ See [Docker Integration](docker.md) for architecture, execution, evidence, limit
 **Target Release:** v1.5.0
 
 **Next Milestone:** Phase 13 - Final Regression and Professional Documentation
+
+<!-- FINAL-MILESTONE-13-14 -->
+
+## 26. Phase 13 - Final Native Regression
+
+Run start (UTC): 2026-12-04T01:26:25.744Z
+
+| Metric | Observed result |
+|---|---:|
+| Business scenarios | 45 |
+| Browser engines | 3 |
+| Configured executions | 136 |
+| Execution attempts | 136 |
+| Normal passes including setup | 130 |
+| Expected defect failures | 6 |
+| Unexpected outcomes | 0 |
+| Retried executions | 0 |
+| Flaky executions | 0 |
+| Skipped executions | 0 |
+| Global Playwright errors | 0 |
+| Duration (seconds) | 179.7 |
+
+See [Test Plan](test-plan.md), [RTM](requirements-traceability-matrix.md), [Execution Summary](test-execution-summary.md) and [Defect Summary](defect-summary.md).
+
+### 26.1 TECH-PERF-002 - CART-006 Stability
+Six-worker WebKit stability improved from 4/10 to 8/10 to 10/10 scenario outcomes (setup excluded). The final 136-execution native regression and CI/Allure checks passed. Targeted 60-second scenario budget and five 15-second UI readiness assertions preserve all prior checks. See [Technical Incident](TECH-PERF-002.md). The underlying system-level cause remains unconfirmed.
+
+## 27. Phase 14 - Portfolio Publication
+
+Release candidate; public verification pending. Target version v2.0.0. See [Publication Controls](portfolio-publication.md).

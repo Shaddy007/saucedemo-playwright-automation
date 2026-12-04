@@ -1,5 +1,7 @@
 # Framework Architecture
 
+> Current release policy: Release candidate; public verification pending. Phase 14 public-safe CI supersedes older remote private artifact and mixed-history descriptions. See [Publication Controls](portfolio-publication.md). Historical results below remain unchanged.
+
 ## 1. Overview
 
 The SauceDemo E-commerce E2E Test Automation
