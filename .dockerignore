@@ -1,0 +1,63 @@
+# Exclude everything by default.
+**
+
+# Dependency manifests.
+!package.json
+!package-lock.json
+
+# Framework configurations.
+!playwright.config.ts
+!tsconfig.json
+!allurerc.mjs
+!allure.public.config.mjs
+
+# Framework source files.
+!assertions/
+!assertions/**
+
+!components/
+!components/**
+
+!fixtures/
+!fixtures/**
+
+!pages/
+!pages/**
+
+!reporting/
+!reporting/**
+
+!scripts/
+!scripts/**
+
+!test-data/
+!test-data/**
+
+!tests/
+!tests/**
+
+!utils/
+!utils/**
+
+!workflows/
+!workflows/**
+
+# Exclude sensitive and generated files.
+**/node_modules
+**/.git
+**/.github
+**/.vscode
+**/.idea
+**/.env
+**/.env.*
+**/.npmrc
+**/.auth
+**/*.pem
+**/*.key
+**/*.log
+**/test-results
+**/playwright-report
+**/blob-report
+**/allure-results
+**/allure-report
+**/*history.jsonl

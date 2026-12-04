@@ -1,1043 +1,946 @@
 # Framework Architecture
 
-## 1. Project Overview
+## 1. Overview
+
+The SauceDemo E-commerce E2E Test Automation
+Framework implements a layered and reusable
+architecture using Playwright and TypeScript.
+
+The architecture separates business scenarios,
+application interactions, test data, assertions,
+reporting and execution infrastructure.
 
 | Field | Details |
 |---|---|
-| Project | SauceDemo E-commerce E2E Automation |
-| Application | https://www.saucedemo.com/ |
+| Application | SauceDemo |
 | Automation Tool | Playwright |
 | Language | TypeScript |
-| Runtime | Node.js |
-| Architecture | Layered Page Object Model |
+| Design Pattern | Page Object Model |
 | Test Data | JSON and Faker.js |
-| Reporting | Line, HTML, JSON and Allure |
-| CI Provider | GitHub Actions |
-| Public Hosting | GitHub Pages |
-| Current Milestone | Phase 11 |
-| Target Release | v1.4.0 |
+| Browser Engines | Chromium, Firefox, WebKit |
+| Business Scenarios | 45 |
+| Configured Executions | 136 |
+| Latest Milestone | Phase 12 |
+| Target Release | v1.5.0 |
 
 ## 2. Architecture Objectives
 
-- Build maintainable and reusable test automation.
-- Separate business scenarios from UI interactions.
-- Centralize static and generated test data.
-- Reuse business assertions and workflows.
-- Maintain independent browser contexts.
-- Support cross-browser regression.
-- Preserve defect traceability.
-- Provide professional execution reporting.
-- Automate CI verification.
-- Publish sanitized public reports.
-- Maintain persistent execution history.
+- Maintain readable test specifications.
+- Reduce duplicated implementation logic.
+- Centralize application interaction details.
+- Improve test data consistency.
+- Provide reusable assertion utilities.
+- Maintain independent test execution.
+- Support cross-browser and parallel testing.
+- Preserve defect detection and traceability.
+- Support reporting and automated quality gates.
+- Provide native and containerized execution.
+- Simplify future framework maintenance.
 
-## 3. Architecture Principles
-
-| Principle | Implementation |
-|---|---|
-| DRY | Shared data, assertions and workflows |
-| Separation of Concerns | Dedicated framework layers |
-| Single Responsibility | Focused classes and modules |
-| Single Source of Truth | Centralized product dataset |
-| Dependency Injection | Custom fixtures |
-| Composition | Page Objects and reusable components |
-| Fail-Fast | Explicit invalid-data errors |
-| Test Isolation | Independent browser contexts |
-| Type Safety | TypeScript and shared types |
-| Reproducibility | Locked dependencies and CI |
-| Least Privilege | Restricted workflow permissions |
-| Data Minimization | Allowlisted public reporting |
-
-## 4. Architecture Diagram
+## 3. High-Level Architecture
 
 ```mermaid
 flowchart TD
-    A[Local Execution or GitHub Actions] --> B[Playwright Test Runner]
-    B --> C[Business Test Suites]
-    C --> D[Custom Fixtures]
-    C --> E[Assertions]
-    C --> F[Business Workflows]
-    C --> G[Test Data]
-    D --> H[Page Objects]
-    D --> I[Reusable Components]
-    D --> J[Reporting Metadata]
-    F --> H
-    F --> I
-    F --> E
-    E --> G
-    E --> K[Utilities]
-    H --> L[SauceDemo Application]
-    I --> L
-    B --> M[Authentication Setup]
-    M --> N[Storage State]
-    N --> D
-    B --> O[HTML Report]
-    B --> P[Allure Raw Results]
-    B --> Q[JSON Results]
-    P --> R[Private Allure Report]
-    P --> S[CI Quality Gate]
-    Q --> S
-    S --> T[Public Result Builder]
-    T --> U[Public Allure Report]
-    U --> V[GitHub Pages]
-    R --> W[Private History]
-    U --> X[Public History]
-    W --> Y[Persistent History Artifact]
-    X --> Y
+    A[Test Specifications] --> B[Custom Fixtures]
+    A --> C[Shared Assertions]
+    A --> D[Business Workflows]
+    A --> E[Static Test Data]
+    B --> F[Page Objects]
+    B --> G[Reusable Components]
+    B --> H[Dynamic Customer Data]
+    D --> F
+    D --> G
+    C --> F
+    C --> G
+    C --> I[Financial Utilities]
+    F --> J[Application Under Test]
+    G --> J
+    A --> K[Playwright Reporters]
+    K --> L[HTML Report]
+    K --> M[JSON Summary]
+    K --> N[Allure Results]
+    M --> O[CI Quality Gate]
+    N --> O
+    N --> P[Private Allure]
+    O --> Q[Sanitized Public Report]
 ```
 
-## 5. Directory Structure
-
-```text
-saucedemo-playwright-automation/
-|
-|-- .github/
-|   |-- workflows/
-|       |-- playwright.yml
-|
-|-- assertions/
-|   |-- cartAssertions.ts
-|   |-- inventoryAssertions.ts
-|   |-- checkoutAssertions.ts
-|
-|-- components/
-|   |-- Menu.ts
-|   |-- ShoppingCart.ts
-|
-|-- fixtures/
-|   |-- testFixtures.ts
-|
-|-- pages/
-|   |-- LoginPage.ts
-|   |-- InventoryPage.ts
-|   |-- ProductDetailsPage.ts
-|   |-- CartPage.ts
-|   |-- CheckoutInformationPage.ts
-|   |-- CheckoutOverviewPage.ts
-|   |-- CheckoutCompletePage.ts
-|
-|-- reporting/
-|   |-- allureMetadata.ts
-|
-|-- scripts/
-|   |-- clean-allure.cjs
-|   |-- verify-allure.cjs
-|   |-- verify-ci.cjs
-|   |-- build-public-report.cjs
-|
-|-- test-data/
-|   |-- users.json
-|   |-- products.json
-|   |-- productData.ts
-|   |-- customerFactory.ts
-|
-|-- tests/
-|   |-- auth/
-|   |   |-- login.spec.ts
-|   |-- inventory/
-|   |   |-- inventory.spec.ts
-|   |-- product-details/
-|   |   |-- product-details.spec.ts
-|   |-- cart/
-|   |   |-- cart.spec.ts
-|   |-- checkout-information/
-|   |   |-- checkout-information.spec.ts
-|   |-- checkout-overview/
-|   |   |-- checkout-overview.spec.ts
-|   |-- menu/
-|   |   |-- menu.spec.ts
-|   |-- defects/
-|   |   |-- defects.spec.ts
-|   |-- setup/
-|       |-- auth.setup.ts
-|
-|-- utils/
-|   |-- priceCalculator.ts
-|
-|-- workflows/
-|   |-- cartWorkflow.ts
-|   |-- checkoutWorkflow.ts
-|
-|-- docs/
-|   |-- bug-reports/
-|   |   |-- BUG-001.md
-|   |   |-- BUG-002.md
-|   |-- framework-architecture.md
-|   |-- test-coverage.md
-|   |-- reporting.md
-|   |-- ci-cd.md
-|   |-- pages-reporting.md
-|
-|-- allurerc.mjs
-|-- allure.public.config.mjs
-|-- playwright.config.ts
-|-- tsconfig.json
-|-- package.json
-|-- package-lock.json
-|-- .gitignore
-|-- README.md
-```
-
-Generated reports and authentication state are excluded from the permanent source structure.
-
-## 6. Framework Layer Responsibilities
+## 4. Architectural Layers
 
 | Layer | Responsibility |
 |---|---|
-| Tests | Business scenarios and scenario-specific assertions |
-| Page Objects | Page locators and interactions |
-| Components | Shared UI interactions |
-| Fixtures | Test-scoped dependencies |
-| Assertions | Reusable business validation |
-| Workflows | Reusable business operations |
-| Test Data | Static and generated inputs |
-| Utilities | Calculations and formatting |
-| Reporting | Execution metadata and report configuration |
-| Scripts | Cleanup, verification and public report generation |
-| CI | Automated regression and report preservation |
-| Deployment | Public report publishing |
-| Documentation | Architecture and traceability |
+| Test Layer | Business scenario definitions |
+| Fixture Layer | Dependency injection and setup |
+| Workflow Layer | Reusable business operations |
+| Assertion Layer | Reusable verification logic |
+| Page Object Layer | Page-specific interactions |
+| Component Layer | Shared UI interactions |
+| Data Layer | Static and dynamic test data |
+| Utility Layer | Independent calculation logic |
+| Reporting Layer | Execution metadata and reports |
+| Infrastructure Layer | CI and Docker orchestration |
+| Documentation Layer | Coverage and technical knowledge |
 
-## 7. Page Object Model
+## 5. Dependency Direction
+
+Test specifications depend on fixtures,
+workflows, assertions and test data.
+
+Page objects and components encapsulate
+application interactions.
+
+Utilities provide reusable logic independently
+of test specifications.
+
+Infrastructure consumes execution results and
+does not implement business assertions.
+
+Docker does not introduce a dependency from
+business tests to container infrastructure.
+
+## 6. Technology Stack
+
+| Technology | Responsibility |
+|---|---|
+| Playwright | Browser automation |
+| TypeScript | Type safety |
+| Node.js | Runtime |
+| JSON | Static test data |
+| Faker.js | Synthetic customer data |
+| Allure Report 3 | Execution reporting |
+| GitHub Actions | Remote automation |
+| GitHub Pages | Public report hosting |
+| Docker | Isolated execution |
+| Git | Version control |
+
+## 7. Source Organization
+
+```text
+assertions/
+components/
+fixtures/
+pages/
+reporting/
+scripts/
+test-data/
+tests/
+utils/
+workflows/
+docs/
+.github/workflows/
+```
+
+Each directory represents a distinct architectural
+responsibility.
+
+Generated reports and authentication files
+are not source modules.
+
+## 8. Page Object Model
+
+The Page Object Model encapsulates page locators
+and reusable interaction methods.
+
+The framework contains seven page objects.
 
 | Page Object | Responsibility |
 |---|---|
-| LoginPage | Authentication and validation errors |
+| LoginPage | Authentication interactions |
 | InventoryPage | Product listing and sorting |
-| ProductDetailsPage | Individual product details and cart actions |
-| CartPage | Cart items and checkout navigation |
-| CheckoutInformationPage | Customer information and form validation |
-| CheckoutOverviewPage | Order details and financial information |
-| CheckoutCompletePage | Order confirmation and Back Home navigation |
+| ProductDetailsPage | Product detail interactions |
+| CartPage | Shopping cart interactions |
+| CheckoutInformationPage | Customer information form |
+| CheckoutOverviewPage | Order review and purchase |
+| CheckoutCompletePage | Order confirmation |
 
-Total Page Objects: 7.
+Page objects prevent individual tests from
+repeatedly defining the same application locators.
 
-Page Objects encapsulate locators and UI interactions.
+Business expectations remain visible through
+test specifications and reusable assertions.
 
-Business-specific validation is centralized in reusable assertion modules where applicable.
+## 9. Reusable Components
 
-## 8. Locator Strategy
+Reusable components encapsulate application
+elements shared by multiple pages.
 
-Preferred locator strategies:
+| Component | Responsibility |
+|---|---|
+| ShoppingCart | Cart navigation and badge access |
+| Menu | Burger menu and navigation actions |
 
-- Stable data-test attributes.
-- Accessible roles.
-- Exact text matching.
-- Context-specific filtering.
-- Product-scoped locators.
+Components reduce duplication across page objects,
+fixtures and test scenarios.
 
-Configuration:
+They provide focused abstractions for shared
+application behavior.
+
+## 10. Locator Strategy
+
+The framework prioritizes stable application
+locators using SauceDemo data-test attributes.
+
+Playwright is configured to recognize:
 
 ```typescript
 testIdAttribute: 'data-test'
 ```
 
-Web-first assertions are preferred over fixed waiting periods.
+Accessible roles, text and other verified locators
+may be used when appropriate.
 
-Product-specific locator scoping reduces ambiguity.
+Locator selection should reflect the actual
+application implementation.
 
-## 9. Reusable Components
+Unverified selectors and unnecessary fixed waits
+should be avoided.
 
-### Menu
+## 11. Custom Fixtures
 
-File:
+Custom fixtures are defined in:
 
-`components/Menu.ts`
-
-Responsibilities:
-
-- Open and close the navigation menu.
-- Navigate to All Items.
-- Access the About link.
-- Reset application state.
-- Perform logout.
-
-### Shopping Cart
-
-File:
-
-`components/ShoppingCart.ts`
-
-Responsibilities:
-
-- Access the shopping cart link.
-- Access the cart badge.
-- Navigate to the shopping cart.
-
-An empty cart badge is represented by an absent element rather than a displayed zero.
-
-Total reusable components: 2.
-
-## 10. Custom Fixtures
-
-Source:
-
-`fixtures/testFixtures.ts`
-
-| Fixture | Responsibility |
-|---|---|
-| loginPage | Login Page Object |
-| menu | Menu component |
-| inventoryPage | Inventory Page Object |
-| productDetailsPage | Product Details Page Object |
-| shoppingCart | Shopping cart component |
-| cartPage | Cart Page Object |
-| checkoutInformationPage | Checkout Information Page Object |
-| checkoutOverviewPage | Checkout Overview Page Object |
-| checkoutCompletePage | Checkout Complete Page Object |
-| customerData | Synthetic customer information |
-| allureMetadata | Automatic reporting metadata |
-
-Total custom fixtures: 11.
-
-Fixtures provide reusable dependencies within independent test contexts.
-
-## 11. Dependency Injection
-
-ProductDetailsPage receives the existing ShoppingCart component.
-
-```typescript
-productDetailsPage: async ({ page, shoppingCart }, use) => {
-  const productDetailsPage = new ProductDetailsPage(
-    page,
-    shoppingCart
-  );
-
-  await use(productDetailsPage);
-},
+```text
+fixtures/testFixtures.ts
 ```
 
-The Page Object supports backward-compatible construction through a default component parameter.
+The fixture architecture provides reusable
+page objects, components, customer data and
+automatic reporting metadata.
 
-Dependency injection improves dependency visibility and composition.
+| Fixture Category | Count |
+|---|---:|
+| Page Objects | 7 |
+| Reusable Components | 2 |
+| Customer Data | 1 |
+| Automatic Allure Metadata | 1 |
+| Total Custom Fixtures | 11 |
 
-## 12. Static Test Data
+Fixtures provide dependencies to tests through
+Playwright's fixture lifecycle.
 
-### User Dataset
+The automatic reporting fixture applies
+execution metadata without requiring each test
+to repeat the same reporting setup.
 
-File:
+## 12. Authentication Architecture
 
-`test-data/users.json`
+Authentication setup is implemented in:
 
-Contains configured SauceDemo demonstration account information and authentication inputs.
+```text
+tests/setup/auth.setup.ts
+```
 
-### Product Dataset
+Generated storage state:
 
-File:
+```text
+playwright/.auth/standard-user.json
+```
 
-`test-data/products.json`
+The standard user is authenticated once through
+the setup project.
 
-Contains expected product identifiers, names, descriptions, prices and image information.
+Authenticated browser projects depend on the
+setup project and reuse the generated state.
 
-### Product Catalog
+Authentication and defect scenarios are executed
+without the shared standard-user state.
 
-| Product ID | Product | Price |
-|---|---|---:|
-| 4 | Sauce Labs Backpack | $29.99 |
-| 0 | Sauce Labs Bike Light | $9.99 |
-| 1 | Sauce Labs Bolt T-Shirt | $15.99 |
-| 5 | Sauce Labs Fleece Jacket | $49.99 |
-| 2 | Sauce Labs Onesie | $7.99 |
-| 3 | Test.allTheThings() T-Shirt (Red) | $15.99 |
+## 13. Playwright Project Architecture
 
-## 13. Centralized Product Data
+| Project | Purpose |
+|---|---|
+| setup | Standard-user authentication setup |
+| chromium | Unauthenticated Chromium scenarios |
+| firefox | Unauthenticated Firefox scenarios |
+| webkit | Unauthenticated WebKit scenarios |
+| chromium-authenticated | Authenticated Chromium scenarios |
+| firefox-authenticated | Authenticated Firefox scenarios |
+| webkit-authenticated | Authenticated WebKit scenarios |
 
-File:
+Authentication and known-defect tests are
+assigned to unauthenticated projects.
 
-`test-data/productData.ts`
+Other functional modules are assigned to
+authenticated projects.
 
-The module derives the shared Product type from the JSON dataset.
+This avoids accidental execution of authentication
+tests with an already authenticated context.
 
-The readonly product array provides compile-time array mutation protection.
+## 14. Authentication Dependency Flow
 
-The getProductById function returns the matching product or throws a descriptive error when the identifier does not exist.
+```mermaid
+flowchart TD
+    A[Setup Project] --> B[Standard User Login]
+    B --> C[Generate Storage State]
+    C --> D[Chromium Authenticated]
+    C --> E[Firefox Authenticated]
+    C --> F[WebKit Authenticated]
+    G[Unauthenticated Tests] --> H[Chromium]
+    G --> I[Firefox]
+    G --> J[WebKit]
+```
 
-Readonly typing does not establish deep runtime immutability.
+Generated storage state is excluded from Git
+and Docker build inputs.
 
-## 14. Dynamic Customer Data
+## 15. Static Test Data
 
-File:
+Static test data is stored in:
 
-`test-data/customerFactory.ts`
+```text
+test-data/users.json
+test-data/products.json
+```
 
-Faker.js generates:
+User data includes public SauceDemo demonstration
+accounts and configured negative test inputs.
+
+Product data provides expected product
+identifiers, names, prices, descriptions and
+image information.
+
+This separates expected application data from
+individual test implementations.
+
+## 16. Centralized Product Data Access
+
+```text
+test-data/productData.ts
+```
+
+This module provides typed, reusable product
+data access.
+
+Tests can retrieve products by identifier instead
+of repeatedly defining product information.
+
+The centralized dataset helps maintain
+consistency across inventory, cart, product
+details and checkout scenarios.
+
+## 17. Dynamic Customer Data
+
+Dynamic customer information is generated by:
+
+```text
+test-data/customerFactory.ts
+```
+
+The factory uses Faker.js to generate:
 
 - First name.
 - Last name.
 - Postal code.
 
-Optional overrides support negative checkout scenarios.
+The customer data fixture provides generated
+data to relevant checkout tests.
 
-Postal codes remain strings to preserve leading zeroes.
+Overrides support controlled negative
+test inputs.
 
-Generated values are not guaranteed to be globally unique.
+Generated customer data is synthetic and is
+not sourced from real customer records.
 
-Generated customer information is attached to private test execution evidence.
+## 18. Financial Calculation Utilities
 
-## 15. Shared Assertion Layer
-
-### Cart Assertions
-
-File:
-
-`assertions/cartAssertions.ts`
-
-| Function | Responsibility |
-|---|---|
-| verifyCartBadge() | Validate badge state |
-| verifyCartPage() | Validate cart page |
-| verifyCartItem() | Validate individual product |
-| verifyCartContents() | Validate cart contents |
-
-### Inventory Assertions
-
-File:
-
-`assertions/inventoryAssertions.ts`
-
-| Function | Responsibility |
-|---|---|
-| verifyInventoryPage() | Validate inventory page |
-| verifyInventoryProductState() | Validate individual product button state |
-| verifyInventoryProductStates() | Validate inventory product states |
-
-### Checkout Assertions
-
-File:
-
-`assertions/checkoutAssertions.ts`
-
-| Function | Responsibility |
-|---|---|
-| verifyCheckoutInformationPage() | Validate checkout form readiness |
-| verifyCustomerInformation() | Validate customer inputs |
-| verifyEmptyForm() | Validate empty form |
-| verifyValidationError() | Validate checkout error |
-| verifyCheckoutOverview() | Validate overview navigation and badge |
-| verifyCheckoutOverviewPage() | Validate order summary readiness |
-| verifyOverviewItems() | Validate overview products |
-| verifyPaymentAndShipping() | Validate payment and shipping |
-| verifySubtotal() | Validate subtotal |
-| verifyTaxAndTotal() | Validate tax and total |
-| verifyOrderCompletion() | Validate order confirmation |
-
-Total shared assertion functions: 18.
-
-## 16. Reusable Business Workflows
-
-### Cart Workflow
-
-File:
-
-`workflows/cartWorkflow.ts`
-
-| Function | Responsibility |
-|---|---|
-| addProducts() | Add products and validate state transitions |
-| prepareCheckoutCart() | Prepare and validate a populated cart |
-
-### Checkout Workflow
-
-File:
-
-`workflows/checkoutWorkflow.ts`
-
-| Function | Responsibility |
-|---|---|
-| openCheckoutInformation() | Navigate to checkout information |
-| fillAndVerifyCustomer() | Enter and validate customer data |
-
-Total workflow functions: 4.
-
-Reusable business workflows do not introduce dependencies between independent test scenarios.
-
-## 17. Checkout Preparation Flow
-
-```mermaid
-flowchart TD
-    A[Independent Test] --> B[Open Inventory]
-    B --> C[Verify Initial Cart]
-    C --> D[Add Selected Products]
-    D --> E[Validate Product States]
-    E --> F[Validate Cart Badge]
-    F --> G[Open Shopping Cart]
-    G --> H[Validate Cart Contents]
-    H --> I[Open Checkout Information]
-    I --> J[Fill Customer Information]
-    J --> K[Scenario-Specific Validation]
+```text
+utils/priceCalculator.ts
 ```
 
-## 18. Financial Calculation Strategy
+The financial utility performs monetary
+calculations using integer-based cents.
 
-File:
+This reduces floating-point precision errors
+during subtotal, tax and total verification.
 
-`utils/priceCalculator.ts`
+The existing checkout validation uses the
+configured SauceDemo tax expectation.
 
-The framework calculates expected monetary values using integer cents.
+Financial expectations are calculated independently
+from displayed application totals.
 
-The current tax expectation is 8% for the selected SauceDemo dataset.
+## 19. Shared Assertions
 
-Example:
+| File | Responsibility |
+|---|---|
+| assertions/cartAssertions.ts | Cart contents, quantities, prices and badge |
+| assertions/inventoryAssertions.ts | Inventory state and product validation |
+| assertions/checkoutAssertions.ts | Checkout forms, overview and completion |
 
-| Calculation | Value |
+Shared assertions reduce duplicated
+verification logic while preserving explicit
+business expectations.
+
+Refactoring must not remove meaningful
+validation from existing scenarios.
+
+## 20. Reusable Workflows
+
+| File | Responsibility |
+|---|---|
+| workflows/cartWorkflow.ts | Reusable cart preparation |
+| workflows/checkoutWorkflow.ts | Reusable checkout operations |
+
+Workflows combine multiple application actions
+into reusable business operations.
+
+They reduce repetitive preparation steps in
+test specifications.
+
+Tests remain responsible for scenario-specific
+intent and expected outcomes.
+
+## 21. Test Specification Organization
+
+| Directory | Scenario Prefix |
+|---|---|
+| tests/auth | AUTH |
+| tests/inventory | INV |
+| tests/product-details | PD |
+| tests/cart | CART |
+| tests/checkout-information | CI |
+| tests/checkout-overview | CO |
+| tests/menu | MENU |
+| tests/defects | DEF |
+| tests/setup | Authentication setup |
+
+Stable identifiers support traceability
+between test implementations, documentation,
+execution results and defect reports.
+
+## 22. Business Scenario Coverage
+
+| Module | Scenarios |
 |---|---:|
-| Backpack | $29.99 |
-| Bike Light | $9.99 |
-| Subtotal | $39.98 |
-| Tax | $3.20 |
-| Total | $43.18 |
+| Authentication | 8 |
+| Inventory and Sorting | 7 |
+| Product Details | 5 |
+| Shopping Cart | 6 |
+| Checkout Information | 6 |
+| Checkout Overview and Completion | 6 |
+| Menu and Navigation | 5 |
+| Known Defect Detection | 2 |
+| Total | 45 |
 
-Expected totals are calculated independently of application-displayed totals.
+Docker and reporting infrastructure do not
+introduce additional business scenarios.
 
-The current financial scenario dataset uses one unit per selected product.
+See [Test Coverage](test-coverage.md) for
+complete scenario-level traceability.
 
-## 19. Authentication Architecture
+## 23. Test Tagging Strategy
 
-Setup file:
-
-`tests/setup/auth.setup.ts`
-
-Storage state:
-
-`playwright/.auth/standard-user.json`
-
-| Test Category | Strategy |
+| Tag | Purpose |
 |---|---|
-| Authentication tests | Fresh unauthenticated context |
-| Standard business tests | Authenticated storage state |
-| Known defect tests | Fresh context and problem_user login |
-
-Storage state reduces repetitive authentication operations.
-
-Independent tests retain isolated browser contexts.
-
-Authentication state is excluded from source control.
-
-## 20. Browser Projects
-
-| Project | Responsibility |
-|---|---|
-| setup | Generate authentication state |
-| chromium | Authentication and defect tests |
-| firefox | Authentication and defect tests |
-| webkit | Authentication and defect tests |
-| chromium-authenticated | Authenticated business tests |
-| firefox-authenticated | Authenticated business tests |
-| webkit-authenticated | Authenticated business tests |
-
-Total configured projects: 7.
-
-Authenticated projects depend on successful setup execution.
-
-## 21. Functional Coverage
-
-| Module | Scenario IDs | Count |
-|---|---|---:|
-| Authentication | AUTH-001 to AUTH-008 | 8 |
-| Inventory and Sorting | INV-001 to INV-007 | 7 |
-| Product Details | PD-001 to PD-005 | 5 |
-| Shopping Cart | CART-001 to CART-006 | 6 |
-| Checkout Information | CI-001 to CI-006 | 6 |
-| Checkout Overview and Completion | CO-001 to CO-006 | 6 |
-| Menu and Navigation | MENU-001 to MENU-005 | 5 |
-| Known Defect Detection | DEF-001 to DEF-002 | 2 |
-| Total | | 45 |
-
-All existing business scenario identifiers remain within the planned scope.
-
-## 22. Test Tag Strategy
-
-| Tag | Responsibility |
-|---|---|
-| @smoke | Selected critical functionality |
-| @regression | Standard regression |
-| @negative | Invalid inputs and authorization |
+| @smoke | Critical business behavior |
+| @regression | Regression testing |
+| @negative | Invalid and restricted behavior |
 | @e2e | Complete purchase workflow |
-| @defect | Known-defect detection |
+| @defect | Dedicated known defect verification |
 
-The complete regression includes standard business scenarios and dedicated defect scenarios.
+Tags support targeted execution.
 
-## 23. Known Defect Architecture
+A scenario can belong to multiple testing
+categories.
 
-| Bug ID | Scenario | Description | Status |
-|---|---|---|---|
-| BUG-001 | DEF-001 | Incorrect inventory product images | Open |
-| BUG-002 | DEF-002 | Bolt T-Shirt cannot be added to cart | Open |
+The full regression includes all configured
+business scenarios.
 
-Known defects retain their original correct business assertions.
+## 24. Cross-Browser Architecture
 
-Conditional expected failures are applied after prerequisite checks and evidence collection.
+The same business scenarios are executed
+across Chromium, Firefox and WebKit.
 
-DEF-001 validates the observed all-catalog image mismatch signature.
+```text
+45 x 3 = 135 business executions
+135 + 1 setup = 136 total executions
+```
 
-DEF-002 validates the observed add-to-cart failure signature.
+This validates the documented application
+behavior across three browser engines.
 
-Expected failures are not normal passes.
+It does not establish exhaustive compatibility
+across every operating system or browser version.
 
-An unexpected pass requires defect investigation.
+## 25. Parallel Execution and Isolation
 
-## 24. Global Refactoring - Phase 8
+The existing configuration enables full
+parallel execution support.
 
-Phase 8 introduced:
+Local worker allocation is determined by
+the Playwright configuration and available
+host resources.
 
-- Centralized product data.
-- Shared Product type.
-- Dedicated assertion modules.
-- Reusable business workflows.
-- Improved dependency injection.
-- Shared currency formatting.
-- Improved negative tagging.
-- More specific defect signature validation.
-- Reusable npm commands.
-- Removal of starter example code.
+CI mode uses one worker and two configured
+retries.
 
-The planned business scenario count remained 45.
+Docker currently uses the same CI mode.
 
-Scenario preservation alone does not prove assertion-by-assertion equivalence.
+Authenticated tests reuse authentication
+information while individual tests retain
+isolated browser contexts.
 
-## 25. Technical Issue - CART-005 Timeout
+## 26. Timeout and Retry Strategy
 
-| Field | Details |
-|---|---|
-| Issue ID | TECH-PERF-001 |
-| Scenario | CART-005 |
-| Browser | Firefox |
-| Original Timeout | 30 seconds |
-| Updated Timeout | 60 seconds |
+The framework uses Playwright's configured
+test timeout and automatic waiting behavior.
 
-The scenario-specific timeout was selected:
+CART-005 has a scenario-specific timeout:
 
 ```typescript
 test.setTimeout(60_000);
 ```
 
-The global timeout remained unchanged.
+This was introduced after an observed Firefox
+execution timeout during Phase 8.
 
-Resource contention was considered a possible contributing factor rather than a proven root cause.
+The framework avoids global timeout increases
+for isolated test execution issues.
 
-The subsequent full Phase 8 regression reported 136 successful outcomes.
+CI retries are configured separately from
+local execution.
 
-## 26. Reporting Architecture - Phase 9
+The CI verifier detects and rejects flaky
+outcomes.
 
-| Reporter | Output |
+## 27. Known Defect Detection Architecture
+
+| Scenario | Bug ID | Behavior |
+|---|---|---|
+| DEF-001 | BUG-001 | Incorrect inventory product images |
+| DEF-002 | BUG-002 | Bolt T-Shirt cannot be added to cart |
+
+Dedicated defect tests use conditional
+expected-failure classification.
+
+The expected failure is applied only when
+the recognized defect behavior is observed.
+
+Unexpected error signatures are not
+automatically accepted as known defects.
+
+The existing defect logic remains unchanged
+through Docker integration.
+
+## 28. Error Classification
+
+| Category | Meaning |
 |---|---|
-| Line | Terminal |
-| HTML | playwright-report/ |
-| JSON | test-results/run-summary.json |
-| Allure | allure-results/ |
+| Normal Pass | Expected behavior verified |
+| Expected Defect Failure | Recognized application defect reproduced |
+| Unexpected Failure | Behavior outside accepted expectations |
+| Flaky Outcome | Failure followed by a successful retry |
+| Infrastructure Failure | Execution environment issue |
 
-The Allure CLI generates the private report in allure-report/.
+These categories must remain distinct in
+execution summaries and portfolio reporting.
 
-The existing native Playwright HTML report remains available.
+## 29. Reporting Architecture
 
-## 27. Automatic Allure Metadata
+The configured reporting system includes:
 
-File:
+- Playwright line reporter.
+- Playwright HTML reporter.
+- Playwright JSON reporter.
+- Allure Playwright reporter.
 
-`reporting/allureMetadata.ts`
+Allure metadata is applied through a reusable
+automatic fixture.
+
+The reporting layer supports private evidence
+and sanitized public publication.
+
+See [Reporting Architecture](reporting.md).
+
+## 30. Automatic Allure Metadata
+
+```text
+reporting/allureMetadata.ts
+```
 
 Metadata includes:
 
-- Epic.
+- Business epic.
 - Feature.
 - Story.
-- Severity.
 - Scenario identifier.
 - Browser project.
+- Severity.
 - Known defect identifier.
-- Known defect links.
+- Relevant defect documentation links.
 
-An automatic fixture applies reporting metadata.
+The setup execution receives framework-specific
+metadata.
+
+Business metadata is applied consistently
+across supported browser projects.
+
+## 31. Reporting Severity Strategy
 
 | Severity | Business Scenarios |
 |---|---:|
 | Blocker | 2 |
 | Critical | 39 |
 | Normal | 4 |
+| Total | 45 |
 
-Test importance is distinct from application defect severity.
+The authentication setup is classified
+separately.
 
-## 28. Reporting Utilities
+Test severity expresses scenario importance.
 
-| File | Responsibility |
-|---|---|
-| clean-allure.cjs | Clean generated private reporting directories |
-| verify-allure.cjs | Verify complete local regression |
-| verify-ci.cjs | Verify retry-aware CI regression |
-| build-public-report.cjs | Construct sanitized public report |
+It does not automatically determine the
+severity of an application defect.
 
-The local verifier expects a full regression without retries.
+## 32. CI Quality Gate Architecture
 
-The CI verifier distinguishes logical execution identities from individual retry attempts.
-
-## 29. Continuous Integration - Phase 10
-
-File:
-
-`.github/workflows/playwright.yml`
-
-Workflow:
-
-`SauceDemo E2E CI`
-
-Triggers:
-
-- Push to main.
-- Pull request targeting main.
-- Manual execution.
-
-| Setting | Value |
-|---|---|
-| Runner | Ubuntu 24.04 |
-| Node.js | 22.22.2 |
-| CI Workers | 1 |
-| CI Retries | 2 |
-| Regression Timeout | 45 minutes |
-
-## 30. CI Quality Gate
-
-The verifier validates:
-
-- Expected business scenarios.
-- Expected browser projects.
-- Unique execution identities.
-- Normal passes.
-- Confirmed expected failures.
-- Unexpected outcomes.
-- Flaky results.
-- Allure execution identities.
-- Complete reporting metadata.
-- Known defect labels.
-- Global Playwright errors.
-
-The CI quality gate rejects flaky and unexpected outcomes.
-
-## 31. Concurrency Management
-
-```yaml
-concurrency:
-  group: saucedemo-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+```text
+scripts/verify-ci.cjs
 ```
 
-The concurrency policy coordinates overlapping workflows.
+The verifier analyzes Playwright JSON results
+and Allure execution records.
 
-TECH-CI-001 documented an observed cancellation.
+It verifies scenario coverage, expected
+outcomes, execution identities and reporting
+metadata.
 
-Independent workflow execution resolved the overlapping-request situation.
+The verifier also checks known-defect labels
+and global Playwright errors.
 
-## 32. NPM Scripts
+Unexpected or inconsistent results produce
+a failed verification outcome.
 
-| Command | Responsibility |
-|---|---|
-| npm test | Full regression |
-| npm run test:list | Test discovery |
-| npm run test:smoke | Smoke testing |
-| npm run test:regression | Regression testing |
-| npm run test:negative | Negative testing |
-| npm run test:defects | Known-defect testing |
-| npm run test:e2e | E2E purchase workflow |
-| npm run test:headed | Headed execution |
-| npm run test:ui | Interactive execution |
-| npm run report | Open HTML report |
-| npm run typecheck | TypeScript validation |
-| npm run audit:deps | Dependency audit |
-| npm run allure:clean | Clean generated Allure directories |
-| npm run test:allure | Execute clean regression |
-| npm run allure:generate | Generate private Allure report |
-| npm run allure:open | Open private report |
-| npm run allure:verify | Verify local results |
-| npm run allure:report | Generate and open report |
-| npm run ci:verify | Verify CI results |
-| npm run report:public | Generate sanitized public report |
+## 33. GitHub Actions Architecture
 
-Total npm scripts: 20.
+The workflow is defined in:
 
-## 33. Technical Issue Register
+```text
+.github/workflows/playwright.yml
+```
 
-| Issue ID | Issue | Resolution |
-|---|---|---|
-| TECH-INV-001 | Incomplete TypeScript file replacement | Restore complete file |
-| TECH-PD-001 | Strict locator ambiguity | Context-specific validation |
-| TECH-DEP-001 | Faker.js dependency vulnerability | Targeted dependency upgrade |
-| TECH-GIT-001 | Missing evidence path | Stage existing source files |
-| TECH-PERF-001 | CART-005 timeout | Scenario-specific timeout |
-| TECH-REP-001 | TS2367 comparison error | Simplified severity mapping |
-| TECH-CI-001 | Workflow cancellation | Independent execution |
-| TECH-PAGES-001 | Missing public report files | Create and verify required files |
+It provisions the execution environment,
+installs dependencies, executes regression,
+validates acceptance criteria and preserves
+reporting artifacts.
 
-Technical issues are distinct from confirmed SauceDemo application defects.
+The publication job deploys approved
+sanitized reports through GitHub Pages.
 
-## 34. Regression Acceptance Baseline
+The existing workflow is preserved during
+Phase 12.
 
-| Metric | Required Result |
-|---|---:|
-| Business Scenarios | 45 |
-| Standard Functional Scenarios | 43 |
-| Known Defect Scenarios | 2 |
-| Browser Engines | 3 |
-| Business Executions | 135 |
-| Authentication Setup | 1 |
-| Total Executions | 136 |
-| Normal Passes Including Setup | 130 |
-| Expected Defect Failures | 6 |
-| Unexpected Outcomes | 0 |
-| Flaky Tests | 0 |
-| Confirmed Application Defects | 2 |
-| Planned Scenario Coverage | 100% |
+See [CI/CD Architecture](ci-cd.md).
 
-Planned scenario coverage does not mean complete application-wide coverage.
+## 34. Public Reporting Architecture
 
-## 35. Historical Verification
+The public report uses a separate configuration:
 
-| Milestone | Successful Outcomes | Unexpected Failures | Duration |
-|---|---:|---:|---|
-| Phase 7 Baseline | 136 | 0 | 2.6m |
-| Phase 8 Initial Regression | 135 | 1 | 3.3m |
-| Phase 8 Final Regression | 136 | 0 | 2.8m |
+```text
+allure.public.config.mjs
+```
 
-Phase 8 TypeScript validation completed without reported errors.
+Public result preparation:
 
-The Phase 8 dependency audit reported zero vulnerabilities at execution time.
+```text
+scripts/build-public-report.cjs
+```
 
-Phase 9 and Phase 10 completion were confirmed by the project owner.
+The builder reconstructs approved metadata
+from the Playwright execution summary.
 
-Their exact latest successful execution statistics were not independently recorded.
+Raw private execution attachments and
+credentials are not copied into the
+public result dataset.
 
-## 36. Security and Generated Files
+A separate public history file preserves
+eligible reporting history.
 
-Generated paths excluded from source control include:
+See [Pages Reporting](pages-reporting.md).
 
-- node_modules/
-- playwright/.auth/
-- playwright-report/
-- test-results/
-- allure-results/
-- allure-report/
-- allure-history.jsonl
-- Environment files.
+## 35. Docker Infrastructure Architecture
 
-Checkout credentials are not persisted.
-
-Report evidence requires security review before public exposure.
-
-## 37. Architecture Trade-Offs
-
-| Alternative | Decision |
-|---|---|
-| Duplicate helpers | Rejected |
-| Oversized helper module | Rejected |
-| Unnecessary BasePage inheritance | Rejected |
-| Global shared browser contexts | Rejected |
-| Dedicated assertions | Selected |
-| Reusable workflows | Selected |
-| Dependency injection | Selected |
-| Automatic reporting metadata | Selected |
-| Native HTML and Allure reporting | Selected |
-| Retry-aware CI quality gate | Selected |
-
-## 38. Documentation
-
-| Document | Responsibility |
-|---|---|
-| README.md | Project overview and usage |
-| docs/framework-architecture.md | Framework architecture |
-| docs/test-coverage.md | Coverage and requirement traceability |
-| docs/reporting.md | Reporting architecture |
-| docs/ci-cd.md | CI architecture |
-| docs/pages-reporting.md | Public reporting and history |
-| docs/bug-reports/BUG-001.md | Product image defect |
-| docs/bug-reports/BUG-002.md | Add-to-cart defect |
-
-## 39. Version History
-
-| Version | Milestone |
-|---|---|
-| v1.0.0 | Functional Automation Baseline |
-| v1.1.0 | Global Framework Refactoring |
-| v1.2.0 | Allure Reporting Integration |
-| v1.3.0 | GitHub Actions CI/CD |
-| v1.4.0 | GitHub Pages and Persistent Allure History |
-
-The v1.4.0 tag requires final release verification.
-
-## 40. Phase 11 - New Reporting Layer
-
-| File | Responsibility |
-|---|---|
-| allure.public.config.mjs | Public report configuration |
-| scripts/build-public-report.cjs | Public report builder |
-| docs/pages-reporting.md | Public reporting documentation |
-
-The existing functional tests, Page Objects, assertions, workflows and fixtures are preserved.
-
-## 41. Private and Public Reporting Architecture
+Docker adds an isolated Linux execution
+environment without replacing the existing
+functional automation architecture.
 
 ```mermaid
 flowchart TD
-    A[Playwright Regression] --> B[CI Quality Gate]
-    B --> C[Private Allure Report]
-    B --> D[Sanitized Public Results]
-    C --> E[Restricted Artifacts]
-    D --> F[Public Allure Report]
-    F --> G[GitHub Pages]
-    C --> H[Private History]
-    F --> I[Public History]
-    H --> J[Persistent History Artifact]
-    I --> J
-    J --> K[Subsequent CI Execution]
+    A[Host npm Commands] --> B[Docker Regression Utility]
+    C[Package Lockfile] --> B
+    B --> D[Version-Matched Playwright Image]
+    D --> E[Framework Docker Image]
+    E --> F[Linux Container]
+    F --> G[Existing Playwright Framework]
+    G --> H[Chromium]
+    G --> I[Firefox]
+    G --> J[WebKit]
+    H --> K[Execution Results]
+    I --> K
+    J --> K
+    K --> L[CI Quality Gate]
+    K --> M[Private Reporting]
+    L --> N[Public Reporting]
+    M --> O[Artifact Export]
+    N --> O
+    O --> P[Host Evidence Directory]
 ```
 
-The public report is independently constructed from approved metadata.
+## 36. Docker Implementation Files
 
-Raw private attachments are not copied into the public deployment directory.
-
-## 42. Persistent History Architecture
-
-History files:
-
-- allure-history.jsonl
-- test-results/public-allure-history.jsonl
-
-Artifact:
-
-`allure-history-state-v1`
-
-The workflow restores eligible previous main-branch history and saves updated private and public history files.
-
-Requested retention is 90 days.
-
-| History | Run 9 | Run 10 |
-|---|---:|---:|
-| Private | 1 | 2 |
-| Public | 1 | 2 |
-
-Cross-run restoration was verified.
-
-## 43. Deployment Architecture
-
-The workflow contains two jobs.
-
-| Job | Responsibility |
+| File | Responsibility |
 |---|---|
-| e2e | Regression, quality gate, reporting and artifacts |
-| deploy | Public GitHub Pages deployment |
+| Dockerfile | Automation image definition |
+| .dockerignore | Restricted build context |
+| scripts/docker-regression.cjs | Build and execution orchestration |
+| package.json | Docker command definitions |
+| docs/docker.md | Container documentation |
 
-The deployment requires eligible main-branch execution and the publication variable.
+The infrastructure layer manages execution
+rather than application business logic.
 
-The Pages deployment uses dedicated permissions.
+## 37. Docker Version Compatibility
 
-Live report:
+The Docker build utility reads the exact
+Playwright package version from the lockfile.
 
-https://shaddy007.github.io/saucedemo-playwright-automation/
+Required matching packages:
 
-## 44. Phase 11 Architecture Decisions
+- @playwright/test.
+- playwright.
+- playwright-core.
 
-| Alternative | Decision |
+Verified base image:
+
+```text
+mcr.microsoft.com/playwright:v1.65.1-noble
+```
+
+The image contains matching browser binaries
+and Linux system dependencies.
+
+Application dependencies are installed using
+npm ci.
+
+## 38. Docker Runtime Configuration
+
+| Setting | Value |
 |---|---|
-| Publish complete private report | Rejected |
-| Copy raw attachments | Rejected |
-| Allowlisted public result construction | Selected |
-| Independent private and public histories | Selected |
-| Duplicate regression workflow | Rejected |
-| Extend existing CI workflow | Selected |
-| Dedicated deployment job | Selected |
-| Unrestricted deployment permissions | Rejected |
-| Publication approval variable | Selected |
-| Artifact-based history persistence | Selected |
+| Working Directory | /app |
+| Runtime User | pwuser |
+| CI Mode | true |
+| Browser Path | /ms-playwright |
+| Init Process | Enabled |
+| IPC Mode | Host |
+| Workers | 1 |
+| Configured Retries | 2 |
 
-## 45. Phase 11 Remote Verification
+The container runs the existing framework
+configuration.
 
-| Metric | Run 9 | Run 10 |
-|---|---:|---:|
-| Commit | 661b2c8 | 661b2c8 |
-| Configured Executions | 136 | 136 |
-| Normal Passes | 130 | 130 |
-| Expected Defect Failures | 6 | 6 |
-| Unexpected Outcomes | 0 | 0 |
-| Flaky Tests | 0 | 0 |
-| CI Duration | 6m 45s | 8m 21s |
-| Artifacts | 7 | 8 |
-| Quality Gate | Passed | Passed |
-| Pages Deployment | Skipped | Success |
+The verified container runtime was Node.js
+v26.13.1 with npm 11.20.0.
 
-Run 10 verified public report deployment and previous history restoration.
+This runtime differs from the existing
+GitHub Actions Node.js version.
 
-## 46. Expected Failure Presentation
+## 39. Container Execution Lifecycle
 
-The public report preserves six failed application executions.
+The Docker execution utility performs:
 
-These correspond to two known application defects across three browsers.
+1. Verify Docker connectivity.
+2. Verify Linux container mode.
+3. Validate locked package versions.
+4. Build or reuse the framework image.
+5. Create a uniquely named container.
+6. Execute TypeScript validation.
+7. Discover configured tests.
+8. Run complete regression.
+9. Verify CI acceptance criteria.
+10. Generate reports.
+11. Export execution artifacts.
+12. Remove or retain the container.
 
-Allure displays a Report failed banner.
+The container is retained when required
+artifact export fails.
 
-The custom CI quality gate passes because the known failures match the configured expected-failure strategy.
+## 40. Docker Evidence Architecture
 
-The Allure percentage indicator must not be interpreted as the normal application pass rate.
+Container artifacts are exported to:
 
-Known defects remain visible and traceable.
+```text
+test-results/docker-evidence/
+```
 
-## 47. Current Framework Metrics
+Each execution receives a separate directory.
 
-| Metric | Count |
+Exported artifacts include:
+
+- Playwright HTML report.
+- Allure raw results.
+- Private Allure report.
+- Private history.
+- Playwright JSON summary.
+- Sanitized public report.
+- Public history.
+- Container logs.
+- Execution summary.
+
+Generated authentication storage state is
+not part of the configured export list.
+
+Important evidence should be archived
+before another native Playwright execution
+cleans test-results.
+
+## 41. Execution Environment Separation
+
+| Environment | Purpose |
+|---|---|
+| Native Local | Development and debugging |
+| Docker Local | Isolated Linux regression |
+| GitHub Actions | Automated remote CI |
+
+Docker execution does not automatically
+restore or merge CI reporting history.
+
+The GitHub Actions workflow has not been
+migrated into the Docker image.
+
+All environments share the same business
+test implementation.
+
+## 42. Security Boundaries
+
+The framework excludes generated authentication
+state, dependencies, environment files and
+private evidence from source control as configured.
+
+Docker uses an allowlisted build context
+and a non-root runtime account.
+
+Public reports are generated from approved
+execution metadata.
+
+These controls reduce exposure but do not
+constitute a complete security guarantee.
+
+Private evidence must be reviewed before
+repository publication.
+
+## 43. Refactoring Strategy
+
+Phase 8 introduced shared assertion utilities,
+centralized product data access and reusable
+workflows.
+
+The refactoring preserved the existing 45
+business scenarios.
+
+Infrastructure changes must not unnecessarily
+modify stable business tests.
+
+Future refactoring should include regression
+verification and traceability review.
+
+## 44. Architecture Decision Record
+
+| Decision | Selected Approach |
+|---|---|
+| Page abstraction | Page Object Model |
+| Shared UI elements | Reusable components |
+| Dependency management | Custom fixtures |
+| Static test data | JSON |
+| Dynamic data | Faker.js |
+| Authentication reuse | Storage state |
+| Monetary validation | Integer-based cents |
+| Shared business logic | Workflows |
+| Shared verification | Assertion utilities |
+| Execution reporting | HTML, JSON and Allure |
+| Remote automation | GitHub Actions |
+| Public publication | Sanitized Allure report |
+| History retention | Eligible CI artifacts |
+| Container image | Official Playwright image |
+| Version selection | Package lockfile |
+| Container runtime | Non-root user |
+| Artifact export | Docker copy |
+| Existing CI migration | Deferred |
+
+## 45. Technical Issue History
+
+| Issue | Description | Resolution |
+|---|---|---|
+| TECH-DEP-001 | Earlier Faker dependency vulnerability | Dependency upgrade and audit |
+| TECH-PERF-001 | CART-005 Firefox timeout | Scenario-specific timeout |
+| TECH-REP-001 | Allure severity enum compilation issue | Simplified severity resolution |
+| TECH-CI-001 | Concurrent workflow cancellation | Independent workflow execution |
+| TECH-PAGES-001 | Missing public reporting implementation files | Required files created |
+| TECH-DOCKER-001 | Docker Engine initially inaccessible | Started Docker Desktop |
+
+These are framework or environment issues,
+not additional confirmed application defects.
+
+## 46. Latest Architecture Verification
+
+Verified Docker execution on December 4, 2026:
+
+| Metric | Actual |
 |---|---:|
-| Business Scenarios | 45 |
-| Business Test Suites | 8 |
-| Page Objects | 7 |
-| Custom Fixtures | 11 |
-| Reusable Components | 2 |
-| Shared Assertion Functions | 18 |
-| Reusable Workflow Functions | 4 |
-| Browser Engines | 3 |
-| Configured Projects Including Setup | 7 |
-| NPM Scripts | 20 |
-| Reporters | 4 |
-| Reporting Verification Utilities | 2 |
-| Allure Configurations | 2 |
-| CI Workflows | 1 |
-| Workflow Jobs | 2 |
-| Public Report Sites | 1 |
-| Confirmed Application Defects | 2 |
+| Unique Business Scenarios | 45 |
+| Configured Executions | 136 |
+| Normal Passes Including Setup | 130 |
+| Expected Defect Failures | 6 |
+| Unexpected Outcomes | 0 |
+| Retried Tests | 0 |
+| Flaky Tests | 0 |
+| Complete Reporting Metadata | 136 |
+| Container Exit Code | 0 |
 
-## 48. Current Limitations
+TypeScript validation, test discovery,
+CI quality gate, reporting and artifact
+export all passed.
 
-- SauceDemo availability is external.
-- Planned coverage does not include every possible application behavior.
-- Known defect signatures do not detect every possible defect.
-- Successful execution does not establish long-term stability.
-- Historical reporting depends on artifact availability.
-- Public reports intentionally omit detailed private evidence.
-- Public report data requires continued security review.
-- Repository visibility remains private during this milestone.
-- Unauthenticated live report access requires separate confirmation.
-- Docker execution remains planned.
+## 47. Architecture Limitations
 
-## 49. Remaining Roadmap
+- The external application may change.
+- Planned scenario coverage is not exhaustive.
+- Some browser-specific timing differences remain possible.
+- The Docker image is version-pinned, not digest-pinned.
+- Container and remote CI runtime versions differ.
+- Docker execution currently uses one worker.
+- Independent Docker runs do not share history.
+- Docker evidence may be removed by native output cleanup.
+- Public reporting controls require continued review.
 
-| Phase | Milestone |
-|---|---|
-| Phase 12 | Docker Integration |
-| Phase 13 | Final Regression and Professional Documentation |
-| Phase 14 | GitHub Portfolio Preparation |
+## 48. Related Documentation
+
+- [Test Coverage](test-coverage.md)
+- [Reporting Architecture](reporting.md)
+- [CI/CD Architecture](ci-cd.md)
+- [Pages Reporting](pages-reporting.md)
+- [Docker Integration](docker.md)
+- [BUG-001](bug-reports/BUG-001.md)
+- [BUG-002](bug-reports/BUG-002.md)
+
+## 49. Current Milestone
+
+Docker integration successfully reproduced
+the existing regression acceptance baseline.
+
+No business scenario was removed or replaced.
+
+The existing framework architecture remains
+compatible with native, containerized and
+remote execution.
 
 ---
 
-**Current Milestone:** Phase 11
+**Latest Milestone:** Phase 12
 
-**Implementation:** Completed
+**Implementation Verification:** PASSED
 
-**Remote CI Verification:** Passed
+**Target Release:** v1.5.0
 
-**Public Deployment:** Verified
+**Remote CI and Release Finalization:** Pending
 
-**Persistent History:** Verified
-
-**Automated Business Scenarios:** 45
-
-**Configured Executions:** 136
-
-**Confirmed Application Defects:** 2
-
-**Target Release:** v1.4.0
-
-**Next Milestone:** Docker Integration
+**Next Milestone:** Phase 13 - Final Regression and Professional Documentation

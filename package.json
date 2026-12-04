@@ -23,7 +23,9 @@
     "allure:verify": "node scripts/verify-allure.cjs",
     "allure:report": "npm run allure:generate && npm run allure:open",
     "ci:verify": "node scripts/verify-ci.cjs",
-    "report:public": "node scripts/build-public-report.cjs"
+    "report:public": "node scripts/build-public-report.cjs",
+    "docker:build": "node scripts/docker-regression.cjs build",
+    "docker:test": "node scripts/docker-regression.cjs test"
   },
   "keywords": [],
   "author": "",

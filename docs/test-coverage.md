@@ -1,6 +1,6 @@
 # Test Coverage and Requirement Traceability
 
-> Current milestone: Phase 11 — GitHub Pages Report Publishing. Sections 1–20 preserve the Phase 7 baseline; sections 21–24 record subsequent milestones. See [Framework Architecture](framework-architecture.md), [Reporting Architecture](reporting.md), [CI/CD Architecture](ci-cd.md), and [Pages Reporting](pages-reporting.md). Phase 11 results are supported by the supplied CI summaries and live report screenshot. The v1.4.0 release tag and unauthenticated access require final verification.
+> Current milestone: Phase 12 — Docker Integration. Sections 1–20 preserve the Phase 7 baseline; sections 21–25 record subsequent milestones. The current Docker acceptance results are in Section 25. See [Framework Architecture](framework-architecture.md), [Reporting Architecture](reporting.md), [CI/CD Architecture](ci-cd.md), [Pages Reporting](pages-reporting.md), and [Docker Integration](docker.md). Local container execution is verified; Phase 12 remote CI and release finalization are pending.
 
 ## 1. Project Overview
 
@@ -4863,3 +4863,128 @@ Public results are reconstructed from approved scenario metadata, final status a
 **Target Release:** v1.4.0
 
 **Next Milestone:** Phase 12 - Docker Integration
+
+---
+
+## 25. Phase 12 - Docker Integration
+
+### 25.1 Implementation Scope
+
+| Feature | Status |
+|---|---|
+| Official version-matched Playwright Docker image | Verified |
+| Lockfile-based build and package consistency check | Verified |
+| Allowlisted build context | Implemented |
+| Non-root runtime user | Configured |
+| Containerized cross-browser regression | Verified |
+| Existing CI quality gate inside the container | Verified |
+| Private and sanitized public reporting | Verified |
+| Host artifact export and container cleanup | Verified |
+| GitHub Actions migration to Docker | Not in scope |
+
+No functional scenario was added, removed or replaced. All 45 business scenarios remain configured for Chromium, Firefox and WebKit, with one authentication setup execution. The existing GitHub Actions workflow is unchanged.
+
+### 25.2 Measured Docker Execution Results
+
+Execution date: December 4, 2026 (Bangladesh time).
+
+Execution identifier: `2026-12-03T23-45-25-982Z-6392` (UTC).
+
+| Metric | Expected | Actual |
+|---|---:|---:|
+| Unique business scenarios | 45 | 45 |
+| Browser engines | 3 | 3 |
+| Configured executions | 136 | 136 |
+| Total execution attempts | 136 | 136 |
+| Normal passes including setup | 130 | 130 |
+| Expected defect failures | 6 | 6 |
+| Unexpected or unclassified outcomes | 0 | 0 |
+| Retried tests | 0 | 0 |
+| Flaky tests | 0 | 0 |
+| Raw Allure result files | 136 | 136 |
+| Unique Allure execution identities | 136 | 136 |
+| Results with complete metadata | 136 | 136 |
+| Global Playwright errors | 0 | 0 |
+| Container exit code | 0 | 0 |
+
+The regression ran for 5.2 minutes with one worker in CI mode. TypeScript validation and test discovery (136 tests in 9 files) passed. The existing CI quality gate passed all acceptance checks. Playwright reported `136 passed`, which includes six correctly classified expected failures. The normal pass proportion was 130/136 (95.59%), including setup; expected defect failures are not normal application passes.
+
+### 25.3 Browser and Defect Traceability
+
+| Scenario | Bug | Chromium | Firefox | WebKit |
+|---|---|---|---|---|
+| DEF-001 | BUG-001 | Expected failure | Expected failure | Expected failure |
+| DEF-002 | BUG-002 | Expected failure | Expected failure | Expected failure |
+
+Both known application defects remained reproducible in the Linux container. No additional unexpected outcome was reported during this run.
+
+### 25.4 Environment and Build Evidence
+
+| Component | Actual |
+|---|---|
+| Docker | 29.9.3, build 5457199 |
+| Base image | `mcr.microsoft.com/playwright:v1.65.1-noble` |
+| Local image | `saucedemo-playwright-automation:local` |
+| Playwright | 1.65.1 |
+| Container Node.js | v26.13.1 |
+| Container npm | 11.20.0 |
+| Platform | Linux x64 |
+| CI | true |
+| Initial build | 205.6 seconds |
+| Cached build | 3.2 seconds |
+
+The image build, dependency installation and package version checks completed successfully. Container runtime versions differ from the host and existing remote CI runtime.
+
+### 25.5 Reporting and Evidence
+
+| Evidence | Result |
+|---|---|
+| Private Allure generation | Passed |
+| Public result files | 136 |
+| Public report normal passes | 130 |
+| Public report expected defect failures | 6 |
+| Public history entries | 1 |
+| Public Pages files prepared | 2 |
+| Raw attachments copied by public builder | 0 |
+| Raw credentials copied by public builder | 0 |
+| Artifact export | Passed |
+| Completed container removal | Confirmed by log |
+
+The public report builder counters are not an exhaustive security audit. Docker reports remain local and do not deploy to GitHub Pages. Docker history is separate from the remote persistent history. Exported evidence is stored under `test-results/docker-evidence/`; archive important evidence before subsequent host test runs clean the output directory. Host-side report inspection was confirmed by the project owner, but report screenshots were not independently inspected.
+
+### 25.6 Technical Incident
+
+TECH-DOCKER-001: Docker CLI was available, but the Docker Desktop Linux Engine named pipe was initially unavailable. Starting Docker Desktop was followed by a successful `docker info --format '{{.OSType}}'` result of `linux`, successful image builds and container execution. The precise startup cause was not independently diagnosed. No functional test modification was required.
+
+### 25.7 Verification Commands
+
+```powershell
+npm run docker:build
+npm run docker:test
+```
+
+Final verified terminal outcome:
+
+```text
+Container exit code: 0
+Artifact export: PASSED
+Docker regression: PASSED
+```
+
+### 25.8 Documentation and Release Status
+
+See [Docker Integration](docker.md) for architecture, execution, evidence, limitations and troubleshooting. Local implementation verification is complete. Remote CI verification after the documentation commit and the Phase 12 release tag are pending.
+
+---
+
+**Latest Milestone:** Phase 12
+
+**Local Container Verification:** PASSED
+
+**Planned Business Scenarios:** 45
+
+**Confirmed Application Defects:** 2
+
+**Target Release:** v1.5.0
+
+**Next Milestone:** Phase 13 - Final Regression and Professional Documentation

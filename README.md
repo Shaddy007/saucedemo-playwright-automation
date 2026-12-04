@@ -1,123 +1,275 @@
-# SauceDemo E-commerce E2E Test Automation
+# SauceDemo E-commerce E2E Test Automation Framework
 
-[![SauceDemo E2E CI](https://github.com/Shaddy007/saucedemo-playwright-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Shaddy007/saucedemo-playwright-automation/actions/workflows/playwright.yml)
-[![Live Allure Report](https://img.shields.io/badge/Allure-Live%20Report-blue)](https://shaddy007.github.io/saucedemo-playwright-automation/)
-![Playwright](https://img.shields.io/badge/Playwright-Automation-green)
-![TypeScript](https://img.shields.io/badge/TypeScript-Framework-blue)
+![Playwright](https://img.shields.io/badge/Playwright-1.65.1-45ba4b)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6)
+![Allure](https://img.shields.io/badge/Allure-Report%203-orange)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)
+![Scenarios](https://img.shields.io/badge/Business%20Scenarios-45-blue)
+![Browsers](https://img.shields.io/badge/Browser%20Engines-3-green)
+![GitHub Actions](https://github.com/Shaddy007/saucedemo-playwright-automation/actions/workflows/playwright.yml/badge.svg)
 
-## Project Overview
+## 1. Project Overview
 
-A portfolio-oriented end-to-end test automation framework for the SauceDemo e-commerce application, developed using Playwright and TypeScript.
+A scalable, maintainable and portfolio-ready end-to-end
+test automation framework for the SauceDemo e-commerce
+demonstration application.
 
-The framework demonstrates functional automation, maintainable architecture, cross-browser testing, defect investigation, professional reporting, continuous integration and automated report publishing.
+The framework combines Playwright, TypeScript,
+Page Object Model, reusable components, custom fixtures,
+data-driven testing, cross-browser execution,
+professional reporting, GitHub Actions and Docker.
 
-**Application:** https://www.saucedemo.com/
+Application under test:
 
-**Live Automation Report:** https://shaddy007.github.io/saucedemo-playwright-automation/
+https://www.saucedemo.com
 
-**Release Milestone:** v1.4.0
+## 2. Live Automation Report
 
-## Technology Stack
+[View Public Allure Report](https://shaddy007.github.io/saucedemo-playwright-automation/)
+
+The public report contains sanitized execution
+results and historical reporting information.
+
+Private debugging evidence is excluded from the
+public report preparation process.
+
+Known application defects remain visible as failed
+application executions in Allure.
+
+A successful CI quality gate does not mean that
+every application execution passed normally.
+
+## 3. Project Objectives
+
+- Automate critical e-commerce business workflows.
+- Implement maintainable automation architecture.
+- Validate positive and negative application behavior.
+- Support reusable test data and automation components.
+- Validate cross-browser application compatibility.
+- Reduce repeated authentication operations.
+- Detect and document application defects.
+- Generate professional execution reports.
+- Automate regression execution using GitHub Actions.
+- Publish sanitized reports through GitHub Pages.
+- Preserve reporting history across eligible CI runs.
+- Support reproducible Docker-based execution.
+
+## 4. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Playwright | Browser automation |
-| TypeScript | Type-safe programming |
+| Playwright | Browser automation and test execution |
+| TypeScript | Type-safe automation implementation |
 | Node.js | JavaScript runtime |
-| Faker.js | Dynamic synthetic test data |
-| Allure Report 3 | Professional reporting |
-| JSON | Static test data and execution results |
-| Git | Version control |
-| GitHub | Source code management |
+| npm | Dependency and command management |
+| JSON | Static test data management |
+| Faker.js | Dynamic synthetic customer data |
+| Page Object Model | Reusable page-level abstraction |
+| Custom Fixtures | Dependency injection and test setup |
+| Storage State | Authentication session reuse |
+| Playwright HTML | Interactive execution report |
+| Allure Report 3 | Business-oriented execution reporting |
 | GitHub Actions | Continuous integration |
-| GitHub Pages | Automated report hosting |
+| GitHub Pages | Sanitized report publication |
+| Docker | Containerized execution |
+| Git | Version control |
 
-## Framework Features
+## 5. Framework Features
 
-- Page Object Model (POM)
-- Reusable UI components
-- Custom Playwright fixtures
-- Dependency injection
-- JSON data-driven testing
-- Centralized product data management
-- Reusable business assertions
-- Reusable business workflows
-- Faker.js customer data generation
-- Authentication storage state
-- Independent browser contexts
-- Cross-browser testing
-- Parallel local execution
-- Smoke testing
-- Regression testing
-- Negative testing
-- End-to-end purchase testing
-- Dedicated known-defect detection
-- Conditional expected failures
-- Playwright HTML reporting
-- JSON execution reporting
-- Allure Report 3 integration
-- Automatic reporting metadata
-- Retry-aware CI quality gates
-- Flaky test detection
-- Automated artifact preservation
-- Sanitized public report generation
-- Persistent private and public Allure history
-- Automated GitHub Pages deployment
+### Automation Architecture
 
-## Framework Architecture
+- Page Object Model.
+- Reusable shopping cart and menu components.
+- Custom Playwright fixtures.
+- Shared assertion utilities.
+- Reusable business workflows.
+- Centralized test data access.
+- Integer-based financial calculation utilities.
+- Separation of test intent and implementation logic.
+
+### Test Execution
+
+- Positive testing.
+- Negative testing.
+- Smoke testing.
+- Regression testing.
+- End-to-end purchase testing.
+- Cross-browser testing.
+- Parallel execution support.
+- Authentication state reuse.
+- Conditional expected-failure detection.
+
+### Reporting
+
+- Playwright HTML reporting.
+- JSON execution summaries.
+- Allure raw execution results.
+- Automatic business metadata.
+- Browser project labels.
+- Severity classification.
+- Known defect traceability.
+- Screenshots, traces and videos when configured.
+- Private and sanitized public reports.
+- Persistent CI reporting history.
+
+### Infrastructure
+
+- Automated GitHub Actions execution.
+- Dependency caching.
+- TypeScript validation.
+- Automated regression acceptance checks.
+- Workflow artifact preservation.
+- Controlled GitHub Pages publication.
+- Version-matched Docker images.
+- Automated container lifecycle management.
+- Docker evidence export.
+
+## 6. Functional Test Coverage
+
+| Module | Scenarios | Status |
+|---|---:|---|
+| Authentication | 8 | Automated |
+| Inventory and Sorting | 7 | Automated |
+| Product Details | 5 | Automated |
+| Shopping Cart | 6 | Automated |
+| Checkout Information | 6 | Automated |
+| Checkout Overview and Completion | 6 | Automated |
+| Menu and Navigation | 5 | Automated |
+| Known Defect Detection | 2 | Automated |
+| Total | 45 | Completed |
+
+All 45 planned business scenarios are automated.
+
+Planned scenario coverage: 100%.
+
+This percentage represents the documented test
+scope, not exhaustive coverage of every possible
+application behavior.
+
+## 7. Cross-Browser Execution
+
+| Browser Engine | Business Executions |
+|---|---:|
+| Chromium | 45 |
+| Firefox | 45 |
+| WebKit | 45 |
+| Total | 135 |
+
+One additional authentication setup execution is
+required for authenticated browser projects.
+
+Execution calculation:
+
+```text
+45 scenarios x 3 browser engines = 135
+Authentication setup = 1
+Total configured executions = 136
+```
+
+## 8. Latest Verified Regression
+
+Execution environment: Docker Linux container.
+
+Execution date: December 4, 2026.
+
+| Metric | Result |
+|---|---:|
+| Unique Business Scenarios | 45 |
+| Browser Engines | 3 |
+| Configured Executions | 136 |
+| Total Execution Attempts | 136 |
+| Normal Passes Including Setup | 130 |
+| Expected Defect Failures | 6 |
+| Unexpected Outcomes | 0 |
+| Retried Tests | 0 |
+| Flaky Tests | 0 |
+| Raw Allure Result Files | 136 |
+| Unique Allure Execution Identities | 136 |
+| Complete Reporting Metadata | 136 |
+| Global Playwright Errors | 0 |
+| Regression Duration | 5.2 minutes |
+| Container Exit Code | 0 |
+
+CI quality gate: **PASSED**
+
+Docker regression: **PASSED**
+
+All 136 configured executions satisfied their
+expected outcomes.
+
+The six expected defect failures represent
+two known application defects reproduced across
+three browser engines.
+
+The normal pass proportion, including setup,
+is approximately 95.59%.
+
+## 9. Known Application Defects
+
+| Bug ID | Scenario | Description | Status |
+|---|---|---|---|
+| BUG-001 | DEF-001 | Incorrect inventory product images for problem user | Open |
+| BUG-002 | DEF-002 | Bolt T-Shirt add-to-cart failure for problem user | Open |
+
+Defect documentation:
+
+- [BUG-001](docs/bug-reports/BUG-001.md)
+- [BUG-002](docs/bug-reports/BUG-002.md)
+
+Both defects are intentionally verified through
+dedicated expected-failure scenarios.
+
+The framework does not silently skip known defects.
+
+Unexpected behavior changes require investigation.
+
+## 10. Framework Architecture
 
 ```mermaid
 flowchart TD
-    A[Playwright Test Runner] --> B[Business Test Suites]
-    B --> C[Custom Fixtures]
-    B --> D[Shared Assertions]
-    B --> E[Business Workflows]
-    B --> F[Test Data]
-    C --> G[Page Objects]
-    C --> H[Reusable Components]
-    C --> I[Reporting Metadata]
-    E --> G
-    E --> H
-    E --> D
+    A[Test Specifications] --> B[Custom Fixtures]
+    A --> C[Shared Assertions]
+    A --> D[Reusable Workflows]
+    B --> E[Page Objects]
+    B --> F[Reusable Components]
+    D --> E
     D --> F
-    D --> J[Utilities]
-    G --> K[SauceDemo Application]
-    H --> K
-    A --> L[HTML Report]
-    A --> M[Allure Raw Results]
-    A --> N[JSON Results]
-    M --> O[Private Allure Report]
-    N --> P[CI Quality Gate]
-    M --> P
-    P --> Q[Sanitized Public Results]
-    Q --> R[Public Allure Report]
-    R --> S[GitHub Pages]
-    O --> T[Private History]
-    R --> U[Public History]
-    T --> V[Persistent History Artifact]
-    U --> V
+    G[JSON Test Data] --> A
+    H[Faker Customer Data] --> B
+    I[Financial Utilities] --> C
+    E --> J[SauceDemo]
+    F --> J
+    A --> K[Playwright Reporters]
+    K --> L[Playwright HTML]
+    K --> M[JSON Summary]
+    K --> N[Allure Results]
+    M --> O[CI Quality Gate]
+    N --> O
+    N --> P[Private Allure Report]
+    O --> Q[Sanitized Public Report]
+    Q --> R[GitHub Pages]
 ```
 
-## Project Structure
+## 11. Project Structure
 
 ```text
 saucedemo-playwright-automation/
 |
 |-- .github/
-|   |-- workflows/
-|       |-- playwright.yml
+|   `-- workflows/
+|       `-- playwright.yml
 |
 |-- assertions/
 |   |-- cartAssertions.ts
-|   |-- inventoryAssertions.ts
 |   |-- checkoutAssertions.ts
+|   `-- inventoryAssertions.ts
 |
 |-- components/
 |   |-- Menu.ts
-|   |-- ShoppingCart.ts
+|   `-- ShoppingCart.ts
 |
 |-- fixtures/
-|   |-- testFixtures.ts
+|   `-- testFixtures.ts
 |
 |-- pages/
 |   |-- LoginPage.ts
@@ -126,22 +278,23 @@ saucedemo-playwright-automation/
 |   |-- CartPage.ts
 |   |-- CheckoutInformationPage.ts
 |   |-- CheckoutOverviewPage.ts
-|   |-- CheckoutCompletePage.ts
+|   `-- CheckoutCompletePage.ts
 |
 |-- reporting/
-|   |-- allureMetadata.ts
+|   `-- allureMetadata.ts
 |
 |-- scripts/
 |   |-- clean-allure.cjs
 |   |-- verify-allure.cjs
 |   |-- verify-ci.cjs
 |   |-- build-public-report.cjs
+|   `-- docker-regression.cjs
 |
 |-- test-data/
 |   |-- users.json
 |   |-- products.json
 |   |-- productData.ts
-|   |-- customerFactory.ts
+|   `-- customerFactory.ts
 |
 |-- tests/
 |   |-- auth/
@@ -152,458 +305,498 @@ saucedemo-playwright-automation/
 |   |-- checkout-overview/
 |   |-- menu/
 |   |-- defects/
-|   |-- setup/
+|   `-- setup/
+|       `-- auth.setup.ts
 |
 |-- utils/
-|   |-- priceCalculator.ts
+|   `-- priceCalculator.ts
 |
 |-- workflows/
 |   |-- cartWorkflow.ts
-|   |-- checkoutWorkflow.ts
+|   `-- checkoutWorkflow.ts
 |
 |-- docs/
 |   |-- bug-reports/
-|   |   |-- BUG-001.md
-|   |   |-- BUG-002.md
 |   |-- framework-architecture.md
 |   |-- test-coverage.md
 |   |-- reporting.md
 |   |-- ci-cd.md
 |   |-- pages-reporting.md
+|   `-- docker.md
 |
-|-- allurerc.mjs
+|-- .dockerignore
+|-- .gitignore
+|-- Dockerfile
 |-- allure.public.config.mjs
-|-- playwright.config.ts
-|-- tsconfig.json
+|-- allurerc.mjs
 |-- package.json
 |-- package-lock.json
-|-- .gitignore
-|-- README.md
+|-- playwright.config.ts
+|-- tsconfig.json
+`-- README.md
 ```
 
-Generated reports, dependencies and authentication state are excluded from the source structure.
+Generated files and runtime artifacts are omitted
+from this source structure.
 
-## Functional Test Coverage
+## 12. Prerequisites
 
-| Module | Scenarios |
-|---|---:|
-| Authentication | 8 |
-| Inventory and Sorting | 7 |
-| Product Details | 5 |
-| Shopping Cart | 6 |
-| Checkout Information | 6 |
-| Checkout Overview and Completion | 6 |
-| Menu and Navigation | 5 |
-| Known Defect Detection | 2 |
-| **Total** | **45** |
+For native local execution:
 
-The project covers 100% of its defined scenario scope, not every possible application behavior.
+- Git.
+- Node.js.
+- npm.
+- Internet access.
+- Supported operating system.
 
-## Browser Coverage
+The existing CI workflow uses Node.js 22.22.2.
 
-| Browser Engine | Standard Project | Authenticated Project |
-|---|---|---|
-| Chromium | chromium | chromium-authenticated |
-| Firefox | firefox | firefox-authenticated |
-| WebKit | webkit | webkit-authenticated |
+For Docker execution:
 
-The setup project generates authentication storage state for standard authenticated business scenarios.
+- Docker Desktop or compatible Docker Engine.
+- Linux container mode.
+- Node.js and npm on the host.
+- Internet access to required registries and SauceDemo.
 
-Authentication and known-defect tests use fresh unauthenticated browser contexts.
-
-## Verified Regression Results
-
-The following results were verified during Phase 11 remote CI execution.
-
-| Metric | Result |
-|---|---:|
-| Business Scenarios | 45 |
-| Standard Functional Scenarios | 43 |
-| Known Defect Scenarios | 2 |
-| Browser Engines | 3 |
-| Business Executions | 135 |
-| Authentication Setup | 1 |
-| Total Executions | 136 |
-| Normal Passes Including Setup | 130 |
-| Expected Defect Failures | 6 |
-| Unexpected Outcomes | 0 |
-| Retried Tests | 0 |
-| Flaky Tests | 0 |
-| Confirmed Application Defects | 2 |
-
-**CI Quality Gate: PASSED**
-
-Known defect failures are expected outcomes, not normal application passes.
-
-## Historical Verification
-
-| Milestone | Verification |
-|---|---|
-| Phase 7 | 136 successful outcomes in 2.6 minutes |
-| Phase 8 | 136 successful outcomes in 2.8 minutes |
-| Phase 8 TypeScript | No reported compilation errors |
-| Phase 8 Dependency Audit | 0 reported vulnerabilities at execution time |
-| Phase 9 Allure Reporting | User-confirmed |
-| Phase 10 GitHub Actions | User-confirmed |
-| Phase 11 CI and Pages Deployment | Verified through execution evidence |
-
-## Prerequisites
-
-- Node.js 22.22.2
-- npm
-- Git
-- Visual Studio Code or another code editor
-- Internet access to SauceDemo
-- Repository access
-
-Allure Report 3 uses the Node.js toolchain and does not require a separate Java installation.
-
-## Installation
-
-Clone the repository using authorized repository access:
+## 13. Repository Setup
 
 ```bash
-git clone git@github.com:Shaddy007/saucedemo-playwright-automation.git
+git clone https://github.com/Shaddy007/saucedemo-playwright-automation.git
 cd saucedemo-playwright-automation
-```
-
-Install locked dependencies:
-
-```bash
 npm ci
 ```
 
-Install Playwright browser binaries:
+Repository access is required while the repository
+remains private.
+
+Install the Playwright browser binaries:
 
 ```bash
 npx playwright install
 ```
 
-On a supported Linux environment requiring browser system dependencies:
+On supported Linux systems, required browser
+dependencies can also be installed using:
 
 ```bash
 npx playwright install --with-deps
 ```
 
-## Test Execution Commands
+## 14. Available Commands
 
 | Command | Purpose |
 |---|---|
-| npm test | Complete regression |
-| npm run test:list | Discover configured tests |
+| npm test | Complete native regression |
+| npm run test:list | Discover configured executions |
 | npm run test:smoke | Smoke testing |
 | npm run test:regression | Regression-tagged tests |
 | npm run test:negative | Negative testing |
-| npm run test:defects | Known-defect testing |
-| npm run test:e2e | End-to-end purchase workflow |
-| npm run test:headed | Visible browser execution |
-| npm run test:ui | Interactive test execution |
+| npm run test:defects | Known defect detection |
+| npm run test:e2e | End-to-end purchase testing |
+| npm run test:headed | Headed execution |
+| npm run test:ui | Playwright UI mode |
+| npm run report | Open Playwright HTML report |
 | npm run typecheck | TypeScript validation |
 | npm run audit:deps | Dependency security audit |
-
-## Browser-Specific Execution
-
-```bash
-npx playwright test --project=chromium-authenticated
-```
-
-```bash
-npx playwright test --project=firefox-authenticated
-```
-
-```bash
-npx playwright test --project=webkit-authenticated
-```
-
-Execute a specific scenario:
-
-```bash
-npx playwright test --grep CART-005
-```
-
-## Reporting Commands
-
-| Command | Purpose |
-|---|---|
-| npm run report | Open Playwright HTML report |
-| npm run allure:clean | Clean generated Allure directories |
-| npm run test:allure | Execute regression with clean Allure results |
+| npm run allure:clean | Clean generated Allure files |
+| npm run test:allure | Execute tests with fresh Allure results |
 | npm run allure:generate | Generate private Allure report |
 | npm run allure:open | Open private Allure report |
-| npm run allure:report | Generate and open private report |
-| npm run allure:verify | Verify complete local regression |
-| npm run ci:verify | Execute retry-aware CI verification |
+| npm run allure:verify | Verify Allure execution results |
+| npm run allure:report | Generate and open Allure report |
+| npm run ci:verify | Validate CI acceptance criteria |
 | npm run report:public | Generate sanitized public report |
+| npm run docker:build | Build Docker image |
+| npm run docker:test | Execute Docker regression |
 
-Recommended complete reporting workflow:
+Inspect the authoritative command definitions:
 
 ```bash
-npm run typecheck
+npm pkg get scripts
+```
+
+## 15. Native Test Execution
+
+Complete regression:
+
+```bash
+npm test
+```
+
+Smoke testing:
+
+```bash
+npm run test:smoke
+```
+
+Negative testing:
+
+```bash
+npm run test:negative
+```
+
+Defect verification:
+
+```bash
+npm run test:defects
+```
+
+Single browser engine, including authenticated
+and unauthenticated projects:
+
+```bash
+npx playwright test --project=chromium --project=chromium-authenticated
+```
+
+Single scenario:
+
+```bash
+npx playwright test --grep "AUTH-001"
+```
+
+Authentication setup may run as a dependency
+when required by the selected projects.
+
+## 16. Authentication Strategy
+
+The framework uses Playwright storage state
+to reduce repeated login operations.
+
+The setup project authenticates the standard
+demonstration user and creates:
+
+```text
+playwright/.auth/standard-user.json
+```
+
+Authenticated browser projects reuse this state.
+
+Authentication and defect scenarios run in
+separate projects without the shared authenticated
+state.
+
+The generated authentication file is excluded
+from Git and the Docker build context.
+
+## 17. Test Data Management
+
+Static user and product data are maintained
+in JSON files.
+
+The centralized product data module provides
+consistent access to product identifiers and
+expected product information.
+
+Faker.js generates synthetic customer information:
+
+- First name.
+- Last name.
+- Postal code.
+
+Financial calculations use integer-based cents
+to reduce floating-point calculation issues.
+
+The framework uses public demonstration accounts,
+not real customer credentials.
+
+## 18. Reporting Commands
+
+Generate fresh execution results:
+
+```bash
 npm run test:allure
-npm run allure:verify
+```
+
+Verify the complete regression results:
+
+```bash
 npm run ci:verify
-npm run allure:generate
+```
+
+Generate and open the private Allure report:
+
+```bash
+npm run allure:report
+```
+
+Open the Playwright report:
+
+```bash
+npm run report
+```
+
+Generate the sanitized public report:
+
+```bash
 npm run report:public
 ```
 
-Open the generated private Allure report:
+Public site entry point:
 
-```bash
-npm run allure:open
+```text
+test-results/pages-site/index.html
 ```
 
-Open the public report on Windows PowerShell:
+Private reports may contain debugging evidence.
 
-```powershell
-Start-Process (Resolve-Path "test-results/pages-site/index.html").Path
-```
+Do not publish private reports without an
+appropriate review.
 
-Generate history from independent test executions rather than repeatedly processing the same results.
+## 19. GitHub Actions CI/CD
 
-## Continuous Integration
+The existing GitHub Actions workflow supports:
+
+- Push events on main.
+- Pull requests targeting main.
+- Manual workflow execution.
+- Dependency installation and caching.
+- TypeScript compilation.
+- Test discovery.
+- Cross-browser regression.
+- Automated CI acceptance checks.
+- Private artifact generation.
+- Persistent Allure history restoration.
+- Sanitized public report preparation.
+- Controlled GitHub Pages deployment.
 
 Workflow:
 
-`.github/workflows/playwright.yml`
+[GitHub Actions](https://github.com/Shaddy007/saucedemo-playwright-automation/actions/workflows/playwright.yml)
 
-### Workflow Triggers
+## 20. CI Quality Gate
 
-- Push to main.
-- Pull requests targeting main.
-- Manual workflow execution.
+The quality gate verifies:
 
-### Execution Configuration
+- 45 unique business scenarios.
+- 136 configured executions.
+- 130 normal passes including setup.
+- 6 expected defect failures.
+- Zero unexpected outcomes.
+- Zero flaky tests.
+- Complete Allure execution identities.
+- Required reporting metadata.
+- Correct known-defect classification.
+- No global Playwright errors.
 
-| Configuration | Value |
-|---|---|
-| Workflow Name | SauceDemo E2E CI |
-| Runner | Ubuntu 24.04 |
-| Node.js | 22.22.2 |
-| CI Workers | 1 |
-| CI Retries | 2 |
-| Regression Job Timeout | 45 minutes |
-| Deployment Job Timeout | 10 minutes |
-| Standard Artifact Retention | 14 days |
-| Requested History Retention | 90 days |
+Retry information is recorded.
 
-### Pipeline Architecture
+A flaky recovery is not accepted as a clean
+regression outcome.
 
-```mermaid
-flowchart TD
-    A[GitHub Trigger] --> B[Install Locked Dependencies]
-    B --> C[TypeScript Validation]
-    C --> D[Install Browsers]
-    D --> E[Test Discovery]
-    E --> F[Cross-Browser Regression]
-    F --> G[CI Quality Gate]
-    G --> H[Restore Previous History]
-    H --> I[Private Allure Report]
-    I --> J[Private Artifacts]
-    I --> K[Sanitized Public Report]
-    K --> L[Save Persistent History]
-    K --> M[Public Report Preview]
-    L --> N[Publication Conditions]
-    N --> O[GitHub Pages Deployment]
+## 21. GitHub Pages and Persistent History
+
+Public report publication is controlled by the
+repository variable:
+
+```text
+PUBLISH_PUBLIC_REPORT=true
 ```
 
-### CI Quality Gates
+The public report is reconstructed from approved
+execution metadata rather than copying the complete
+private report.
 
-- All 45 business scenario identifiers must be present.
-- All 136 configured execution identities must be represented.
-- Standard functional scenarios must pass.
-- Known defects must match the expected-failure strategy.
-- Unexpected outcomes are rejected.
-- Flaky outcomes are rejected.
-- Missing reporting metadata is rejected.
-- Incorrect defect labels are rejected.
-- Global Playwright execution errors are rejected.
+The workflow restores eligible previous history
+artifacts before generating new reports.
 
-[View GitHub Actions](https://github.com/Shaddy007/saucedemo-playwright-automation/actions)
+Private and public history are stored separately.
 
-## Live Automation Report
+Requested history artifact retention: 90 days.
 
-[Open Public Allure Report](https://shaddy007.github.io/saucedemo-playwright-automation/)
+History continuity depends on artifact availability.
 
-The public report is generated from approved execution metadata instead of publishing the complete private Allure report.
+The public report URL is:
 
-Published information includes:
+https://shaddy007.github.io/saucedemo-playwright-automation/
 
-- Scenario identifiers and approved descriptions.
-- Browser projects.
-- Final execution status.
-- Execution duration.
-- Test severity labels.
-- Known defect identifiers.
-- Historical execution information.
-- Selected build metadata.
+## 22. Docker Integration
 
-### Expected Failure Interpretation
+The framework uses an official Playwright Docker
+image matching the locked package version.
 
-The public Allure report retains six failed test executions corresponding to two known application defects across three browsers.
+Verified base image:
 
-Allure displays a Report failed banner because these executions preserve their failed status.
+```text
+mcr.microsoft.com/playwright:v1.65.1-noble
+```
 
-The GitHub Actions quality gate passes because the six observed failures match the configured expected-failure strategy.
+Local automation image:
 
-The Allure percentage indicator must not be interpreted as the normal application pass rate.
+```text
+saucedemo-playwright-automation:local
+```
 
-The framework does not artificially convert known application failures into normal passed results.
+### Verify Docker
 
-## Persistent Allure History
+```bash
+docker --version
+docker info --format '{{.OSType}}'
+docker run --rm hello-world
+```
 
-Private and public reporting histories are maintained independently.
+Expected container platform: Linux.
 
-| History | Run 9 | Run 10 |
-|---|---:|---:|
-| Private | 1 | 2 |
-| Public | 1 | 2 |
+### Build the Image
 
-History restoration and accumulation were successfully verified.
+```bash
+npm run docker:build
+```
 
-History is stored using a GitHub Actions artifact with a requested retention of 90 days.
+### Execute Docker Regression
 
-Continuity depends on artifact availability and repository retention policies.
+```bash
+npm run docker:test
+```
 
-## Remote Deployment Evidence
+The execution utility performs:
 
-| Metric | Run 9 | Run 10 |
-|---|---:|---:|
-| Commit | 661b2c8 | 661b2c8 |
-| Workflow Status | Success | Success |
-| Executions | 136 | 136 |
-| Normal Passes | 130 | 130 |
-| Expected Defect Failures | 6 | 6 |
-| Unexpected Outcomes | 0 | 0 |
-| Flaky Tests | 0 | 0 |
-| Duration | 6m 45s | 8m 21s |
-| Artifacts | 7 | 8 |
-| Pages Deployment | Skipped | Success |
+1. Docker environment verification.
+2. Lockfile-based image version selection.
+3. Docker image build.
+4. Container creation.
+5. TypeScript validation.
+6. Test discovery.
+7. Cross-browser regression.
+8. CI quality gate verification.
+9. Private Allure generation.
+10. Sanitized public report generation.
+11. Artifact export.
+12. Container cleanup.
 
-Run 10 verified report deployment and previous history restoration.
+### Verified Docker Environment
 
-## Workflow Artifacts
-
-| Artifact | Purpose |
+| Component | Actual |
 |---|---|
-| playwright-html-report | Native Playwright HTML report |
-| allure-report | Complete private Allure report |
-| allure-raw-results | Raw Allure results and attachments |
-| allure-history | Private execution history |
-| test-execution-evidence | JSON results and available debugging evidence |
-| public-allure-report-preview | Public report preview |
-| allure-history-state-v1 | Persistent private and public history |
-| github-pages-N | Pages deployment package with attempt suffix |
+| Docker | 29.9.3 |
+| Playwright | 1.65.1 |
+| Container Node.js | v26.13.1 |
+| Container npm | 11.20.0 |
+| Operating System | Ubuntu 24.04 Noble |
+| Platform | Linux x64 |
+| Workers | 1 |
+| Initial Image Build | 205.6 seconds |
+| Cached Image Build | 3.2 seconds |
+| Regression Duration | 5.2 minutes |
 
-## Known Application Defects
+Final Docker result:
 
-| Bug ID | Test ID | Description | Status |
-|---|---|---|---|
-| BUG-001 | DEF-001 | Incorrect inventory product images | Open |
-| BUG-002 | DEF-002 | Bolt T-Shirt cannot be added to cart | Open |
+```text
+Container exit code: 0
+Artifact export: PASSED
+Docker regression: PASSED
+```
 
-Dedicated defect tests preserve correct business assertions and conditional expected failures.
+### Docker Evidence
 
-An unexpected pass requires investigation because it may indicate that the application defect was fixed.
+```text
+test-results/docker-evidence/
+```
 
-## Technical Issue History
+Each execution creates a separate timestamp-based
+evidence directory.
 
-| Issue ID | Description | Resolution |
+Important evidence should be archived before
+subsequent native Playwright runs clean
+test-results.
+
+Docker execution does not replace the existing
+GitHub Actions runner architecture.
+
+Docker-generated reports are not automatically
+published to GitHub Pages.
+
+## 23. Security Practices
+
+- Exclude generated authentication storage state.
+- Exclude node_modules and generated reports from Git.
+- Exclude environment files and private keys.
+- Install dependencies using the lockfile.
+- Use npm dependency audits.
+- Restrict the Docker build context.
+- Execute the container as a non-root user.
+- Separate private and public reports.
+- Avoid publishing raw debugging attachments.
+- Review repository contents before public release.
+
+The current security controls reduce exposure but
+do not establish complete security.
+
+## 24. Professional Documentation
+
+| Document | Purpose |
+|---|---|
+| [Framework Architecture](docs/framework-architecture.md) | Design and implementation architecture |
+| [Test Coverage](docs/test-coverage.md) | Scenario-level requirement traceability |
+| [Reporting Architecture](docs/reporting.md) | HTML, JSON and Allure reporting |
+| [CI/CD Architecture](docs/ci-cd.md) | Automated execution and quality gates |
+| [Pages Reporting](docs/pages-reporting.md) | Public reports and persistent history |
+| [Docker Integration](docs/docker.md) | Containerized execution |
+| [BUG-001](docs/bug-reports/BUG-001.md) | Inventory image defect |
+| [BUG-002](docs/bug-reports/BUG-002.md) | Add-to-cart defect |
+
+## 25. Development Roadmap
+
+| Phase | Module | Status |
 |---|---|---|
-| TECH-DEP-001 | Faker.js dependency vulnerability | Targeted dependency upgrade |
-| TECH-PERF-001 | CART-005 execution timeout | Scenario-specific 60-second timeout |
-| TECH-REP-001 | TypeScript TS2367 comparison error | Simplified severity mapping |
-| TECH-CI-001 | Workflow concurrency cancellation | Independent workflow execution |
-| TECH-PAGES-001 | Missing public report implementation files | Created and verified required files |
+| 1 | Authentication | Completed |
+| 2 | Inventory and Sorting | Completed |
+| 3 | Product Details | Completed |
+| 4 | Shopping Cart | Completed |
+| 5 | Checkout Information | Completed |
+| 6 | Checkout Overview and Completion | Completed |
+| 7 | Menu, Navigation and Defect Detection | Completed |
+| 8 | Global Framework Refactoring | Completed |
+| 9 | Allure Reporting | Completed |
+| 10 | GitHub Actions CI/CD | Completed |
+| 11 | GitHub Pages and Persistent History | Completed |
+| 12 | Docker Integration | Implementation Verified |
+| 13 | Final Regression and Documentation | Pending |
+| 14 | Portfolio Preparation and Final Release | Pending |
 
-These framework and infrastructure issues are distinct from confirmed application defects.
-
-## Reporting Security
-
-- Authentication state is excluded from source control.
-- Generated reports are excluded from source control.
-- Repository checkout credentials are not persisted.
-- Public results use approved metadata.
-- Raw credentials and customer inputs are not copied by the public result builder.
-- Screenshots, videos, traces and raw attachments are excluded from the public report.
-- Deployment-specific permissions are restricted to the deployment job.
-- Public deployment requires the PUBLISH_PUBLIC_REPORT variable.
-- Complete debugging evidence remains restricted while the repository is private.
-- Report and repository exposure require security review before changing repository visibility.
-
-## Framework Metrics
-
-| Metric | Count |
-|---|---:|
-| Business Scenarios | 45 |
-| Business Test Suites | 8 |
-| Page Objects | 7 |
-| Custom Fixtures | 11 |
-| Reusable Components | 2 |
-| Shared Assertion Functions | 18 |
-| Reusable Workflow Functions | 4 |
-| Browser Engines | 3 |
-| Configured Projects Including Setup | 7 |
-| NPM Scripts | 20 |
-| Reporters | 4 |
-| Allure Configurations | 2 |
-| CI Workflows | 1 |
-| Workflow Jobs | 2 |
-| Public Report Sites | 1 |
-| Confirmed Application Defects | 2 |
-
-## Documentation
-
-- [Framework Architecture](docs/framework-architecture.md)
-- [Test Coverage and Requirement Traceability](docs/test-coverage.md)
-- [Reporting Architecture](docs/reporting.md)
-- [CI/CD Architecture](docs/ci-cd.md)
-- [GitHub Pages and Persistent Allure Reporting](docs/pages-reporting.md)
-- [BUG-001](docs/bug-reports/BUG-001.md)
-- [BUG-002](docs/bug-reports/BUG-002.md)
-
-## Version History
+## 26. Release History
 
 | Version | Milestone |
 |---|---|
-| v1.0.0 | Functional Automation Baseline |
-| v1.1.0 | Framework Refactoring and Optimization |
-| v1.2.0 | Allure Reporting Integration |
+| v1.1.0 | Global framework refactoring |
+| v1.2.0 | Allure reporting |
 | v1.3.0 | GitHub Actions CI/CD |
-| v1.4.0 | GitHub Pages and Persistent Allure History |
+| v1.4.0 | GitHub Pages and persistent history |
+| v1.5.0 | Docker integration - target release |
+| v2.0.0 | Final portfolio release - planned |
 
-The v1.4.0 tag is created after final release verification.
+## 27. Project Limitations
 
-## Project Roadmap
-
-- [x] Phase 1 - Authentication
-- [x] Phase 2 - Inventory and Sorting
-- [x] Phase 3 - Product Details
-- [x] Phase 4 - Shopping Cart
-- [x] Phase 5 - Checkout Information
-- [x] Phase 6 - Checkout Overview and Completion
-- [x] Phase 7 - Menu, Navigation and Defect Detection
-- [x] Phase 8 - Global Framework Refactoring
-- [x] Phase 9 - Allure Reporting Integration
-- [x] Phase 10 - GitHub Actions CI/CD
-- [x] Phase 11 - GitHub Pages Report Publishing
-- [ ] Phase 12 - Docker Integration
-- [ ] Phase 13 - Final Regression and Documentation
-- [ ] Phase 14 - GitHub Portfolio Preparation
-
-## Current Limitations
-
-- SauceDemo availability is an external dependency.
+- SauceDemo is an external demonstration application.
+- The project does not automate real payment processing.
+- Registration and full customer account management
+  are outside the documented scope.
+- Planned scenario coverage is not exhaustive coverage.
 - Known application defects remain open.
-- Historical continuity depends on artifact availability.
-- The public report includes eligible successful CI executions rather than every failed workflow.
-- The public report intentionally excludes detailed debugging evidence.
-- Docker-based execution is planned.
-- The repository remains private during this milestone.
-- Live report rendering was observed; unauthenticated access requires separate confirmation.
-- A successful regression does not establish complete application quality.
+- Browser and application updates may affect results.
+- Docker execution depends on host resources.
+- Container and remote CI Node.js versions differ.
+- Docker image tags are not digest-pinned.
+- Docker reporting history is independent of CI history.
+- Public report sanitization is not a complete security audit.
 
-## Project Purpose
+## 28. Author and Repository
 
-This independent educational and portfolio project demonstrates practical software quality assurance, automation engineering, functional testing, defect detection, professional reporting, continuous integration and automated report publishing.
+GitHub profile:
 
-SauceDemo is a public demonstration application.
+https://github.com/Shaddy007
+
+Project repository:
+
+https://github.com/Shaddy007/saucedemo-playwright-automation
+
+---
+
+**Latest Milestone:** Phase 12 - Docker Integration
+
+**Local Implementation Verification:** PASSED
+
+**Target Release:** v1.5.0
+
+**Remote CI and Release Finalization:** Pending
+
+**Next Milestone:** Phase 13 - Final Regression and Professional Documentation
