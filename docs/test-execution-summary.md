@@ -1,6 +1,6 @@
 # Final Native Test Execution Summary
 
-Run start (UTC): 2026-12-04T01:26:25.744Z
+Run start (UTC): 2026-12-04T02:24:32.929Z
 
 This record is generated from the final Playwright JSON report after validating the full execution baseline. The CI and Allure verifiers must also be run separately.
 
@@ -17,7 +17,7 @@ This record is generated from the final Playwright JSON report after validating 
 | Flaky executions | 0 |
 | Skipped executions | 0 |
 | Global Playwright errors | 0 |
-| Duration (seconds) | 179.7 |
+| Duration (seconds) | 197.2 |
 
 Normal pass proportion including setup: 130/136 = 95.59%. Business executions alone: 129/135 normal passes (95.56%). All expected outcomes were satisfied; six application executions still failed as expected. This is not a defect-free release or a production readiness certificate.
 

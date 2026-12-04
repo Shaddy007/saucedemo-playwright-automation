@@ -6,10 +6,10 @@ A portfolio-oriented UI automation framework validating the documented shopping 
 
 **[Live sanitized Allure report](https://shaddy007.github.io/saucedemo-playwright-automation/)** | **[GitHub Actions](https://github.com/Shaddy007/saucedemo-playwright-automation/actions/workflows/playwright.yml)**
 
-Release status: Release candidate; public verification pending. Target version: v2.0.0.
+Release status: Public repository and report access confirmed by repository owner. Target version: v2.0.0.
 
 ## Verified native regression
-Run start (UTC): 2026-12-04T01:26:25.744Z
+Run start (UTC): 2026-12-04T02:24:32.929Z
 
 | Metric | Observed result |
 |---|---:|
@@ -24,7 +24,7 @@ Run start (UTC): 2026-12-04T01:26:25.744Z
 | Flaky executions | 0 |
 | Skipped executions | 0 |
 | Global Playwright errors | 0 |
-| Duration (seconds) | 179.7 |
+| Duration (seconds) | 197.2 |
 
 45 planned business scenarios, 135 browser executions and one setup. The normal pass proportion is 95.59% including setup. All expected outcomes were satisfied; two open defects account for six expected failures. Coverage means documented scenario coverage, not exhaustive application coverage.
 

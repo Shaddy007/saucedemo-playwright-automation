@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-Evidence start: 2026-12-04T01:26:25.744Z (UTC).
+Evidence start: 2026-12-04T02:24:32.929Z (UTC).
 
 43 unique requirement identifiers map to 45 business scenarios; two dedicated defect scenarios share existing requirement IDs. Each scenario is executed across three browser engines. Setup is not a business requirement. Coverage is 45/45 planned scenarios, not an assertion that all requirements are satisfied.
 

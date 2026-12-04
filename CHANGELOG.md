@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.0.0 - Release candidate
+## v2.0.0 - Final release documentation
 - Final native execution baseline and scenario-level RTM.
 - CART-006 targeted timeout and bidirectional UI readiness stabilization (TECH-PERF-002).
 - Professional test plan, test execution summary and defect summary.

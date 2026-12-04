@@ -1,6 +1,6 @@
 # Test Coverage and Requirement Traceability
 
-> Current milestone: Phase 13–14. Release candidate; public verification pending. Sections 1–25 preserve historical results. Section 26 records the final native run; Section 27 records public release controls.
+> Current milestone: Phase 13–14. Public repository and report access confirmed by repository owner. Sections 1–25 preserve historical results. Section 26 records the final native run; Section 27 records public release controls.
 
 ## 1. Project Overview
 
@@ -4993,7 +4993,7 @@ See [Docker Integration](docker.md) for architecture, execution, evidence, limit
 
 ## 26. Phase 13 - Final Native Regression
 
-Run start (UTC): 2026-12-04T01:26:25.744Z
+Run start (UTC): 2026-12-04T02:24:32.929Z
 
 | Metric | Observed result |
 |---|---:|
@@ -5008,7 +5008,7 @@ Run start (UTC): 2026-12-04T01:26:25.744Z
 | Flaky executions | 0 |
 | Skipped executions | 0 |
 | Global Playwright errors | 0 |
-| Duration (seconds) | 179.7 |
+| Duration (seconds) | 197.2 |
 
 See [Test Plan](test-plan.md), [RTM](requirements-traceability-matrix.md), [Execution Summary](test-execution-summary.md) and [Defect Summary](defect-summary.md).
 
@@ -5017,4 +5017,4 @@ Six-worker WebKit stability improved from 4/10 to 8/10 to 10/10 scenario outcome
 
 ## 27. Phase 14 - Portfolio Publication
 
-Release candidate; public verification pending. Target version v2.0.0. See [Publication Controls](portfolio-publication.md).
+Public repository and report access confirmed by repository owner. Target version v2.0.0. See [Publication Controls](portfolio-publication.md).

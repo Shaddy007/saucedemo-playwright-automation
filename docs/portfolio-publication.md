@@ -1,7 +1,7 @@
 # Portfolio Publication and Security Controls
 
 ## Status
-Release candidate; public verification pending. Target release: v2.0.0. Automated scanning and owner review are required before visibility changes. This document is not a security certification.
+Public repository and report access confirmed by repository owner. Target release: v2.0.0. Automated scanning and owner review are required before visibility changes. This document is not a security certification.
 
 ## Public-safe CI (Phase 14)
 The remote workflow retains cross-browser execution, the CI quality gate and sanitized Allure publication. It does not upload Playwright HTML, raw Allure results, private Allure reports, mixed history or raw execution logs. Raw command output remains in the ephemeral runner workspace; failure details are investigated locally or with Docker. The private report may be generated on the runner for verification but is not published. GitHub infrastructure and approved aggregate logs remain visible.
