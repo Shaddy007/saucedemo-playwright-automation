@@ -2,13 +2,9 @@ name: SauceDemo E2E CI
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,341 +15,152 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CI: "true"
-  NODE_VERSION: "22.22.2"
+  CI: 'true'
+  NODE_VERSION: '22.22.2'
 
 jobs:
   e2e:
     name: Cross-Browser E2E Regression
-
     runs-on: ubuntu-24.04
-
     timeout-minutes: 45
-
     permissions:
       contents: read
       actions: read
-
     steps:
-      # Retrieve repository source code.
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      # Configure Node.js and cache npm downloads.
-      - name: Setup Node.js
+      - name: Configure Node.js
         uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: package-lock.json
 
-      # Display the execution environment.
-      - name: Verify execution environment
-        run: |
-          node --version
-          npm --version
-
-      # Install exact locked dependencies.
-      - name: Install dependencies
-        run: npm ci
-
-      # Validate TypeScript.
-      - name: TypeScript compilation
-        run: npm run typecheck
-
-      # Install browser binaries and Linux dependencies.
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-
-      # Discover configured scenarios.
-      - name: Discover test scenarios
-        run: npm run test:list
-
-      # Execute the complete regression.
-      - name: Execute cross-browser regression
-        id: regression
-        run: npm run test:allure
-
-      # Validate execution outcomes.
-      - name: Verify CI execution results
-        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
-        run: npm run ci:verify
-
-      # Restore history from an earlier main-branch run.
-      - name: Restore previous Allure history
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('allure-results/*-result.json') != '' }}
+      # Detailed output stays in the ephemeral runner, not public artifacts.
+      - name: Execute regression and acceptance checks
         shell: bash
+        run: |
+          set -euo pipefail
+          run_stage() {
+            local stage="$1"
+            shift
+            if "$@" > "$RUNNER_TEMP/${stage}.log" 2>&1; then
+              echo "$stage: PASSED"
+            else
+              echo "::error::$stage failed. Reproduce locally or with Docker."
+              exit 1
+            fi
+          }
+          run_stage dependency-install npm ci
+          run_stage dependency-audit npm run audit:deps
+          run_stage typecheck npm run typecheck
+          run_stage browser-install npx playwright install --with-deps
+          run_stage test-discovery npm run test:list
+          run_stage cross-browser-regression npm run test:allure
+          run_stage ci-quality-gate npm run ci:verify
+          run_stage allure-verification npm run allure:verify
+          run_stage private-report-generation npm run allure:generate
+          run_stage sanitized-summary node scripts/finalize-evidence.cjs --summary-only
+          cat "$RUNNER_TEMP/sanitized-summary.log" >> "$GITHUB_STEP_SUMMARY"
+          echo 'CI Quality Gate: PASSED' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify current main revision
+        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          ARTIFACT_ID="$(
-            gh api --paginate \
-              "repos/$GITHUB_REPOSITORY/actions/artifacts?name=allure-history-state-v1&per_page=100" |
-            jq -rs --arg current "$GITHUB_RUN_ID" '
-              map(.artifacts[])
-              | map(select(
-                  .expired == false
-                  and .workflow_run != null
-                  and .workflow_run.head_branch == "main"
-                  and .workflow_run.repository_id == .workflow_run.head_repository_id
-                  and (.workflow_run.id | tostring) != $current
-                ))
-              | sort_by(.created_at)
-              | last // {}
-              | .id // empty
-            '
-          )"
+          set -euo pipefail
+          current_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$current_sha" != "$GITHUB_SHA" ]]; then
+            echo '::error::Main revision changed; public report not prepared.'
+            exit 1
+          fi
 
-          if [ -z "$ARTIFACT_ID" ]; then
-            echo "No previous history found."
-            echo "Starting a new CI history."
+      - name: Restore approved public-only history
+        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifact_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=allure-public-history-v2&per_page=100" | jq -rs --arg current "$GITHUB_RUN_ID" '
+            map(.artifacts[]) | map(select(.expired == false and .workflow_run != null and .workflow_run.head_branch == "main" and .workflow_run.repository_id == .workflow_run.head_repository_id and (.workflow_run.id | tostring) != $current)) | sort_by(.created_at) | last // {} | .id // empty
+          ')
+          if [[ -z "$artifact_id" ]]; then
+            echo 'No prior public-only artifact. Starting a new history series.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-
-          ARCHIVE="$(mktemp)"
-          trap 'rm -f "$ARCHIVE"' EXIT
-
-          gh api \
-            "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
-            > "$ARCHIVE"
-
+          archive=$(mktemp)
+          trap 'rm -f "$archive"' EXIT
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$archive"
           mkdir -p test-results
+          unzip -p "$archive" public-allure-history.jsonl > test-results/public-allure-history.jsonl
+          test -s test-results/public-allure-history.jsonl
+          node -e "const f=require('node:fs');for(const line of f.readFileSync('test-results/public-allure-history.jsonl','utf8').split(/\r?\n/).filter(x=>x.trim()))JSON.parse(line)" > "$RUNNER_TEMP/history-validation.log" 2>&1
+          echo 'Previous public-only history restored successfully.' >> "$GITHUB_STEP_SUMMARY"
 
-          unzip -p "$ARCHIVE" private.jsonl \
-            > allure-history.jsonl
-
-          unzip -p "$ARCHIVE" public.jsonl \
-            > test-results/public-allure-history.jsonl
-
-          echo "Previous private history restored."
-          echo "Previous public history restored."
-
-          echo "## Allure History Restoration" \
-            >> "$GITHUB_STEP_SUMMARY"
-
-          echo "Previous history artifact restored successfully." \
-            >> "$GITHUB_STEP_SUMMARY"
-
-      # Generate the complete private Allure report.
-      - name: Generate Allure report
-        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
-        run: npm run allure:generate
-
-      # Preserve the native Playwright report.
-      - name: Upload Playwright HTML report
-        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: playwright-html-report
-          path: playwright-report/
-          retention-days: 14
-          if-no-files-found: error
-          overwrite: true
-
-      # Preserve the complete private Allure report.
-      - name: Upload Allure report
-        if: ${{ !cancelled() && hashFiles('allure-report/**') != '' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: allure-report
-          path: allure-report/
-          retention-days: 14
-          if-no-files-found: error
-          overwrite: true
-
-      # Preserve raw results and attachments.
-      - name: Upload Allure raw results
-        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: allure-raw-results
-          path: allure-results/
-          retention-days: 14
-          if-no-files-found: error
-          overwrite: true
-
-      # Preserve the private execution history.
-      - name: Upload Allure history
-        if: ${{ !cancelled() && hashFiles('allure-history.jsonl') != '' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: allure-history
-          path: allure-history.jsonl
-          retention-days: 14
-          overwrite: true
-
-      # Preserve complete private debugging evidence.
-      - name: Upload test execution evidence
-        if: ${{ !cancelled() && (steps.regression.outcome == 'success' || steps.regression.outcome == 'failure') }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: test-execution-evidence
-          path: test-results/
-          retention-days: 14
-          if-no-files-found: warn
-          overwrite: true
-
-      # Prevent an outdated main-branch rerun from publishing.
-      - name: Verify current main commit
+      - name: Generate and verify sanitized public report
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          CURRENT_SHA="$(
-            gh api \
-              "repos/$GITHUB_REPOSITORY/git/ref/heads/main" \
-              --jq '.object.sha'
-          )"
-
-          if [ "$CURRENT_SHA" != "$GITHUB_SHA" ]; then
-            echo "This workflow is not running the latest main commit."
+          set -euo pipefail
+          if ! npm run report:public > "$RUNNER_TEMP/public-report.log" 2>&1; then
+            echo '::error::Public report preparation failed. Reproduce locally.'
             exit 1
           fi
-
-          echo "Current main commit verified."
-
-      # Generate the separate public-safe report.
-      - name: Generate sanitized public report
-        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
-        run: npm run report:public
-
-      # Verify the generated publication directory.
-      - name: Verify public report files
-        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
-        shell: bash
-        run: |
           test -s test-results/pages-site/index.html
           test -f test-results/pages-site/.nojekyll
+          test "$(find test-results/pages-site -type f | wc -l)" -eq 2
+          test -s test-results/public-allure-history.jsonl
+          count=$(grep -c '[^[:space:]]' test-results/public-allure-history.jsonl)
+          echo 'Sanitized public report: PASSED' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Public history entries: %s\n' "$count" >> "$GITHUB_STEP_SUMMARY"
 
-          FILE_COUNT="$(
-            find test-results/pages-site -type f |
-            wc -l |
-            tr -d ' '
-          )"
-
-          if [ "$FILE_COUNT" != "2" ]; then
-            echo "Unexpected public report files detected."
-            exit 1
-          fi
-
-          echo "Public report file verification: PASSED"
-
-      # Store a private preview before public deployment.
-      - name: Upload public report preview
+      - name: Upload sanitized report preview
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v6
         with:
           name: public-allure-report-preview
           path: test-results/pages-site/index.html
           retention-days: 14
-          if-no-files-found: error
           overwrite: true
+          if-no-files-found: error
 
-      # Prepare independent private and public history files.
-      - name: Prepare persistent history
-        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
-        shell: bash
-        run: |
-          mkdir -p test-results/history-state
-
-          test -s allure-history.jsonl
-          test -s test-results/public-allure-history.jsonl
-
-          cp allure-history.jsonl \
-            test-results/history-state/private.jsonl
-
-          cp test-results/public-allure-history.jsonl \
-            test-results/history-state/public.jsonl
-
-          PRIVATE_COUNT="$(
-            grep -c '[^[:space:]]' \
-              test-results/history-state/private.jsonl
-          )"
-
-          PUBLIC_COUNT="$(
-            grep -c '[^[:space:]]' \
-              test-results/history-state/public.jsonl
-          )"
-
-          echo "Private history entries: $PRIVATE_COUNT"
-          echo "Public history entries: $PUBLIC_COUNT"
-
-          {
-            echo "## Allure History"
-            echo ""
-            echo "| History | Entries |"
-            echo "|---|---:|"
-            echo "| Private | $PRIVATE_COUNT |"
-            echo "| Public | $PUBLIC_COUNT |"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      # Persist history for future workflow runs.
-      - name: Save persistent Allure history
+      - name: Preserve public-only history
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v6
         with:
-          name: allure-history-state-v1
-          path: test-results/history-state/
+          name: allure-public-history-v2
+          path: test-results/public-allure-history.jsonl
           retention-days: 90
-          if-no-files-found: error
           overwrite: true
+          if-no-files-found: error
 
-      # Prepare the Pages deployment artifact after approval.
-      - name: Upload GitHub Pages artifact
+      - name: Upload Pages artifact
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PUBLIC_REPORT == 'true' }}
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
-          path: test-results/pages-site/
-
-      # Publish execution information.
-      - name: Publish workflow summary
-        if: ${{ !cancelled() }}
-        run: |
-          {
-            echo "## Pipeline Information"
-            echo ""
-            echo "| Field | Value |"
-            echo "|---|---|"
-            echo "| Repository | $GITHUB_REPOSITORY |"
-            echo "| Run number | $GITHUB_RUN_NUMBER |"
-            echo "| Run attempt | $GITHUB_RUN_ATTEMPT |"
-            echo "| Trigger | $GITHUB_EVENT_NAME |"
-            echo "| Runner | $RUNNER_OS |"
-            echo "| Job status | ${{ job.status }} |"
-            echo "| Regression step | ${{ steps.regression.outcome }} |"
-            echo "| Public publishing enabled | ${{ vars.PUBLISH_PUBLIC_REPORT == 'true' }} |"
-            echo ""
-            echo "Complete debugging evidence remains in restricted workflow artifacts."
-            echo ""
-            echo "The public report uses independently constructed sanitized results."
-          } >> "$GITHUB_STEP_SUMMARY"
+          path: test-results/pages-site
 
   deploy:
     name: Deploy Public Allure Report
-
     needs: e2e
-
-    if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PUBLIC_REPORT == 'true' }}
-
+    if: ${{ needs.e2e.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PUBLIC_REPORT == 'true' }}
     runs-on: ubuntu-24.04
-
     timeout-minutes: 10
-
     permissions:
       contents: read
       pages: write
       id-token: write
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy report to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
         with:
