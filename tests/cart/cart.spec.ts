@@ -484,6 +484,9 @@ test(
 test(
   'CART-006 | Verify Continue Shopping navigation and cart persistence @regression',
   async ({ page, inventoryPage, shoppingCart, cartPage }) => {
+    // Allow sufficient time for multi-stage cart persistence validation.
+    test.setTimeout(60_000);
+
     const initialProducts = [
       backpack,
       bikeLight,
@@ -514,6 +517,11 @@ test(
 
         await shoppingCart.openCart();
 
+        // Wait for cart UI readiness after navigation or reload.
+        await expect(cartPage.pageTitle).toHaveText('Your Cart', {
+          timeout: 15_000,
+        });
+
         await verifyCartPage(page, cartPage);
 
         await verifyCartContents(
@@ -528,6 +536,11 @@ test(
       'Continue shopping and verify cart state persists',
       async () => {
         await cartPage.continueShopping();
+
+        // Wait for inventory UI readiness after navigation.
+        await expect(inventoryPage.pageTitle).toHaveText('Products', {
+          timeout: 15_000,
+        });
 
         await verifyInventoryPage(
           page,
@@ -580,6 +593,11 @@ test(
       async () => {
         await shoppingCart.openCart();
 
+        // Wait for cart UI readiness after navigation or reload.
+        await expect(cartPage.pageTitle).toHaveText('Your Cart', {
+          timeout: 15_000,
+        });
+
         await verifyCartPage(page, cartPage);
 
         await verifyCartContents(
@@ -595,6 +613,11 @@ test(
       async () => {
         await page.reload();
 
+        // Wait for cart UI readiness after navigation or reload.
+        await expect(cartPage.pageTitle).toHaveText('Your Cart', {
+          timeout: 15_000,
+        });
+
         await verifyCartPage(page, cartPage);
 
         await verifyCartContents(
@@ -609,6 +632,11 @@ test(
       'Verify inventory state after returning from the cart',
       async () => {
         await cartPage.continueShopping();
+
+        // Wait for inventory UI readiness after navigation.
+        await expect(inventoryPage.pageTitle).toHaveText('Products', {
+          timeout: 15_000,
+        });
 
         await verifyInventoryPage(
           page,
